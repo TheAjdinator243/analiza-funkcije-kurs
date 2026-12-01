@@ -1,0 +1,204 @@
+MODUL Ekstremi funkcije | Lokalni i globalni maksimumi i minimumi, dva kriterija i složeni zadaci.
+
+=== Lokalni i globalni ekstremi | 20
+--- A
+Ekstremi su vrhovi i doline grafa. U praksi: najveći profit, najmanji trošak, najkraći put.
+--- B
+Vrh brežuljka iza tvoje kuće je lokalni maksimum – najviši u okolini. Globalni je najviši na cijeloj mapi. Na rubu mape (kraj intervala) također može biti najviša tačka, iako nije „vrh“.
+--- C
+$x_0$ je tačka **lokalnog maksimuma** ako je $f(x)\le f(x_0)$ za sve $x$ iz neke okoline; **lokalnog minimuma** ako je $f(x)\ge f(x_0)$. **Globalni** ako nejednakost važi na cijelom domenu.
+
+**Fermatov teorem:** ako je u unutrašnjoj tački $x_0$ lokalni ekstrem i $f'(x_0)$ postoji, tada je $f'(x_0)=0$. Obrat ne važi (@x^3@ u 0).
+
+Razlikuj: **tačka ekstrema** $x_0$, **ekstremna vrijednost** $f(x_0)$, tačka grafa $(x_0,f(x_0))$.
+--- D
+1. Kandidati za lokalne: kritične tačke.
+2. Provjeri promjenu znaka izvoda.
+3. Izračunaj vrijednost u **polaznoj** funkciji.
+4. Za globalne uporedi i krajeve i ponašanje na rubovima domena.
+--- V
+{"t":"mono","f":"x^4/4-x^3/3-x^2","v":[-2.5,3.5,-4,5],"marks":[[-1,-0.41667,"lok. min"],[0,0,"lok. max"],[2,-2.66667,"glob. min"]],"cap":"Dva lokalna minimuma; niži je globalni."}
+--- E
+!L ekst ["x^2-2x+5","2*(x-1)"],["-x^2+4x","-2*(x-2)"],["x^3-3x","3*(x-1)*(x+1)"]
+!S ekst ["x^4-2x^2+3","4x*(x-1)*(x+1)"],["2x^3-9x^2+12x","6*(x-1)*(x-2)"],["x^3+x","3x^2+1"]
+!T ekst ["x^2/(x-2)","x*(x-4)/(x-2)^2"],["x/(x^2+4)","(4-x^2)/(x^2+4)^2"],["3x^4-8x^3+6x^2","12x*(x-1)^2"]
+--- F
+X: Ekstremna vrijednost je $f'(x_0)$
+Y: Ekstremna vrijednost je $f(x_0)$
+Z: $f'(x_0)=0$ uvijek; visinu daje funkcija.
+X: Lokalni maksimum je uvijek veći od lokalnog minimuma
+Y: Ne mora
+Z: Kod $x+\frac1x$ lokalni maksimum je @-2@, a minimum 2.
+--- G
+! ekst ["x^2+6x","2*(x+3)"],["5-x^2","-2x"],["x^3-12x+1","3*(x-2)*(x+2)"],["x^3-6x^2","3x*(x-4)"],["x^4-8x^2","4x*(x-2)*(x+2)"],["x^5","5x^4"],["-x^3+3x^2","-3x*(x-2)"],["x^4-4x^3","4x^2*(x-3)"],["(x^2+4)/x","(x-2)*(x+2)/x^2"],["1/(x^2+1)","-2x/(x^2+1)^2"]
+--- H
+! ekst ["x^2-8x","2*(x-4)"],["x^3-27x","3*(x-3)*(x+3)"],["x^3","3x^2"]
+Q: Ako je $f'(x_0)=0$, u $x_0$:
++ može, ali ne mora biti ekstrem | Treba promjena znaka.
+- sigurno je maksimum | Može biti minimum ili ništa.
+- sigurno je ekstrem | @x^3@.
+- nije ekstrem | Može biti.
+Q: Fermatov teorem kaže:
++ u unutrašnjem ekstremu izvod je 0 ako postoji | Da.
+- ako je izvod 0, postoji ekstrem | To je pogrešan obrat.
+- ekstrem je uvijek na kraju | Ne.
+- izvod u ekstremu ne postoji | Može postojati.
+
+=== Prvi kriterij: promjena znaka prvog izvoda | 25
+--- A
+Najsigurniji kriterij – radi uvijek, i kad drugi izvod ne pomaže.
+--- B
+Ako se penješ pa spuštaš – bio si na vrhu. Ako se spuštaš pa penješ – bio si u dolini. Ako se penješ, zastaneš, pa opet penješ – samo odmorište.
+--- C
+Neka je @f@ neprekidna u kritičnoj tački $x_0$.
+| $f'$ lijevo | $f'$ desno | Zaključak
+| + | − | lokalni maksimum
+| − | + | lokalni minimum
+| isti znak | isti znak | nema ekstrema
+Kriterij radi i kad $f'(x_0)$ ne postoji (npr. @abs(x)@), ali tačka mora biti u domenu.
+--- D
+1. Domen i $f'$ u faktorima.
+2. Kritične tačke.
+3. Tabela predznaka.
+4. Očitaj promjene.
+5. Izračunaj $f(x_0)$ i zapiši tačku.
+--- V
+{"t":"mono","f":"x^3-3x^2+1","v":[-2,4,-5,4],"marks":[[0,1,"max"],[2,-3,"min"]],"cap":"Zeleno pa crveno – maksimum; crveno pa zeleno – minimum."}
+--- E
+!L ekst ["x^2-6x+2","2*(x-3)"],["x^3-3x^2+1","3x*(x-2)"],["x-x^2",["1-2x","-(2x-1)"]]
+!S ekst ["x+9/x",["1-9/x^2","(x-3)*(x+3)/x^2"],["-3","3"],["0"]],["x*e^x","(x+1)*e^x",["-1"],[],{"-1":"-1/e"}],["x^4-6x^2","4x*(x^2-3)"]
+!T ekst ["x^2*e^(-x)","x*(2-x)*e^(-x)",["0","2"],[],{"2":"4/e^2"}],["x*ln(x)","ln(x)+1",["1/e"],["0"],{"1/e":"-1/e","(1/e)":"-1/e"}]
+T: Ekstremi od @f(x)=cbrt(x^2)@.
+- $f'(x)=\frac{2}{3\sqrt[3]{x}}$; kritična tačka je 0 (izvod ne postoji, tačka je u domenu).
+- Za @x<0@: $f'<0$; za @x>0@: $f'>0$.
+- Promjena iz minusa u plus.
+= lokalni (i globalni) minimum $(0,0)$
+--- F
+X: U prekidu se znak promijenio, pa je tu ekstrem
+Y: Prekid nije u domenu
+Z: Kod $\frac1{x^2}$ znak $f'$ se mijenja u 0, ali ekstrema nema.
+X: Iz $+$ u $-$ je minimum
+Y: Maksimum
+Z: Penjanje pa spuštanje je vrh.
+--- G
+! ekst ["x^2-12x","2*(x-6)"],["x^3-3x^2-9x","3*(x-3)*(x+1)"],["x^4-2x^3",["4x^3-6x^2","2x^2*(2x-3)"]],["x+1/x",["1-1/x^2","(x-1)*(x+1)/x^2"],["-1","1"],["0"]],["x^2/(x-1)","x*(x-2)/(x-1)^2"],["(x-2)*e^x","(x-1)*e^x",["1"],[],{"1":"-e"}],["x-ln(x)",["1-1/x","(x-1)/x"],["1"],["0"]],["e^(-x^2)","-2x*e^(-x^2)",["0"]],["ln(x)/x","(1-ln(x))/x^2",["e"],["0"],{"e":"1/e"}],["(x-1)^3","3*(x-1)^2"]
+--- H
+! ekst ["x^3-6x^2+9x","3*(x-1)*(x-3)"],["x+16/x",["1-16/x^2","(x-4)*(x+4)/x^2"],["-4","4"],["0"]],["x*e^(-x)","(1-x)*e^(-x)",["1"],[],{"1":"1/e"}],["x^5+x^3","5x^4+3x^2"]
+Q: $f'$ mijenja znak iz $-$ u $+$ u $x_0\in D$ (f neprekidna). To je:
++ lokalni minimum | Opada pa raste.
+- lokalni maksimum | Obrnuto.
+- infleksija | To se odnosi na $f''$.
+- prekid | $f$ je neprekidna.
+
+=== Drugi kriterij: drugi izvod | 20
+--- A
+Drugi kriterij je brži od prvog kada je drugi izvod lako izračunati, ali ponekad ne daje odgovor – naučit ćemo prepoznati i taj slučaj.
+--- B
+Ako je tangenta vodoravna, a kriva savijena kao šolja – na dnu si. Ako je savijena kao kapa – na vrhu si.
+--- C
+Neka je $f'(x_0)=0$ i postoji $f''(x_0)$.
+- $f''(x_0)>0$: lokalni **minimum**.
+- $f''(x_0)<0$: lokalni **maksimum**.
+- $f''(x_0)=0$: kriterij **ne odlučuje** – vrati se na prvi.
+
+**Zašto?** $f''(x_0)>0$ znači da $f'$ raste kroz $x_0$; kako je tu nula, lijevo je negativan, a desno pozitivan – minimum.
+
+Opšte: ako je prvi nenulti izvod u $x_0$ parnog reda $n$, postoji ekstrem (min za $f^{(n)}>0$); ako je neparnog reda $\ge3$, nema ekstrema.
+--- D
+1. $f'(x)=0$.
+2. Izračunaj $f''$.
+3. Uvrsti svaku stacionarnu tačku.
+4. Ako je nula, tabela prvog izvoda.
+--- V
+{"t":"conv","f":"x^3-3x","v":[-3,3,-5,5],"marks":[[-1,2,"f''<0: max"],[1,-2,"f''>0: min"]],"cap":"Kapa na vrhu, šolja na dnu."}
+--- E
+!L ekst2 ["x^2-4x","2*(x-2)","2"],["x^3-3x","3*(x-1)*(x+1)","6x"],["-x^2+2x+3","-2*(x-1)","-2"]
+!S ekst2 ["x^3-6x^2+9x+1","3*(x-1)*(x-3)","6*(x-2)"],["x^4-2x^2","4x*(x-1)*(x+1)","4*(3x^2-1)"],["x*e^x","(x+1)*e^x","(x+2)*e^x",["-1"],{"-1":"-1/e"}]
+!T ekst2 ["x^2*e^x","x*(x+2)*e^x","(x^2+4x+2)*e^x",["-2","0"],{"-2":"4/e^2"}],["e^(-x^2)","-2x*e^(-x^2)","(4x^2-2)*e^(-x^2)",["0"]]
+T: Ispitaj @f(x)=x^4@ u 0.
+- @f'(0)=0@, @f''(0)=0@: kriterij ne odlučuje.
+- $f'=4x^3$ mijenja znak iz $-$ u $+$ (ili: prvi nenulti je $f^{(4)}(0)=24>0$, paran red).
+= lokalni minimum $(0,0)$
+--- F
+X: $f''(x_0)=0$ znači nema ekstrema
+Y: Znači da kriterij ne odlučuje
+Z: @x^4@ ima minimum iako je @f''(0)=0@.
+X: $f''>0$ je maksimum
+Y: Minimum
+Z: Pozitivno – šolja.
+--- G
+! ekst2 ["x^2+8x","2*(x+4)","2"],["x^3-12x","3*(x-2)*(x+2)","6x"],["2x^3-3x^2","6x*(x-1)","6*(2x-1)"],["-x^3+3x","-3*(x-1)*(x+1)","-6x"],["x^4-8x^2","4x*(x-2)*(x+2)","4*(3x^2-4)"],["x^3+3x^2-9x","3*(x+3)*(x-1)","6*(x+1)"],["(x-3)*e^x","(x-2)*e^x","(x-1)*e^x",["2"],{"2":"-e^2"}],["x*e^(-x)","(1-x)*e^(-x)","(x-2)*e^(-x)",["1"],{"1":"1/e"}],["3x-x^3","-3*(x-1)*(x+1)","-6x"],["e^x-x","e^x-1","e^x",["0"]]
+--- H
+! ekst2 ["x^2-10x","2*(x-5)","2"],["x^3-3x^2","3x*(x-2)","6*(x-1)"],["4x-x^2","-2*(x-2)","-2"]
+Q: $f'(2)=0$, $f''(2)=-3$. U 2 je:
++ lokalni maksimum | Negativan drugi izvod.
+- lokalni minimum | Trebao bi pozitivan.
+- infleksija | $f''\ne0$.
+- ništa | Kriterij odlučuje.
+Q: $f'(1)=0$, $f''(1)=0$:
++ treba prvi kriterij | Ne odlučuje.
+- infleksija sigurno | Ne mora (@(x-1)^4@).
+- minimum | Ne slijedi.
+- nema ekstrema | Ne slijedi.
+
+=== Globalni ekstremi i više ekstremnih tačaka | 25
+--- A
+Na zatvorenom intervalu tražimo najveću i najmanju vrijednost; učimo i optimizacijske zadatke.
+--- B
+Tražiš najtopliji trenutak dana od 8 do 20 h: provjeriš sve „vrhove“ i oba kraja intervala, pa uporediš.
+--- C
+Neprekidna @f@ na $[a,b]$: kandidati su kritične tačke u $(a,b)$ i krajevi $a,b$. Uporedimo vrijednosti – bez ispitivanja vrste.
+
+Na otvorenom intervalu: ako je jedina kritična tačka lokalni minimum, on je i globalni (analogno maksimum). Inače uporedi s limesima na rubovima.
+
+**Optimizacija:** veličinu koju optimizujemo izrazimo kao funkciju jedne varijable, odredimo domen, pa tražimo globalni ekstrem.
+--- D
+1. $f'(x)=0$ i odaberi tačke u $(a,b)$.
+2. Izračunaj $f$ u njima i na krajevima.
+3. Uporedi (za korijene i $e$ napravi približne vrijednosti samo radi poređenja).
+4. Zapiši tačne vrijednosti.
+--- V
+{"t":"plain","fs":[{"f":"x^3-3x","from":-2,"to":3}],"v":[-3,4,-4,20],"dots":[[-2,-2,"kraj"],[-1,2,"lok. max"],[1,-2,"lok. min"],[3,18,"globalni max"]],"cap":"Globalni maksimum je na kraju intervala."}
+--- E
+!L glob ["x^2-4x+1","0","5","2*(x-2)"],["x^3-3x","0","2","3*(x-1)*(x+1)"],["2x+1","-1","3","2"]
+!S glob ["x^3-3x^2","-1","3","3x*(x-2)"],["x^4-2x^2","-2","2","4x*(x-1)*(x+1)"],["x+4/x","1","5",["1-4/x^2","(x-2)*(x+2)/x^2"],["-2","2"]]
+!T glob ["x*e^(-x)","0","3","(1-x)*e^(-x)",["1"],{"1":"1/e","3":"3/e^3"}],["x*sqrt(8-x^2)","-2","2sqrt(2)","(8-2x^2)/sqrt(8-x^2)",["-2","2"],{"2":"4","(-2)":"-4","-2":"-4","(2*sqrt(2))":"0"}]
+T: Od žice dužine 40 cm savij pravougaonik najveće površine.
+- Stranice @x@ i @20-x@ (obim 40), @0<x<20@.
+- Površina @P(x)=x*(20-x)=20x-x^2@, @P'(x)=20-2x=0 => x=10@.
+- @P''=-2<0@, jedina kritična tačka – globalni maksimum.
+= kvadrat stranice 10 cm, površina 100 cm²
+# 100
+--- F
+X: Na $[a,b]$ gledam samo stacionarne tačke
+Y: I krajeve
+Z: Najveća vrijednost je često na kraju.
+X: Uključujem stacionarnu tačku izvan intervala
+Y: Samo one u $(a,b)$
+Z: Ostale nisu na posmatranom dijelu.
+--- G
+! glob ["x^2-6x","0","4","2*(x-3)"],["x^3-12x","-3","3","3*(x-2)*(x+2)"],["4-x^2","-1","3","-2x"],["x^3-6x^2+9x","0","4","3*(x-1)*(x-3)"],["x^4-8x^2","-1","3","4x*(x-2)*(x+2)"],["x/(x^2+1)","0","3","(1-x^2)/(x^2+1)^2"],["x^2-2x","2","5","2*(x-1)"]
+Q: Zbir dva pozitivna broja je 12. Najveći mogući proizvod?
+- @x*(12-x)@, maksimum u @x=6@.
+= @36@
+# 36
+Q: Proizvod dva pozitivna broja je 25. Najmanji mogući zbir?
+- $x+\frac{25}x$, minimum u @x=5@.
+= @10@
+# 10
+Q: Najveća vrijednost od @x*e^(-x)@ na $\mathbb R$?
+- Jedina kritična tačka @x=1@ je maksimum.
+= @1/e@
+# 1/e
+--- H
+! glob ["x^2-2x","0","3","2*(x-1)"],["x^3-3x+1","-2","2","3*(x-1)*(x+1)"],["6x-x^2","1","5","-2*(x-3)"]
+Q: Kandidati za globalne ekstreme na $[a,b]$ su:
++ kritične tačke u $(a,b)$ i krajevi | Da.
+- samo krajevi | Ekstrem može biti unutra.
+- samo stacionarne tačke | Zaboravljeni krajevi.
+- nule funkcije | Nemaju veze.
+Q: Jedina kritična tačka na $\mathbb R$ je lokalni minimum. Tada je:
++ i globalni minimum | Funkcija svuda dalje raste od nje.
+- globalni maksimum | Ne.
+- ne zna se | Zna se.
+- infleksija | Ne.

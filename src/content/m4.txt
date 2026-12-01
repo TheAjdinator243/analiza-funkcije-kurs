@@ -1,0 +1,665 @@
+MODUL Limesi funkcija | Od intuicije „približavanja“ do L'Hôpitalovog pravila, uvijek s potpunim postupkom.
+
+=== Intuitivno značenje limesa | 25
+--- A
+Limes opisuje kojoj se vrijednosti funkcija **približava** kada se @x@ približava nekoj tački. Na limesu počivaju neprekidnost, asimptote i izvod.
+--- B
+Hodaš prema vratima: prvo 1 m, pa 0,1 m, pa 0,01 m od vrata. Možemo reći kuda ideš, čak i ako vrata nikad ne otvoriš. Limes ne pita „šta je **u** tački“, nego „šta se dešava **blizu** tačke“.
+
+Na semaforu brzine auto ne mora stajati tačno na znaku; zanima nas kojoj brzini se približava kad znaku prilazi.
+--- C
+Pišemo $\lim_{x\to a}f(x)=L$ i čitamo „limes od @f(x)@ kad @x@ teži ka @a@ jednak je @L@“: vrijednosti @f(x)@ su proizvoljno blizu @L@ čim je @x@ dovoljno blizu @a@, $x\ne a$.
+
+Precizno (Cauchy): za svako $\varepsilon>0$ postoji $\delta>0$ tako da iz $0<|x-a|<\delta$ slijedi $|f(x)-L|<\varepsilon$. Ovdje je $\varepsilon$ dopuštena greška vrijednosti, $\delta$ dovoljna blizina po @x@, a $0<|x-a|$ znači da sama tačka @a@ ne učestvuje.
+! @f(a)@ ne mora postojati, niti biti jednako limesu.
+--- D
+1. Pogledaj šta se dešava s vrijednostima za @x@ sve bliže @a@ slijeva.
+2. Isto zdesna.
+3. Ako se obje strane približavaju istom broju, to je limes.
+4. Račun (sljedeće lekcije) daje tačnu vrijednost; tabela je samo naznaka.
+--- V
+{"t":"limit","f":"(x^2-1)/(x-1)","a":1,"v":[-2,4,-1,5],"open":[2],"cap":"$\\frac{x^2-1}{x-1}$ u 1 ne postoji, ali se vrijednosti s obje strane približavaju 2."}
+--- E
+!L limdir ["x+3","2"],["x^2","3"],["5-2x","-1"]
+S: Iz tabele: @f(0.9)=2.9, f(0.99)=2.99, f(1.01)=3.01, f(1.1)=3.1@. Koji je limes u 1?
+- Slijeva i zdesna vrijednosti se približavaju 3.
+= $\lim_{x\to1}f(x)=3$
+# 3
+S: @f(x)=x+1@ za @x!=2@, a @f(2)=10@. Limes u 2?
+- Limes ne gleda vrijednost u tački. Blizu 2 je @f(x)=x+1@, što se približava 3.
+= 3 (iako je @f(2)=10@)
+# 3
+!S limfak ["x^2-9","x-3",3]
+T: Dokaži po definiciji da je $\lim_{x\to2}(3x-1)=5$.
+- Neka je $\varepsilon>0$. $|f(x)-5|=|3x-6|=3|x-2|$.
+- Da bude $3|x-2|<\varepsilon$, dovoljno je $|x-2|<\frac{\varepsilon}{3}$.
+- Biramo $\delta=\frac\varepsilon3$.
+= Dokazano
+T: Postoji li $\lim_{x\to0}\frac{|x|}{x}$?
+- Za @x>0@: vrijednost 1. Za @x<0@: @-1@.
+- Strane se približavaju različitim brojevima.
+= Ne postoji
+T: Postoji li $\lim_{x\to0}\sin\frac1x$?
+- Za @x=1/(pi/2+2k*pi)@ vrijednost je 1, a za @x=1/(k*pi)@ vrijednost je 0.
+- Oba niza teže nuli, a vrijednosti se ne približavaju istom broju.
+= Ne postoji
+--- F
+X: Limes je isto što i @f(a)@
+Y: Samo ako je funkcija neprekidna u @a@
+Z: Limes zavisi od okoline, ne od same tačke.
+X: @f(a)@ ne postoji, pa ni limes ne postoji
+Y: Limes može postojati
+Z: Npr. $\frac{x^2-1}{x-1}$ u 1 ima limes 2.
+--- G
+! limdir ["2x+5","1"],["x^2-4x","3"],["x^3","-2"],["7-x","10"],["(x+1)/(x+2)","2"],["sqrt(x+5)","4"]
+! limfak ["x^2-4","x-2",2],["x^2-x","x",0]
+Q: @f(x)=2x@ za @x!=3@, @f(3)=0@. Limes u 3 je?
+- Blizu 3 vrijednosti su blizu 6.
+= @6@
+# 6
+Q: @f(1.9)=4.8, f(1.99)=4.98, f(2.01)=5.02@. Limes u 2 je?
+- Približava se 5 s obje strane.
+= @5@
+# 5
+--- H
+Q: U definiciji limesa kad @x->a@ vrijednost @f(a)@:
++ nije važna | Zahtijeva se $x\ne a$.
+- mora postojati | Nije potrebno.
+- mora biti jednaka limesu | To je uslov neprekidnosti.
+- mora biti nula | Nema veze.
+Q: Limes postoji ako:
++ se vrijednosti s obje strane približavaju istom broju | Da.
+- postoji lijeva strana | Potrebne su obje.
+- je @f(a)@ definisano | Nije ni potrebno ni dovoljno.
+- funkcija raste | Nema veze.
+! limdir ["x^2+1","-2"],["3x-4","5"]
+! limfak ["x^2-25","x-5",5]
+
+=== Limes slijeva i limes zdesna | 20
+--- A
+Ponekad se funkcija s dvije strane ponaša različito. Jednostrani limesi su alat za komadne funkcije i vertikalne asimptote.
+--- B
+Most spaja dvije obale. Ako lijevi i desni dio mosta završe na istoj visini, možemo ih spojiti. Ako su na različitim visinama, spoja nema – limes ne postoji.
+--- C
+$\lim_{x\to a^-}f(x)$: @x@ prilazi @a@ kroz vrijednosti **manje** od @a@ (slijeva). $\lim_{x\to a^+}f(x)$: kroz **veće** (zdesna). Gornji znakovi $-$ i $+$ ne znače negativan ili pozitivan broj.
+$$\lim_{x\to a}f(x)=L\iff\lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=L$$
+--- D
+1. Odredi koja formula važi lijevo, a koja desno od tačke.
+2. Izračunaj oba limesa.
+3. Uporedi: jednaki – limes postoji; različiti – ne postoji.
+--- V
+{"t":"limit","f":"x+1","f2":"3-x/2","a":2,"v":[-2,6,-1,5],"open":[3],"dot":2,"cap":"Lijeva grana završava na visini 3, desna počinje na 2: limes ne postoji."}
+--- E
+!L nepr ["x+1","2x","1","2"],["x","x+2","0","2"],["x^2","4","2","4"]
+!S nepr ["2x-1","x^2","1","5"],["x+3","5-x","2","3"]
+S: Izračunaj jednostrane limese od $\frac{|x-2|}{x-2}$ u 2.
+- Za @x>2@: @abs(x-2)=x-2@, količnik 1.
+- Za @x<2@: @abs(x-2)=-(x-2)@, količnik @-1@.
+= lijevi @-1@, desni 1, limes ne postoji
+!T limjed ["1/(x-3)","3","+"],["1/(x-3)","3","-"]
+T: Jednostrani limesi od @e^(1/x)@ u nuli.
+- @x->0@ zdesna: @1/x->oo@, pa @e^(1/x)->oo@.
+- Slijeva: @1/x->-oo@, pa @e^(1/x)->0@.
+= desni $+\infty$, lijevi 0
+--- F
+X: $x\to2^-$ znači @x->-2@
+Y: $x\to2^-$ znači @x@ teži ka 2 kroz manje brojeve (1,9; 1,99…)
+Z: Oznaka je smjer, a ne predznak.
+X: Lijevi 1, desni 3, pa je limes 2
+Y: Limes ne postoji
+Z: Ne uzima se prosjek.
+--- G
+! nepr ["3x","x+4","2","6"],["x^2+1","2x","1","2"],["1-x","x-1","0","0"],["x+5","x^2","3","8"]
+! limjed ["1/(x-2)","2","+"],["1/(x-2)","2","-"],["1/(x+1)^2","-1","+"],["-3/(x-4)","4","+"]
+Q: Lijevi limes u 0 funkcije $\frac{|x|}{x}$ je?
+- @-x/x=-1@.
+= @-1@
+# -1
+Q: Desni limes u 5 od @sqrt(x-5)+2@ je?
+- @sqrt(0)+2@.
+= @2@
+# 2
+--- H
+! nepr ["x+2","3x","1","3"],["x^2","x+1","1","2"]
+! limjed ["2/(x-1)","1","-"],["1/(x-5)","5","+"]
+Q: Limes slijeva je 4, zdesna 4, @f(a)=1@. Tada je limes:
++ @4@ | Vrijednost u tački nije važna.
+- @1@ | To je vrijednost funkcije.
+- ne postoji | Strane se slažu.
+- @3@ | Ne računa se razlika.
+
+=== Limes u beskonačnosti i beskonačni limesi | 25
+--- A
+Razlikujemo dva pitanja: šta radi funkcija kad @x@ ode veoma daleko, i gdje vrijednosti rastu bez granice.
+--- B
+Novac 100 KM dijeliš na sve više ljudi: 10, 1000, milion. Svako dobije sve manje – teži nuli, ali nikad nije tačno nula. Obrnuto, 100 KM dijeliš na „komade“ od 0,1; 0,001; … broj komada raste bez granice.
+
+Beskonačno **nije broj**; to je kratica za „raste bez granice“.
+--- C
+$\lim_{x\to+\infty}f(x)=L$: vrijednosti se približavaju @L@ kad @x@ raste bez granice. $\lim_{x\to a}f(x)=+\infty$: vrijednosti premašuju svaki broj kad @x@ prilazi @a@.
+
+Osnovni: $\lim_{x\to\pm\infty}\frac1{x^n}=0$ ($n\in\mathbb N$); $\frac{c}{0^+}=+\infty$ i $\frac{c}{0^-}=-\infty$ za $c>0$.
+
+Pravila: $\infty+\infty=\infty$, $c\cdot\infty=\infty$ ($c>0$), $\frac{c}{\infty}=0$. **Neodređeno:** $\infty-\infty,\ \frac\infty\infty,\ 0\cdot\infty,\ \frac00,\ 1^\infty,\ 0^0,\ \infty^0$.
+
+$e^x\to0$ za $x\to-\infty$, $e^x\to+\infty$ za $x\to+\infty$; $\ln x\to-\infty$ za $x\to0^+$.
+--- D
+1. Za @c/0@: odredi znak brojnika i znak nazivnika blizu tačke.
+2. Za polinom u beskonačnosti: odlučuje vodeći član.
+3. Za razlomak: oblik $\frac{\text{broj}}{\infty}$ je 0.
+4. Ako je oblik neodređen, izraz treba preurediti.
+--- V
+{"t":"inf","f":"(2x+1)/(x-3)","y":[-4,8],"L":2,"cap":"Što dalje gledamo, graf je bliže pravoj @y=2@."}
+{"t":"limit","f":"1/(x-2)^2","a":2,"v":[-2,6,-1,12],"cap":"S obje strane vrijednosti rastu bez granice: $\\lim_{x\\to2}\\frac1{(x-2)^2}=+\\infty$."}
+--- E
+!L limjed ["1/x","0","+"],["1/x^2","0","-"]
+!L limbes ["3","x+1"]
+!S limjed ["(x+1)/(x-2)","2","-"],["x/(x-4)^2","4","+"]
+!S limbes ["5x+2","x^2+1"]
+T: $\lim_{x\to-\infty}(x^3-5x^2)$
+- Izvučemo vodeći član: @x^3*(1-5/x)@.
+- @x^3->-oo@, a zagrada teži 1.
+= $-\infty$
+T: $\lim_{x\to+\infty}(x^2-x)$ – oblik $\infty-\infty$
+- Izvučemo @x^2@: @x^2*(1-1/x)@.
+- @x^2->oo@, zagrada teži 1.
+= $+\infty$
+T: $\lim_{x\to+\infty}\frac{3}{e^x+2}$
+- @e^x->oo@, pa nazivnik raste bez granice, a brojnik je stalan.
+= @0@
+# 0
+--- F
+X: $\infty-\infty=0$
+Y: Neodređeno; preuredi izraz
+Z: @x^2-x@ ima taj oblik, a limes je $+\infty$.
+X: $\frac10=\infty$
+Y: $\frac{1}{0^+}=+\infty$, $\frac1{0^-}=-\infty$
+Z: Nula je ovdje „teži nuli“, i bitan je znak.
+--- G
+! limjed ["1/(x-1)","1","-"],["5/(x+2)","-2","+"],["(x-3)/x","0","+"],["-2/(x-1)^2","1","+"],["(x+4)/(x-6)","6","-"]
+! limbes ["7","x"],["x+1","x^3"],["2","x-5","-oo"],["x^2","x+1"]
+Q: $\lim_{x\to-\infty}e^x$ je?
+- Eksponent teži $-\infty$.
+= @0@
+# 0
+--- H
+! limjed ["1/(x-7)","7","+"],["-1/(x+3)","-3","-"]
+! limbes ["4","x^2"]
+Q: Koji oblik je neodređen?
++ $\infty-\infty$ | Rezultat zavisi od konkretnih funkcija.
+- $\infty+\infty$ | To je $\infty$.
+- $\frac{5}{\infty}$ | To je 0.
+- $2\cdot\infty$ | To je $\infty$.
+Q: $\lim_{x\to0^+}\ln x$ je:
++ $-\infty$ | Logaritam malih pozitivnih brojeva je jako negativan.
+- @0@ | @ln(1)=0@.
+- $+\infty$ | To je za @x->oo@.
+- @1@ | @ln(e)=1@.
+
+=== Pravila računanja limesa i direktno uvrštavanje | 20
+--- A
+Za „lijepe“ funkcije limes se dobija običnim uvrštavanjem. Ovdje učimo kada to smijemo i koja pravila važe.
+--- B
+Ako auto vozi ravnomjerno i put nema rupa, znaš gdje će biti za minut – samo produžiš. Neprekidne funkcije nemaju rupa, pa je limes jednak vrijednosti.
+--- C
+Ako postoje $\lim f=A$, $\lim g=B$ (konačni):
+$$\lim(f\pm g)=A\pm B,\quad\lim(fg)=AB,\quad\lim\frac fg=\frac AB\ (B\ne0),\quad\lim f^n=A^n$$
+Elementarne funkcije su neprekidne na svom domenu, pa za $a\in D_f$ (unutrašnja tačka): $\lim_{x\to a}f(x)=f(a)$.
+
+Rezultat uvrštavanja:
+| Oblik | Šta dalje
+| broj | to je limes
+| $\frac{c}{0}$, $c\ne0$ | jednostrani limesi ($\pm\infty$)
+| $\frac00$ | preurediti: faktori, racionalizacija, L'Hôpital
+--- D
+1. Uvijek prvo uvrsti.
+2. Ako dobiješ broj – gotovo.
+3. Ako dobiješ $\frac c0$ – ispitaj znak.
+4. Ako dobiješ neodređen oblik – biraj metodu.
+--- V
+{"t":"limit","f":"(x^2+1)/(x+2)","a":1,"v":[-1.5,5,-1,5],"cap":"Funkcija je u 1 neprekidna, pa je limes @f(1)=2/3@."}
+--- E
+!L limdir ["3x^2-x+2","2"],["(x-5)/(x+1)","3"],["sqrt(x+7)","2"]
+!S limdir ["(x^2-x)/(x^2+1)","-1"],["abs(x-4)+x","1"],["sqrt(x^2+9)-x","4"]
+!T limjed ["(x+3)/(x-1)","1","+"]
+!T limfak ["x^2-x-2","x-2",2]
+!T limdir ["(2^x+1)/(x^2-1)","3"]
+--- F
+X: $\frac{5}{0}$ pri uvrštavanju znači da je limes 0
+Y: Limes je beskonačan (po stranama)
+Z: Broj podijeljen sve manjim brojem raste.
+X: $\lim\frac fg=\frac{\lim f}{\lim g}$ i kad je $\lim g=0$
+Y: Pravilo važi samo za $\lim g\ne0$
+Z: Inače treba druga metoda.
+--- G
+! limdir ["x^3-2x","2"],["(x+4)/(x-3)","1"],["sqrt(3x+1)","5"],["(x^2-9)/(x+1)","2"],["x*abs(x)","-3"],["2^x-x","3"],["(1-x)/(1+x^2)","-2"],["cbrt(x+6)","2"]
+! limfak ["x^2-1","x+1",-1]
+! limjed ["2/(x+5)","-5","+"]
+--- H
+! limdir ["x^2-3x+1","4"],["(x+2)/(x^2+1)","1"],["sqrt(x-1)","10"]
+! limfak ["x^2-3x","x-3",3]
+Q: Uvrštavanje daje $\frac{0}{4}$. Limes je:
++ @0@ | Nula podijeljena brojem različitim od nule je nula.
+- neodređen | Neodređeno je samo $\frac00$.
+- $\infty$ | To bi bilo za $\frac40$.
+- @4@ | Brojnik teži nuli.
+
+=== Neodređeni oblik 0/0: rastavljanje i skraćivanje | 30
+--- A
+Ovo je najčešći tip na ispitu. Učimo zašto i kada smijemo skratiti „problematičan“ faktor.
+--- B
+Dva automobila staju na semaforu: obje brzine teže nuli, ali jedan koči dvostruko brže. Odnos brzina ima smisla iako su obje nula u trenutku stajanja. Oblik $\frac00$ znači: „odnos dvije veličine koje obje nestaju“ – treba ga tek otkriti.
+--- C
+Ako su $P(a)=0$ i $Q(a)=0$, oba polinoma su djeljiva sa $(x-a)$ (Bezuov stav): $P=(x-a)P_1$, $Q=(x-a)Q_1$. Tada
+$$\lim_{x\to a}\frac{P(x)}{Q(x)}=\lim_{x\to a}\frac{(x-a)P_1(x)}{(x-a)Q_1(x)}=\lim_{x\to a}\frac{P_1(x)}{Q_1(x)}$$
+**Zašto smijemo skratiti?** Jer u limesu $x\to a$ važi $x\ne a$, pa je $x-a\ne0$, a dijeljenje brojem različitim od nule je dozvoljeno.
+
+**Šta ne smijemo:** (1) skraćivati sabirke: $\frac{x+3}{x}$; (2) skraćivati faktor ako on **može** biti nula i nismo u limesu, bez navođenja uslova.
+--- D
+1. Uvrsti i potvrdi $\frac00$.
+2. Rastavi brojnik i nazivnik (oba imaju faktor @x-a@).
+3. Skrati uz obrazloženje $x\ne a$.
+4. Ponovo uvrsti; ako je opet $\frac00$, ponovi.
+--- V
+{"t":"limit","f":"(x^2-4)/(x^2-3x+2)","a":2,"v":[-2,6,-4,10],"open":[4],"cap":"Nakon skraćivanja: $\\frac{x+2}{x-1}$, a limes u 2 je 4."}
+--- E
+!L limfak ["x^2-16","x-4",4],["x^2+x","x",0],["x^2-5x+6","x-2",2]
+!S limfak ["x^2-9","x^2-2x-3",3],["x^2+3x+2","x^2-1",-1],["2x^2-x-1","x-1",1]
+!T limfak ["x^3-8","x^2-4",2],["x^3-3x+2","x^2-2x+1",1],["x^3+x^2-5x+3","x^3-x^2-x+1",1]
+--- F
+X: $\frac00=1$ ili $\frac00=0$
+Y: $\frac00$ je neodređeno
+Z: $\lim\frac{2x}{x}=2$, $\lim\frac{x^2}{x}=0$ – oba su oblika $\frac00$.
+X: $\frac{x^2-4}{x-2}$: skratim @x@ i dobijem $\frac{x-4}{-2}$
+Y: $\frac{(x-2)(x+2)}{x-2}=x+2$
+Z: Skraćuju se samo faktori, nikad dijelovi zbira.
+X: Nakon skraćivanja pišem rezultat bez $\lim$
+Y: Pišem $\lim$ sve do uvrštavanja
+Z: $\frac{x^2-4}{x-2}$ i njegov limes nisu isti objekat.
+--- G
+! limfak ["x^2-36","x-6",6],["x^2-2x","x-2",2],["x^2+5x+6","x+3",-3],["x^2-7x+12","x^2-9",3],["x^2-1","x^2-3x+2",1],["3x^2-12","x-2",2],["x^3-1","x-1",1],["x^3-4x","x^2-2x",2],["x^2-4x+4","x^2-4",2],["2x^2+5x-3","x+3",-3]
+--- H
+! limfak ["x^2-49","x-7",7],["x^2-x-6","x^2-9",3],["x^3+8","x+2",-2],["x^2-2x+1","x-1",1]
+Q: Zašto smijemo skratiti @x-2@ u $\lim_{x\to2}\frac{(x-2)(x+1)}{x-2}$?
++ Jer @x@ teži ka 2, ali nije jednako 2 | Zato je @x-2!=0@.
+- Jer je @x-2=0@ | Nulom se ne smije dijeliti.
+- Jer je @2-2=0@ pa se poništava | Nule se ne „poništavaju“.
+- Nije dozvoljeno | U limesu jeste.
+
+=== Limesi s korijenima: racionalizacija | 25
+--- A
+Kada $\frac00$ dolazi od korijena, faktor se otkriva množenjem konjugovanim izrazom.
+--- B
+Faktor @x-a@ je „sakriven“ u korijenu kao ključ u zaključanoj kutiji. Konjugovani izraz je alat koji otvara kutiju: @(sqrt(x)-2)*(sqrt(x)+2)=x-4@.
+--- C
+$$\frac{\sqrt{u}-c}{x-a}\cdot\frac{\sqrt u+c}{\sqrt u+c}=\frac{u-c^2}{(x-a)(\sqrt u+c)}$$
+Proširujemo razlomkom jednakim 1 (konjugovani izraz je blizu tačke različit od nule). Za kubni korijen: $(\sqrt[3]{u}-c)(\sqrt[3]{u^2}+c\sqrt[3]{u}+c^2)=u-c^3$.
+
+Za $\infty-\infty$: $\sqrt{u}-v=\frac{u-v^2}{\sqrt u+v}$.
+--- D
+1. Uvrsti; provjeri da je neodređen oblik.
+2. Pomnoži i podijeli konjugovanim izrazom onog dijela gdje je korijen.
+3. Primijeni razliku kvadrata samo na taj dio; drugi ostavi kao faktor.
+4. Skrati @x-a@ i uvrsti.
+--- V
+{"t":"limit","f":"(sqrt(x+4)-2)/x","a":0,"v":[-4,6,-0.2,0.6],"open":[0.25],"cap":"Limes u 0 je @1/4@."}
+--- E
+!L limkor [1,0,2,4],[1,0,3,9],[1,4,2,0]
+!S limkor [1,1,2,3],[2,1,3,4],[3,-2,1,1]
+T: $\lim_{x\to3}\frac{x-3}{\sqrt{x+1}-2}$ || (x-3)/(sqrt(x+1)-2)
+- Uvrštavanje: $\frac00$. Korijen je u nazivniku, proširujemo sa @sqrt(x+1)+2@.
+~ U nazivniku je razlika kvadrata: @x+1-4=x-3@ | (x-3)*(sqrt(x+1)+2)/(x-3)
+~ Skratimo @x-3!=0@ | sqrt(x+1)+2
+- Uvrstimo @x=3@: @2+2=4@.
+= @4@
+# 4
+T: $\lim_{x\to+\infty}\left(\sqrt{x^2+4x}-x\right)$ || sqrt(x^2+4x)-x
+- Oblik $\infty-\infty$. Proširimo konjugovanim.
+~ U brojniku @x^2+4x-x^2=4x@ | 4x/(sqrt(x^2+4x)+x)
+- Podijelimo sa @x>0@: $\frac{4}{\sqrt{1+\frac4x}+1}$.
+- $\frac4x\to0$, pa je limes $\frac{4}{1+1}$.
+= @2@
+# 2
+T: $\lim_{x\to1}\frac{\sqrt{x+3}-2}{\sqrt{x}-1}$ || (sqrt(x+3)-2)/(sqrt(x)-1)
+- $\frac00$; dva korijena, proširujemo s oba konjugovana izraza.
+~ Brojnik: @x+3-4=x-1@, nazivnik: @x-1@ | (x-1)*(sqrt(x)+1)/((x-1)*(sqrt(x+3)+2))
+~ Skratimo @x-1@ | (sqrt(x)+1)/(sqrt(x+3)+2)
+- Uvrstimo 1: @2/4@.
+= @1/2@
+# 1/2
+--- F
+X: Množim brojnik **i** nazivnik izrazom @sqrt(x)-2@
+Y: Množim konjugovanim @sqrt(x)+2@
+Z: Samo konjugovani daje razliku kvadrata.
+X: Nazivnik @(x-4)*(sqrt(x)+2)@ odmah izmnožim
+Y: Ostavim u faktorima
+Z: Inače se @x-4@ neće moći skratiti.
+--- G
+! limkor [1,0,5,25],[1,9,3,0],[1,-1,2,5],[2,4,2,0],[4,1,3,2],[1,7,3,2],[5,-1,2,1]
+Q: $\lim_{x\to4}\frac{x-4}{\sqrt x-2}$ || (x-4)/(sqrt(x)-2)
+~ @x-4=(sqrt(x)-2)*(sqrt(x)+2)@, skratimo | sqrt(x)+2
+- Uvrstimo 4.
+= @4@
+# 4
+Q: $\lim_{x\to+\infty}(\sqrt{x+1}-\sqrt x)$ || sqrt(x+1)-sqrt(x)
+~ Konjugovani izraz | 1/(sqrt(x+1)+sqrt(x))
+- Nazivnik raste bez granice.
+= @0@
+# 0
+Q: $\lim_{x\to+\infty}(\sqrt{x^2+6x}-x)$ || sqrt(x^2+6x)-x
+~ Konjugovani izraz | 6x/(sqrt(x^2+6x)+x)
+- Dijeljenje sa @x@ daje $\frac{6}{\sqrt{1+6/x}+1}\to\frac62$.
+= @3@
+# 3
+--- H
+! limkor [1,0,4,16],[1,16,4,0],[3,1,2,1],[1,5,3,4]
+Q: Konjugovani izraz od @sqrt(x+2)-3@ je:
++ @sqrt(x+2)+3@ | Mijenja se znak između članova.
+- @sqrt(x-2)+3@ | Izraz pod korijenom se ne mijenja.
+- @3-sqrt(x+2)@ | To je suprotan izraz.
+- @x+2-9@ | To je proizvod.
+
+=== Limesi racionalnih funkcija u beskonačnosti | 20
+--- A
+Ovi limesi daju horizontalne i kose asimptote. Postoji jednostavno pravilo – ali prvo ga razumijmo.
+--- B
+Plata raste 2 KM dnevno, a troškovi 3 KM dnevno. Početni iznosi nakon milion dana nisu važni – važan je odnos 2:3. Tako za velike @x@ odlučuju samo vodeći članovi.
+--- C
+Za $P$ stepena $m$ (vodeći $a$) i $Q$ stepena $n$ (vodeći $b$):
+$$\lim_{x\to\pm\infty}\frac{P(x)}{Q(x)}=\begin{cases}0,&m<n\\ \frac ab,&m=n\\ \pm\infty,&m>n\end{cases}$$
+Dokaz: brojnik i nazivnik dijelimo sa $x^n$; svi članovi $\frac{c}{x^k}$ teže nuli.
+--- D
+1. Uporedi stepene.
+2. Podijeli brojnik i nazivnik sa @x@ na stepen nazivnika.
+3. Članove $\frac{c}{x^k}$ zamijeni nulom.
+4. Kod $m>n$ odredi predznak: vodeći koeficijenti i parnost od $m-n$ za $x\to-\infty$.
+--- V
+{"t":"inf","f":"(3x^2-x)/(x^2+4)","y":[-2,6],"L":3,"cap":"Jednaki stepeni: graf se približava @y=3@."}
+--- E
+!L limbes ["2x+1","x-4"],["x","x^2+1"],["3x^2","x^2-5"]
+!S limbes ["4x^2-x+1","2x^2+3"],["1-3x","x+2","-oo"],["x^2+x","5-x"]
+!T limbes ["x^3-2x","2x^2+1","-oo"],["(2x-1)^2","x^2+x+1"],["5x^2-x^3","x^2+7"]
+--- F
+X: $\frac{\infty}{\infty}=1$
+Y: Uporedi vodeće članove
+Z: $\frac{2x}{x}\to2$, a ne 1.
+X: $\lim_{x\to-\infty}\frac{x^2}{x+1}=+\infty$
+Y: $-\infty$
+Z: Za velike negativne @x@ ponaša se kao @x@.
+--- G
+! limbes ["6x-1","2x+5"],["x^2+1","x^3-x"],["7x^2","3x^2-x+1"],["x^3","x^2-4"],["2-x","x+9"],["x^4+1","x^2","-oo"],["4x^3-x","2x^3+x^2"],["x^2-3","x+1","-oo"],["10x","x^2+25"],["(x+1)*(2x-3)","x^2"]
+--- H
+! limbes ["5x+2","x-1"],["x","x^2+9"],["2x^2-1","3x^2+x"],["x^2","x-2","-oo"]
+Q: Ako je stepen brojnika manji od stepena nazivnika, limes u beskonačnosti je:
++ @0@ | Nazivnik raste brže.
+- $\infty$ | To je kad je brojnik većeg stepena.
+- @1@ | Samo kod jednakih stepena i koeficijenata.
+- količnik vodećih koeficijenata | Samo za jednake stepene.
+
+=== Specijalni i trigonometrijski limesi | 25
+--- A
+Limes $\frac{\sin x}{x}$ je temelj za izvode sinusa i kosinusa.
+--- B
+Za vrlo mali ugao luk kružnice i visina tačke skoro su iste dužine – luk se „ispravi“. Zato je @sin(x)@ za mali @x@ približno @x@: npr. @sin(0.1)~=0.09983@.
+--- C
+$$\lim_{x\to0}\frac{\sin x}{x}=1,\qquad\lim_{x\to0}\frac{\operatorname{tg}x}{x}=1,\qquad\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12$$
+Dokaz prvog: za $0<x<\frac\pi2$ poredimo površine trougla, isječka i većeg trougla: $\sin x<x<\operatorname{tg}x$. Odatle $\cos x<\frac{\sin x}{x}<1$, a kako $\cos x\to1$, teorem o dvije funkcije („sendvič“) daje 1. Neparne/parne osobine daju i lijevu stranu.
+
+Uopštenje: $\frac{\sin u}{u}\to1$ kad god $u\to0$; izraz pod sinusom i u nazivniku mora biti **isti**.
+! Važi samo za radijane.
+--- D
+1. Uvrsti; provjeri $\frac00$.
+2. „Podmetni“ isti izraz u nazivnik: pomnoži i podijeli.
+3. Izdvoji $\frac{\sin u}{u}$ i zamijeni sa 1.
+4. Izračunaj preostali faktor.
+--- V
+{"t":"limit","f":"sin(x)/x","a":0,"v":[-8,8,-0.6,1.4],"open":[1],"cap":"@sin(x)/x@ u 0 nije definisano, ali limes je 1."}
+--- E
+!L limtrig ["s",3],["s",5,2],["t",4]
+!S limtrig ["ss",2,7],["c",3],["t",2,3]
+T: $\lim_{x\to0}\frac{\sin^2 3x}{x^2}$ || sin(3x)^2/x^2
+~ Zapišemo kao kvadrat | (sin(3x)/x)^2
+~ Podmetnemo 3 | (3*sin(3x)/(3x))^2
+- @sin(3x)/(3x)->1@, pa je limes @3^2@.
+= @9@
+# 9
+T: $\lim_{x\to\pi}\frac{\sin x}{x-\pi}$
+- Smjena @t=x-pi -> 0@: @sin(x)=sin(t+pi)=-sin(t)@.
+- $\lim_{t\to0}\frac{-\sin t}{t}=-1$.
+= @-1@
+# -1
+T: $\lim_{x\to0}\frac{\operatorname{tg}x-\sin x}{x^3}$ || (tg(x)-sin(x))/x^3
+~ Zajednički faktor @sin(x)@ | sin(x)*(1/cos(x)-1)/x^3
+~ Zajednički nazivnik | (sin(x)/x)*((1-cos(x))/x^2)*(1/cos(x))
+- Faktori teže redom ka $1,\ \frac12,\ 1$.
+= @1/2@
+# 1/2
+--- F
+X: $\frac{\sin 5x}{x}\to1$
+Y: $\to5$
+Z: Izraz pod sinusom i u nazivniku nisu isti.
+X: $\lim_{x\to\infty}\frac{\sin x}{x}=1$
+Y: $=0$
+Z: U beskonačnosti je brojnik ograničen, a nazivnik raste.
+--- G
+! limtrig ["s",7],["s",2,5],["t",3],["ss",4,9],["c",1],["c",4],["ss",6,2],["t",5,2],["s",1,3]
+Q: $\lim_{x\to0}x\cdot\operatorname{ctg}x$ || x*ctg(x)
+~ @ctg(x)=cos(x)/sin(x)@ | (x/sin(x))*cos(x)
+- $\frac{x}{\sin x}\to1$, @cos(x)->1@.
+= @1@
+# 1
+--- H
+! limtrig ["s",6],["ss",3,5],["c",2],["t",7]
+Q: $\lim_{x\to+\infty}\frac{\sin x}{x}$ je:
++ @0@ | Ograničeno kroz beskonačno.
+- @1@ | To je limes u nuli.
+- ne postoji | Amplituda se smanjuje na nulu.
+- $\infty$ | Brojnik je ograničen.
+
+=== Broj e i eksponencijalni limesi | 20
+--- A
+Oblik $1^\infty$ vodi do broja $e$. Ovi limesi objašnjavaju i izvode od @e^x@ i @ln(x)@.
+--- B
+U banci 1 KM uz 100 % godišnje: jednom godišnje dobiješ 2. Ako se kamata pripisuje češće, @(1+1/n)^n@: mjesečno 2,61; dnevno 2,714; stalno – najviše @e@, približno 2,71828.
+--- C
+$$\lim_{x\to\pm\infty}\left(1+\frac1x\right)^x=e,\quad\lim_{x\to0}(1+x)^{\frac1x}=e,\quad\lim_{x\to0}\frac{e^x-1}{x}=1,\quad\lim_{x\to0}\frac{\ln(1+x)}{x}=1$$
+Opšte: $\lim\left(1+\frac ax\right)^{bx}=e^{ab}$. Četvrti limes slijedi iz drugog: $\frac{\ln(1+x)}{x}=\ln(1+x)^{1/x}\to\ln e=1$. Treći iz četvrtog smjenom $t=e^x-1$.
+! $1^\infty$ **nije** 1: baza se približava 1, a eksponent raste – te dvije težnje se „bore“.
+--- D
+1. Provjeri da baza teži 1, a eksponent $\infty$.
+2. Bazu zapiši kao @1+1/t@.
+3. Eksponent napiši kao @t*k@.
+4. Rezultat je $e^k$.
+--- V
+{"t":"inf","f":"(1+1/x)^x","y":[0,4],"L":2.718281828,"two":false,"cap":"@(1+1/x)^x@ raste prema @e@, približno 2,718."}
+--- E
+!L lime [1,2],[3,1],[-1,1]
+!S lime [2,3],[-2,2],[5,-1]
+T: $\lim_{x\to+\infty}\left(\frac{x+3}{x+1}\right)^x$ || (x+3)/(x+1)
+~ Bazu zapišemo kao 1 plus ostatak | 1+2/(x+1)
+- Neka je $t=\frac{x+1}{2}$, tj. @x=2t-1@. Izraz je $\left(1+\frac1t\right)^{2t-1}$.
+- $\left[\left(1+\frac1t\right)^t\right]^2\to e^2$, a $\left(1+\frac1t\right)^{-1}\to1$.
+= $e^2$
+# e^2
+T: $\lim_{x\to0}\frac{e^{3x}-1}{x}$ || (e^(3x)-1)/x
+~ Podmetnemo 3 | 3*(e^(3x)-1)/(3x)
+- $\frac{e^u-1}{u}\to1$ za @u=3x@.
+= @3@
+# 3
+T: $\lim_{x\to0}\frac{\ln(1+5x)}{2x}$ || ln(1+5x)/(2x)
+~ Podmetnemo @5x@ | (5/2)*ln(1+5x)/(5x)
+- $\frac{\ln(1+u)}{u}\to1$.
+= @5/2@
+# 5/2
+--- F
+X: $\left(1+\frac1x\right)^x\to1^\infty=1$
+Y: $\to e$
+Z: $1^\infty$ je neodređeno.
+X: $\frac{e^{2x}-1}{x}\to1$
+Y: $\to2$
+Z: Eksponent i nazivnik moraju biti isti izraz.
+--- G
+! lime [1,3],[2,1],[4,1],[-3,1],[1,-2],[3,2],[-1,4]
+Q: $\lim_{x\to0}\frac{e^{5x}-1}{x}$
+- Podmetnemo 5: $5\cdot\frac{e^{5x}-1}{5x}$.
+= @5@
+# 5
+Q: $\lim_{x\to0}\frac{\ln(1+4x)}{x}$
+- $4\cdot\frac{\ln(1+4x)}{4x}$
+= @4@
+# 4
+Q: $\lim_{x\to0}\frac{e^{2x}-1}{\sin x}$
+- $2\cdot\frac{e^{2x}-1}{2x}\cdot\frac{x}{\sin x}$
+= @2@
+# 2
+--- H
+! lime [2,2],[-1,3],[6,1]
+Q: $\lim_{x\to0}\frac{e^x-1}{x}$ je:
++ @1@ | Osnovni limes.
+- @0@ | $\frac00$ nije 0.
+- @e@ | To je limes od $(1+x)^{1/x}$.
+- ne postoji | Postoji.
+Q: $\lim_{x\to0}\frac{\ln(1+x)}{x}$ je:
++ @1@ | Osnovni limes.
+- @0@ | $\frac00$ nije 0.
+- @e@ | Pogrešan specijalni limes.
+- $\infty$ | Brojnik i nazivnik su istog reda.
+
+=== L'Hôpitalovo pravilo | 30
+--- A
+Moćno pravilo za $\frac00$ i $\frac\infty\infty$ koje koristi izvode. Ako izvode još nisi učio, prvo prođi modul 7 pa se vrati; u koracima su svi izvodi ispisani.
+--- B
+Dva trkača istovremeno prolaze kroz start (oba na poziciji 0). Ko je „više“ odmakao odmah nakon starta? Odlučuje odnos njihovih **brzina** – a brzina je izvod.
+--- C
+Ako je $\lim\frac fg$ oblika $\frac00$ ili $\frac\infty\infty$, $f,g$ diferencijabilne u okolini i $g'\ne0$, te ako postoji $\lim\frac{f'}{g'}$ (konačan ili beskonačan), tada
+$$\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}$$
+Zašto u $\frac00$: blizu $a$ je $f(x)\approx f'(a)(x-a)$ i $g(x)\approx g'(a)(x-a)$, pa se $(x-a)$ krati.
+
+Ostali oblici se svode: $0\cdot\infty$ kao $\frac{f}{1/g}$; $\infty-\infty$ na zajednički nazivnik; $1^\infty,0^0,\infty^0$ preko $e^{g\ln f}$.
+! Deriviraj **odvojeno** brojnik i nazivnik. Pravilo ne važi za određene oblike.
+--- D
+1. Provjeri da je oblik $\frac00$ ili $\frac\infty\infty$.
+2. Izračunaj izvod brojnika i izvod nazivnika.
+3. Uprosti novi razlomak i uvrsti.
+4. Ako je opet neodređen, ponovi uz novu provjeru.
+--- V
+{"t":"plain","fs":["e^x-1","sin(2x)",{"f":"x","dash":true,"c":2,"l":"tangenta y = x"},{"f":"2x","dash":true,"c":3,"l":"tangenta y = 2x"}],"v":[-1.5,1.5,-2,2],"cap":"Blizu 0 funkcije se ponašaju kao svoje tangente, pa je odnos @1/2@."}
+--- E
+!L limlh ["x^2-4","x-2","2",1,"4"],["sin(x)","x","0",1,"1"],["e^x-1","x","0",1,"1"]
+!S limlh ["1-cos(x)","x^2","0",2,"1/2"],["ln(x)","x-1","1",1,"1"],["ln(x)","x","oo",1,"0","\\frac{\\infty}{\\infty}"]
+!T limlh ["x-sin(x)","x^3","0",3,"1/6"],["x^2","e^x","oo",2,"0","\\frac{\\infty}{\\infty}"]
+T: $\lim_{x\to0^+}x\ln x$ (oblik $0\cdot(-\infty)$)
+- Zapišemo kao razlomak: $\frac{\ln x}{1/x}$, oblik $\frac{-\infty}{\infty}$.
+- Izvod brojnika: @1/x@. Izvod nazivnika: $\left(\frac1x\right)'=-\frac1{x^2}$.
+- Količnik: $\frac{1/x}{-1/x^2}=-x\to0$.
+= @0@
+# 0
+--- F
+X: Deriviram razlomak pravilom količnika
+Y: Posebno $f'$, posebno $g'$
+Z: L'Hôpital nije izvod količnika.
+X: $\lim_{x\to1}\frac{x+1}{x}$ računam L'Hôpitalom: $\frac11=1$
+Y: Uvrštavanje: 2
+Z: Oblik $\frac21$ nije neodređen, pravilo ne važi.
+--- G
+! limlh ["x^2-1","x-1","1",1,"2"],["x^3-8","x-2","2",1,"12"],["sin(3x)","x","0",1,"3"],["e^(2x)-1","x","0",1,"2"],["ln(1+x)","x","0",1,"1"],["1-cos(2x)","x^2","0",2,"2"],["e^x-x-1","x^2","0",2,"1/2"],["x","e^x","oo",1,"0","\\frac{\\infty}{\\infty}"],["ln(x)","x^2","oo",1,"0","\\frac{\\infty}{\\infty}"],["x^2-x-2","x^2-4","2",1,"3/4"]
+--- H
+! limlh ["x^2-9","x-3","3",1,"6"],["sin(5x)","x","0",1,"5"],["e^x-e^(-x)","x","0",1,"2"]
+Q: Kada se L'Hôpital smije primijeniti?
++ za $\frac00$ i $\frac\infty\infty$ | Samo za ta dva oblika direktno.
+- uvijek | Za određene oblike daje pogrešan rezultat.
+- za $\frac{c}{0}$ | To nije neodređen oblik.
+- samo za polinome | Važi za sve diferencijabilne funkcije.
+Q: $\lim_{x\to0^+}x\ln x$ je:
++ @0@ | Nakon svođenja na razlomak.
+- $-\infty$ | Faktor @x@ brže teži nuli.
+- @1@ | Nije.
+- ne postoji | Postoji.
+
+=== Složeniji limesi | 25
+--- A
+Ovdje kombinujemo sve metode i učimo prepoznati koju upotrijebiti.
+--- B
+Majstor ne nosi samo čekić. Prvo pogleda kvar, pa bira alat. Tako i mi: prvo uvrstimo, prepoznamo oblik, pa biramo metodu.
+--- C
+| Oblik | Metoda
+| $\frac00$, polinomi | faktorizacija
+| $\frac00$, korijeni | racionalizacija
+| $\frac00$, sinus/tangens | specijalni limes
+| $\frac00$, $\frac\infty\infty$ ostalo | L'Hôpital
+| $\frac\infty\infty$, polinomi | vodeći članovi
+| $1^\infty$ | broj $e$
+| $\infty-\infty$ | zajednički nazivnik ili konjugovani izraz
+| $0\cdot\infty$ | svođenje na razlomak
+**Teorem o dvije funkcije:** ako $g\le f\le h$ i $\lim g=\lim h=L$, tada $\lim f=L$.
+
+**Brzina rasta** za $x\to+\infty$: $\ln x\ll x^n\ll e^x$.
+--- D
+1. Uvrsti i prepoznaj oblik.
+2. Izaberi metodu iz tabele.
+3. Preuredi i ponovo uvrsti.
+4. Provjeri grubo uvrštavanjem bliske vrijednosti.
+--- V
+{"t":"plain","fs":["ln(x)","x","x^2/4","e^x/10"],"v":[-1,8,-2,20],"cap":"Brzina rasta: logaritam, pa stepen, pa eksponencijalna."}
+--- E
+!L limfak ["x^2-6x+9","x^2-9",3]
+!L limbes ["x^2-4","3x^2+x"]
+!L limtrig ["s",4,3]
+!S limkor [2,3,3,3]
+!S lime [4,2]
+S: $\lim_{x\to1}\left(\frac{1}{x-1}-\frac{2}{x^2-1}\right)$ || 1/(x-1)-2/(x^2-1)
+- Oblik $\infty-\infty$. Zajednički nazivnik @(x-1)*(x+1)@.
+~ Svedemo | (x+1-2)/((x-1)*(x+1))
+~ Skratimo @x-1@ | 1/(x+1)
+- Uvrstimo 1.
+= @1/2@
+# 1/2
+T: $\lim_{x\to0}x\sin\frac1x$
+- $-1\le\sin\frac1x\le1$, pa je $-|x|\le x\sin\frac1x\le|x|$.
+- Obje granice teže 0.
+= @0@
+# 0
+T: $\lim_{x\to0^+}x^x$ (oblik $0^0$)
+- $x^x=e^{x\ln x}$, a $x\ln x\to0$.
+- Zbog neprekidnosti $e^u$: $e^0$.
+= @1@
+# 1
+!T limlh ["e^x-e^(-x)-2x","x^3","0",3,"1/3"]
+--- F
+X: $\lim(f\cdot g)=0\cdot\infty=0$
+Y: $0\cdot\infty$ je neodređeno
+Z: $x\cdot\frac1x\to1$, a $x\cdot\frac{1}{x^2}\to\infty$ za @x->0@ zdesna.
+X: $\lim_{x\to0}x\sin\frac1x$ ne postoji jer $\sin\frac1x$ nema limes
+Y: Limes je 0
+Z: Ograničeno puta nešto što teži nuli daje nulu.
+--- G
+! limfak ["x^3-27","x^2-9",3]
+! limbes ["3x^3-x","x^3+5x^2"]
+! limkor [1,12,4,4]
+! limtrig ["ss",5,8]
+! lime [1,5]
+! limlh ["x*e^x","e^x-1","0",1,"1"],["ln(cos(x))","x^2","0",2,"-1/2"]
+Q: $\lim_{x\to2}\left(\frac{1}{x-2}-\frac{4}{x^2-4}\right)$ || 1/(x-2)-4/(x^2-4)
+~ Zajednički nazivnik | (x+2-4)/((x-2)*(x+2))
+~ Skratimo | 1/(x+2)
+- Uvrstimo 2.
+= @1/4@
+# 1/4
+Q: $\lim_{x\to+\infty}\frac{\sin x}{x^2}$
+- Brojnik ograničen, nazivnik raste.
+= @0@
+# 0
+Q: $\lim_{x\to+\infty}\frac{x^5}{e^x}$
+- Eksponencijalna raste brže od svakog stepena (pet puta L'Hôpital).
+= @0@
+# 0
+--- H
+! limfak ["x^2-3x+2","x^2-4",2]
+! limbes ["1-x^2","2x^2+3"]
+! limtrig ["t",6,5]
+! limkor [1,8,3,1]
+Q: Koja metoda za $\lim_{x\to\infty}\left(1+\frac3x\right)^{2x}$?
++ broj $e$ | Oblik $1^\infty$.
+- faktorizacija | Nema $\frac00$.
+- racionalizacija | Nema korijena.
+- direktno uvrštavanje | Oblik je neodređen.

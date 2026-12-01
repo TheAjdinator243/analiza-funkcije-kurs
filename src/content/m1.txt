@@ -1,0 +1,789 @@
+MODUL Uvod u funkcije | Šta je funkcija, kako se čita njen graf i kako izgledaju sve važne vrste funkcija.
+
+=== Pojam funkcije: x, y i zapis f(x) | 25
+--- A
+Funkcija je centralni pojam cijelog kursa – i programiranja. Ovdje učimo šta je funkcija, šta su @x@ i @y@, i šta tačno znači zapis @f(x)@.
+--- B
+Funkcija je mašina: ubaciš ulaz, dobiješ **tačno jedan** izlaz. Automat za kafu: pritisneš dugme (ulaz), izađe jedno piće (izlaz). Ako isto dugme jednom da kafu, a drugi put čaj, automat je pokvaren – to nije funkcija. Dva različita dugmeta smiju davati isto piće, to nije problem.
+
+U programiranju je to isto: `double f(double x)` za isti argument vraća isti rezultat.
+--- C
+**Funkcija** $f:A\to B$ je pravilo koje **svakom** elementu @x@ skupa $A$ pridružuje **tačno jedan** element $y\in B$. Pišemo @y=f(x)@.
+- @x@ – **nezavisna varijabla** (ulaz, biramo je slobodno iz domena).
+- @y@ – **zavisna varijabla** (izlaz, zavisi od @x@).
+- @f@ – ime pravila. Zapis @f(x)@ čitamo „ef od iks“ i označava **vrijednost**, a ne proizvod @f@ i @x@.
+- $A$ je **domen** $D_f$, skup dozvoljenih ulaza. Skup svih izlaza zove se **skup vrijednosti** (slika) funkcije.
+
+**Test vertikalne prave:** kriva u ravni je graf funkcije ako je svaka vertikalna prava siječe najviše jednom.
+--- D
+1. Pogledaj pravilo i provjeri daje li za svaki ulaz tačno jedan izlaz.
+2. Odredi šta je ulaz, a šta izlaz (šta zavisi od čega).
+3. Pri uvrštavanju svako @x@ zamijeni zagradom sa zadanim brojem ili izrazom.
+4. Izračunaj po redoslijedu operacija.
+--- V
+{"t":"trace","f":"x^2-2x","v":[-3,5,-3,8],"x":2,"cap":"Povuci tačku (ili klikni na graf): za svaki @x@ postoji tačno jedna vrijednost @f(x)=x^2-2x@."}
+--- E
+L: Pravilo „svakom broju pridruži njegov dvostruki“ zapiši kao funkciju i izračunaj @f(3)@.
+- Ulaz je @x@, izlaz dvostruka vrijednost: @f(x)=2x@.
+- @f(3)=2*3=6@.
+= @f(x)=2x@, @f(3)=6@
+# 6
+!L vr ["x+4","3"],["2x-1","5"]
+S: Je li pravilo $y^2=x$ funkcija od @x@?
+- Za @x=4@ tražimo @y@ za koje je @y^2=4@: to su @y=2@ i @y=-2@.
+- Jedan ulaz ima dva izlaza, pa uslov „tačno jedan“ nije ispunjen.
+= Nije funkcija (vertikalna prava @x=4@ siječe krivu dvaput).
+!S vr ["x^2-3x","-2"],["(x+1)/(x-2)","4"]
+T: Za @f(x)=x^2+1@ odredi @f(a+1)@ || (a+1)^2+1
+- Svako @x@ zamijenimo cijelim izrazom @a+1@ u zagradi.
+~ Kvadrat zbira | a^2+2a+1+1
+~ Saberemo brojeve | a^2+2a+2
+T: Za @f(x)=3x-2@ uprosti $\frac{f(x+h)-f(x)}{h}$ || (3*(x+h)-2-(3x-2))/h
+~ Oslobodimo se zagrada | (3x+3h-2-3x+2)/h
+~ Poništimo @3x@ i 2 | 3h/h
+~ Skratimo @h@ (@h!=0@) | 3
+T: Taksi naplaćuje 3 KM start i 1,5 KM po kilometru. Zapiši funkciju cijene i izračunaj cijenu za 8 km.
+- Nezavisna varijabla je broj kilometara @x@, zavisna cijena.
+- @f(x)=3+1.5x@, uz @x>=0@.
+- @f(8)=3+12=15@.
+= @f(x)=3+1.5x@, cijena 15 KM
+# 15
+--- F
+X: @f(x)@ je „@f@ puta @x@“
+Y: @f(x)@ je vrijednost funkcije @f@ za ulaz @x@
+Z: @f@ je ime pravila, ne broj.
+X: Za @f(x)=x^2@: @f(x+1)=x^2+1@
+Y: @f(x+1)=(x+1)^2=x^2+2x+1@
+Z: Cijeli ulaz se kvadrira; zagrada je obavezna.
+X: @f(-2)@ za @x^2@: @-2^2=-4@
+Y: @(-2)^2=4@
+Z: Negativan broj se uvrštava u zagradi.
+--- G
+! vr ["x+7","-3"],["5-2x","4"],["x^2+x","3"],["x^2-4","-1"],["(2x+1)/(x-1)","3"],["x^3-x","-2"],["sqrt(x+5)","4"],["abs(x-6)","2"],["2x^2-3x+1","-2"]
+Q: Za @f(x)=x^2-x@ odredi i sredi @f(x+1)@ || (x+1)^2-(x+1)
+~ Kvadriramo i oslobodimo zagrade | x^2+2x+1-x-1
+~ Sredimo | x^2+x
+--- H
+Q: Šta je nezavisna varijabla u @y=f(x)@?
++ @x@ | Ulaz slobodno biramo iz domena.
+- @y@ | @y@ zavisi od @x@.
+- @f@ | @f@ je ime pravila.
+- @f(x)@ | To je izlaz.
+Q: Koje pravilo NIJE funkcija od @x@?
++ @x^2+y^2=1@ | Za @x=0@ je @y=1@ ili @y=-1@.
+- @y=x^2@ | Svaki ulaz ima jedan izlaz.
+- @y=5@ | Konstantna funkcija je funkcija.
+- @y=abs(x)@ | Svaki ulaz ima jedan izlaz.
+Q: Smiju li dva različita ulaza imati isti izlaz?
++ Da | Npr. @f(x)=x^2@: @f(2)=f(-2)@.
+- Ne | Zabranjeno je samo da jedan ulaz ima dva izlaza.
+- Samo ako su oba pozitivna | Takvo ograničenje ne postoji.
+- Samo kod linearnih funkcija | Linearna (nekonstantna) ih upravo nema.
+! vr ["x^2-5","-3"],["(x+6)/(x-1)","2"]
+
+=== Tabela vrijednosti i crtanje grafa | 20
+--- A
+Graf je slika funkcije: jednim pogledom vidimo gdje raste, gdje su nule i najveće vrijednosti. Naučit ćemo kako od formule doći do tabele, pa do grafa.
+--- B
+Graf je kao snimak temperature kroz dan: vodoravno ide vrijeme, uspravno temperatura. Svaka tačka kaže „u ovom trenutku bilo je toliko stepeni“. Da bismo ga nacrtali, izmjerimo nekoliko vrijednosti i povežemo ih – ali pažljivo, jer između mjerenja se može nešto desiti.
+--- C
+**Koordinatni sistem** čine dvije okomite brojevne prave: x-osa (apscisa) i y-osa (ordinata); sijeku se u ishodištu $O(0,0)$. Tačka $(a,b)$ leži @a@ vodoravno i @b@ uspravno od ishodišta.
+
+**Graf funkcije** je skup svih tačaka $(x,f(x))$, $x\in D_f$. Tačka $(a,b)$ leži na grafu ako i samo ako je @f(a)=b@.
+--- D
+1. Odredi za koje @x@ funkcija postoji.
+2. Izaberi nekoliko vrijednosti @x@ (negativne, nulu, pozitivne) i izračunaj @f(x)@.
+3. Ucrtaj tačke $(x,f(x))$.
+4. Poveži ih glatkom linijom, ali **ne preko** tačaka gdje funkcija ne postoji.
+--- V
+{"t":"trace","f":"x^2-4","v":[-4,4,-6,8],"x":-2,"cap":"Tabela za @f(x)=x^2-4@: $(-2,0),(-1,-3),(0,-4),(1,-3),(2,0)$. Pomjeri @x@ i provjeri tačke."}
+--- E
+L: Napravi tabelu za @f(x)=2x-1@, $x\in\{-1,0,1,2\}$.
+- @f(-1)=-3@, @f(0)=-1@, @f(1)=1@, @f(2)=3@.
+- Tačke leže na jednoj pravoj.
+= $(-1,-3),(0,-1),(1,1),(2,3)$
+L: Leži li tačka $(3,5)$ na grafu @f(x)=x^2-4@?
+- @f(3)=9-4=5@, a to je upravo druga koordinata.
+= Da
+L: Leži li tačka $(-2,3)$ na grafu @f(x)=1-2x@?
+- @f(-2)=1+4=5!=3@.
+= Ne
+S: Odredi @k@ da graf @f(x)=k*x+2@ prolazi kroz $(3,8)$.
+- Uslov: @f(3)=8@, tj. @3k+2=8 => k=2@.
+= @k=2@
+# 2
+S: Tabela za @f(x)=x^2-2x@, $x\in\{-1,0,1,2,3\}$.
+- @f(-1)=1+2=3@, @f(0)=0@, @f(1)=-1@, @f(2)=0@, @f(3)=3@.
+- Vrijednosti su simetrične oko @x=1@: graf je parabola s tjemenom $(1,-1)$.
+= $(-1,3),(0,0),(1,-1),(2,0),(3,3)$
+S: Za koje @x@ graf @f(x)=x^2-1@ ima visinu 8?
+- @x^2-1=8 => x^2=9@.
+= @x=3@ ili @x=-3@
+# 3;-3
+T: Tabela za @f(x)=1/x@ i objašnjenje zašto se grane ne spajaju.
+- @f(-2)=-1/2@, @f(-1)=-1@, @f(1)=1@, @f(2)=1/2@.
+- Za @x=0@ funkcija ne postoji. Blizu nule vrijednosti su ogromne: @f(0.01)=100@, @f(-0.01)=-100@.
+= Dvije odvojene grane; preko @x=0@ se ne povezuje.
+T: Komadna funkcija: @f(x)=x+2@ za @x<0@, @f(x)=x^2@ za @x>=0@. Izračunaj @f(-1), f(0), f(2)@.
+- @-1<0@: prva formula, @-1+2=1@.
+- @0>=0@: druga, @0@. @2>=0@: druga, @4@.
+- U @x=0@ lijeva grana završava praznim kružićem u $(0,2)$, a desna počinje punim u $(0,0)$.
+= @f(-1)=1, f(0)=0, f(2)=4@
+T: Odredi @a, b@ da graf @f(x)=a*x^2+b@ prolazi kroz $(1,5)$ i $(2,11)$.
+- @a+b=5@ i @4a+b=11@.
+- Oduzmemo prvu od druge: @3a=6 => a=2@, pa @b=3@.
+= @a=2, b=3@
+--- F
+X: Tačke @1/x@ za @x=-1@ i @x=1@ spajaju se crtom
+Y: Grane su odvojene
+Z: Između je @x=0@, gdje funkcija nije definisana.
+X: Tačka $(5,3)$ na grafu znači @f(3)=5@
+Y: @f(5)=3@
+Z: Prva koordinata je ulaz, druga izlaz.
+--- G
+! vr ["x^2-x-2","-1"],["3-x^2","2"],["1/(x+1)","1"],["x^3-2x","2"]
+Q: Odredi @k@ ako graf @y=k*x-3@ prolazi kroz $(2,5)$.
+- @2k-3=5@.
+= @k=4@
+# 4
+Q: Odredi @c@ ako graf @y=x^2+c@ prolazi kroz $(-3,4)$.
+- @9+c=4@.
+= @c=-5@
+# -5
+Q: Koja je druga koordinata tačke grafa @y=2x^2-x@ za @x=-2@?
+- @8+2=10@.
+= @10@
+# 10
+Q: Za koje @x@ je @3x-4=11@ (visina 11 na grafu)?
+- @3x=15@.
+= @x=5@
+# 5
+Q: Za koje @x@ graf @y=x^2-5@ ima visinu 4?
+- @x^2=9@.
+= $x=\pm3$
+# 3;-3
+Q: Komadna: @f(x)=1-x@ za @x<=1@, @f(x)=x^2@ za @x>1@. Izračunaj @f(1)+f(3)@.
+- @f(1)=0@, @f(3)=9@.
+= @9@
+# 9
+--- H
+Q: Tačka $(2,-1)$ na grafu znači:
++ @f(2)=-1@ | Prva koordinata je ulaz.
+- @f(-1)=2@ | Koordinate su zamijenjene.
+- nula funkcije je 2 | Nula ima drugu koordinatu 0.
+- @f(2)=1@ | Pogrešan predznak.
+Q: Koja tačka leži na grafu @y=x^2-3x@?
++ $(-1,4)$ | @1+3=4@.
+- $(-1,-2)$ | @-3*(-1)=+3@.
+- $(1,2)$ | @1-3=-2@.
+- $(3,9)$ | @9-9=0@.
+Q: Na y-osi leže tačke kod kojih je:
++ @x=0@ | Nema vodoravnog pomaka.
+- @y=0@ | To su tačke x-ose.
+- @x=y@ | To je simetrala kvadranata.
+- @x>0@ | To je desna poluravan.
+! vr ["x^2+2x-3","-3"],["4-x^3","1"]
+
+=== Linearne funkcije | 20
+--- A
+Linearna funkcija opisuje ravnomjernu promjenu. Njen nagib je prva verzija izvoda, pa je ova lekcija temelj modula 7.
+--- B
+Voda kaplje u posudu po 2 litra na sat, a na početku je bilo 5 litara: @f(x)=2x+5@. Broj 2 je brzina (nagib), 5 je početno stanje. Uspon puta od „10 %“ znači: na 100 m vodoravno penješ se 10 m – nagib 0,1.
+--- C
+@f(x)=k*x+n@. **Nagib** @k@ je promjena y po jedinici x: $k=\frac{\Delta y}{\Delta x}=\frac{y_2-y_1}{x_2-x_1}$. **Odsječak** @n=f(0)@ je presjek s y-osom.
+
+@k>0@: raste; @k<0@: opada; @k=0@: konstantna. Nula: @x=-n/k@ (@k!=0@). Paralelne prave imaju jednake nagibe; okomite imaju proizvod nagiba @-1@.
+
+Prava kroz $(x_0,y_0)$ s nagibom @k@: $y-y_0=k(x-x_0)$.
+--- D
+1. Iz dvije tačke izračunaj nagib.
+2. Uvrsti jednu tačku i nađi @n@.
+3. Zapiši @f(x)=k*x+n@ i provjeri drugom tačkom.
+4. Za crtanje su dovoljne dvije tačke, npr. presjeci s osama.
+--- V
+{"t":"param","f":"k*x+n","p":[["k",-4,4,1],["n",-4,4,1]],"cap":"Mijenjaj nagib @k@ i odsječak @n@."}
+--- E
+!L lin2 [0,1,2,5],[1,2,3,8],[0,3,4,-5]
+!S lin2 [-1,4,2,-2],[-2,-3,4,0]
+!S nule "3x-12"
+T: Odredi pravu kroz $(1,4)$ paralelnu s @y=-2x+7@.
+- Paralelne prave imaju isti nagib: @k=-2@.
+- @y-4=-2*(x-1) => y=-2x+6@.
+= @y=-2x+6@
+# -2x+6
+T: Odredi pravu kroz $(2,1)$ okomitu na @y=2x-5@.
+- Okomitost: @2k=-1 => k=-1/2@.
+- @y-1=-(1/2)*(x-2) => y=-x/2+2@.
+= @y=-x/2+2@
+# -x/2+2
+T: Nađi presjek pravih @y=2x-1@ i @y=-x+5@.
+- U presjeku su visine jednake: @2x-1=-x+5 => 3x=6 => x=2@.
+- @y=2*2-1=3@.
+= $(2,3)$
+--- F
+X: $k=\frac{x_2-x_1}{y_2-y_1}$
+Y: $k=\frac{y_2-y_1}{x_2-x_1}$
+Z: Nagib je visina kroz dužina.
+X: Nula od @y=2x+6@ je 6
+Y: Nula je @x=-3@, a 6 je presjek s y-osom
+Z: Nula se dobija iz @f(x)=0@.
+--- G
+! lin2 [0,-2,1,1],[2,3,4,7],[-1,1,1,-5],[3,0,0,6],[-2,5,2,7],[1,1,5,-1]
+! nule "2x+8","5-x","4x-6"
+Q: Nađi @x@-koordinatu presjeka pravih @y=3x-2@ i @y=x+6@.
+- @3x-2=x+6 => 2x=8@.
+= @x=4@
+# 4
+--- H
+! lin2 [0,2,3,8],[1,5,3,1]
+Q: Nagib prave @y=4-3x@ je:
++ @-3@ | Nagib je koeficijent uz @x@.
+- @4@ | To je odsječak.
+- @3@ | Pogrešan predznak.
+- @-3/4@ | Nagib se direktno očita.
+Q: Prava @y=5@:
++ ima nagib 0 | Vrijednost se ne mijenja.
+- ima nagib 5 | 5 je odsječak.
+- nije funkcija | To je konstantna funkcija.
+- prolazi kroz ishodište | @f(0)=5@.
+Q: Koja prava je paralelna s @y=2x+1@?
++ @y=2x-9@ | Isti nagib.
+- @y=-2x+1@ | Nagib je suprotan.
+- @y=x/2+1@ | Nagib je recipročan.
+- @y=-x/2+3@ | Ta je okomita.
+
+=== Kvadratne funkcije | 25
+--- A
+Parabola je prva kriva s ekstremom. Naučit ćemo naći tjeme, nule i nacrtati je.
+--- B
+Mlaz vode iz fontane ima oblik parabole: penje se, dostigne najvišu tačku i simetrično pada. Najviša tačka je tjeme; kroz nju prolazi osa simetrije.
+--- C
+@f(x)=a*x^2+b*x+c@, @a!=0@. Dopunjavanjem do kvadrata:
+$$f(x)=a\left(x+\frac{b}{2a}\right)^2+\frac{4ac-b^2}{4a}$$
+Kvadrat je najmanje 0, pa se ekstrem dostiže za $x_T=-\frac{b}{2a}$. **Tjeme** je $T\left(-\frac{b}{2a},\ f(-\frac{b}{2a})\right)$. Za @a>0@ parabola je otvorena gore (minimum), za @a<0@ dolje (maksimum). Presjek s y-osom je @c@.
+--- D
+1. Očitaj @a, b, c@ i smjer otvaranja.
+2. Izračunaj tjeme.
+3. Nađi nule (diskriminanta) i @f(0)=c@.
+4. Ucrtaj tačke i iskoristi simetriju oko @x=x_T@.
+--- V
+{"t":"param","f":"a*(x-p)^2+q","ref":"x^2","p":[["a",-3,3,1],["p",-4,4,0],["q",-4,4,0]],"cap":"Tjemeni oblik: tjeme je u $(p,q)$, a @a@ određuje širinu i smjer."}
+--- E
+!L tjeme [1,-4,3],[1,2,0],[-1,6,-5]
+!S tjeme [2,-8,5],[-1,-2,3]
+S: Zapiši u tjemenom obliku || x^2-6x+11
+~ Dopunimo do kvadrata: polovina od @-6@ je @-3@, kvadrat je 9 | x^2-6x+9+2
+~ Prva tri člana su kvadrat razlike | (x-3)^2+2
+!T tjeme [2,3,-2],[-3,4,1]
+T: Odredi @f(x)=a*x^2+b*x+c@ s nulama 1 i 3 i @f(0)=6@ || 2*(x-1)*(x-3)
+- Nule daju @f(x)=a*(x-1)*(x-3)@. Uslov @f(0)=3a=6@, pa je @a=2@.
+~ Pomnožimo zagrade | 2*(x^2-4x+3)
+~ Distributivnost | 2x^2-8x+6
+--- F
+X: $x_T=\frac{b}{2a}$
+Y: $x_T=-\frac{b}{2a}$
+Z: Tjeme je na sredini između nula, a one su $\frac{-b\pm\sqrt D}{2a}$.
+X: Tjeme od @(x+3)^2-1@ je $(3,-1)$
+Y: Tjeme je $(-3,-1)$
+Z: Kvadrat je nula za @x=-3@.
+--- G
+! tjeme [1,-2,-3],[1,6,5],[-1,4,0],[2,4,-1],[-2,8,-3],[3,-6,1]
+! nule "x^2-x-12","2x^2-5x+2","x^2-2x-2"
+Q: Najveća vrijednost funkcije @f(x)=-x^2+4x+1@ je:
+- @x_T=-4/(-2)=2@, @f(2)=-4+8+1=5@.
+= @5@
+# 5
+--- H
+! tjeme [1,-6,8],[-1,2,4],[2,-4,7]
+Q: Parabola @y=-x^2+3@ je:
++ otvorena dolje s maksimumom 3 | @a=-1<0@, tjeme $(0,3)$.
+- otvorena gore s minimumom 3 | @a@ je negativno.
+- otvorena dolje s maksimumom @-3@ | @f(0)=3@.
+- bez nula | Nule su @sqrt(3)@ i @-sqrt(3)@.
+Q: Ako je @a>0@ i @D<0@, parabola je:
++ cijela iznad x-ose | Nema nula, otvorena gore.
+- cijela ispod x-ose | To je za @a<0@.
+- dodiruje x-osu | To je za @D=0@.
+- siječe x-osu dvaput | To je za @D>0@.
+
+=== Racionalne funkcije | 20
+--- A
+Racionalna funkcija je količnik dva polinoma. Najčešće dolazi na ispitu, jer ima sve: prekide, asimptote, ekstreme.
+--- B
+Dijeliš 12 pizza na @x@ ljudi: svako dobije @12/x@. Što više ljudi, to manje – ali nikad nula. Što manje ljudi (bliže nuli), porcija raste bez granice. Zato graf ima „grane“ koje se približavaju osama, a nikad ih ne dodirnu.
+--- C
+$f(x)=\frac{P(x)}{Q(x)}$, gdje su $P,Q$ polinomi. Domen: svi @x@ za koje je $Q(x)\ne0$. Nule: nule brojnika koje su u domenu.
+
+Najjednostavnija: @f(x)=k/x@ (hiperbola). Funkcija $f(x)=\frac{a}{x-p}+q$ je pomjerena hiperbola: ne postoji za @x=p@, a za veliko @x@ približava se @q@.
+--- D
+1. Rastavi brojnik i nazivnik na faktore.
+2. Nule nazivnika isključi iz domena (prije skraćivanja!).
+3. Nule funkcije su preostale nule brojnika.
+4. Izračunaj @f(0)@ i nekoliko vrijednosti blizu isključenih tačaka.
+--- V
+{"t":"param","f":"a/(x-p)+q","p":[["a",-4,4,2],["p",-3,3,1],["q",-3,3,0]],"cap":"Pomjerena hiperbola: prekid u @x=p@, približavanje visini @q@."}
+--- E
+!L vr ["6/(x-1)","3"],["(x+2)/(x^2+1)","-1"]
+!L domen "1/(x-4)"
+!S nule "(x^2-4)/(x+1)","(x-3)/(x^2+2)","(x^2-x-6)/(x-3)"
+T: Uprosti i navedi uslov || (x^2-9)/(x^2-5x+6)
+- Nazivnik @(x-2)*(x-3)@: @x!=2@, @x!=3@.
+~ Rastavimo | ((x-3)*(x+3))/((x-2)*(x-3))
+~ Skratimo @x-3!=0@ | (x+3)/(x-2)
+T: Zapiši kao cijeli dio plus ostatak || (2x+5)/(x+1)
+~ @2x+5=2*(x+1)+3@ | (2*(x+1)+3)/(x+1)
+~ Razdvojimo razlomak | 2+3/(x+1)
+T: Saberi || 1/(x-2)+3/(x+2)
+~ Zajednički nazivnik | ((x+2)+3*(x-2))/((x-2)*(x+2))
+~ Sredimo brojnik i nazivnik | (4x-4)/(x^2-4)
+--- F
+X: Nula od $\frac{x^2-x-6}{x-3}$ su 3 i @-2@
+Y: Samo @-2@
+Z: @x=3@ nije u domenu.
+X: $\frac{x^2+1}{x}=x+1$
+Y: $\frac{x^2+1}{x}=x+\frac1x$
+Z: Svaki sabirak brojnika dijelimo nazivnikom.
+--- G
+! vr ["(x-1)/(x+2)","4"],["x^2/(x-3)","2"],["(3-x)/(x^2+x)","-2"]
+! domen "x/(x+5)","1/(x^2-9)","(x+1)/(x^2+4)"
+! nule "(x-5)/(x+2)","(x^2-9)/(x-1)","(x^2-2x)/(x-2)"
+Q: Uprosti uz uslov @x!=-2@ || (x^2+3x+2)/(x+2)
+~ Rastavimo brojnik | (x+1)*(x+2)/(x+2)
+~ Skratimo | x+1
+--- H
+! domen "1/(x^2-x)","(x+3)/(x-6)"
+! nule "(x^2-1)/(x+4)","(x^2-4)/(x-2)"
+Q: Koliko je @f(0)@ za $f(x)=\frac{x-6}{x+2}$?
++ @-3@ | @-6/2@.
+- @6@ | To je nula brojnika.
+- @3@ | Pogrešan predznak.
+- nije definisano | Nazivnik je 2.
+
+=== Korijenske funkcije | 20
+--- A
+Korijenske funkcije imaju ograničen domen i posebno ponašanje na rubu. Ovdje upoznajemo oblik grafa i pomjeranja.
+--- B
+Koliko je dug put stranice ako znaš površinu kvadrata? @sqrt(x)@. Površina od 0 do 1 brzo „povećava“ stranicu, a kasnije sve sporije: od 100 do 101 stranica se jedva promijeni. Zato je graf u početku strm, pa sve položeniji.
+--- C
+@f(x)=sqrt(x)@: domen $[0,+\infty)$, vrijednosti $[0,+\infty)$, strogo rastuća. @f(x)=cbrt(x)@: domen $\mathbb R$, neparna funkcija.
+
+Pomjeranja: $f(x-p)$ pomjera graf za @p@ **udesno**, $f(x)+q$ za @q@ **gore**, $-f(x)$ zrcali oko x-ose, $f(-x)$ oko y-ose.
+--- D
+1. Postavi uslov: izraz pod parnim korijenom @>=0@.
+2. Nađi početnu (rubnu) tačku grafa.
+3. Izračunaj nekoliko vrijednosti s potpunim kvadratima.
+4. Ucrtaj; kriva kreće iz ruba.
+--- V
+{"t":"param","f":"a*sqrt(x-p)+q","ref":"sqrt(x)","p":[["a",-3,3,1],["p",-4,4,0],["q",-3,3,0]],"v":[-5,9,-5,6],"cap":"Početna tačka je $(p,q)$."}
+--- E
+!L vr ["sqrt(x+1)","8"],["cbrt(x-3)","-5"]
+!L domen "sqrt(x-3)"
+!S domen "sqrt(6-2x)","sqrt(x^2-4)"
+S: Riješi @sqrt(x+2)=3@.
+- Desna strana je pozitivna, pa smijemo kvadrirati: @x+2=9@.
+- @x=7@; provjera: @sqrt(9)=3@.
+= @x=7@
+# 7
+T: Riješi @sqrt(x+6)=x@.
+- Lijeva strana je @>=0@, pa mora biti @x>=0@.
+- Kvadriramo: @x+6=x^2 => x^2-x-6=0@, @x=3@ ili @x=-2@.
+- @x=-2@ ne zadovoljava @x>=0@. Provjera: @sqrt(9)=3@.
+= @x=3@
+# 3
+!T domen "sqrt(x+4)+sqrt(2-x)"
+T: Odredi nule funkcije @f(x)=sqrt(x^2-9)@ i domen.
+- Uslov @x^2-9>=0@: nule su $\pm3$, parabola otvorena gore, pa $x\le-3$ ili $x\ge3$.
+- Korijen je nula kad je izraz pod njim nula: $x=\pm3$, obje u domenu.
+= nule @-3@ i @3@; $D_f=(-\infty,-3]\cup[3,+\infty)$
+# 3;-3
+--- F
+X: @sqrt(x-3)@ je graf pomjeren ulijevo
+Y: Pomjeren je **udesno** za 3
+Z: Vrijednost 0 dostiže se tek za @x=3@.
+X: Iz @sqrt(x+6)=x@ rješenja su 3 i @-2@
+Y: Samo 3
+Z: Kvadriranje može dodati lažna rješenja; uvijek provjeri.
+--- G
+! vr ["sqrt(2x+3)","3"],["sqrt(25-x^2)","-4"],["cbrt(x+1)","7"]
+! domen "sqrt(x+7)","sqrt(5-x)","sqrt(2x-9)","sqrt(9-x^2)"
+Q: Riješi @sqrt(x-1)=4@.
+- @x-1=16@.
+= @x=17@
+# 17
+Q: Riješi @sqrt(2x+3)=x@.
+- @x>=0@ i @x^2-2x-3=0@: @x=3@ ili @x=-1@ (odbacujemo).
+= @x=3@
+# 3
+Q: Riješi @cbrt(x)=-2@.
+- Kubiramo: @x=-8@.
+= @x=-8@
+# -8
+--- H
+! domen "sqrt(x-8)","sqrt(4-x)","sqrt(x^2-1)"
+Q: Najmanja vrijednost funkcije @f(x)=sqrt(x)+2@ je:
++ @2@ | Korijen je najmanje 0.
+- @0@ | Dodato je 2.
+- ne postoji | Dostiže se za @x=0@.
+- @1@ | Za @x=0@ je 2.
+Q: Koja funkcija je definisana za sve realne @x@?
++ @cbrt(x-5)@ | Neparni korijen nema ograničenja.
+- @sqrt(x-5)@ | Traži @x>=5@.
+- @root(4,x)@ | Parni korijen.
+- @1/sqrt(x)@ | Traži @x>0@.
+
+=== Eksponencijalne funkcije | 20
+--- A
+Eksponencijalne funkcije rastu brže od svakog polinoma. Funkcija @e^x@ je posebna jer je jednaka svom izvodu.
+--- B
+Viralna objava: svaki sat se broj pregleda udvostruči. Na početku ništa posebno, a nakon 20 sati više od milion. S druge strane, kafa se hladi: razlika temperature se svakih par minuta prepolovi i približava nuli, ali je nikad ne dostigne.
+--- C
+@f(x)=a^x@, @a>0, a!=1@. Domen $\mathbb R$, vrijednosti $(0,+\infty)$, @f(0)=1@.
+- @a>1@: strogo rastuća; za @x->-oo@ približava se 0, za @x->oo@ raste neograničeno.
+- @0<a<1@: strogo opadajuća.
+x-osa je horizontalna asimptota: graf joj se približava, a ne dodiruje je. $e^{-x}=\left(\frac1e\right)^x$ je opadajuća.
+--- D
+1. Odredi bazu i je li funkcija rastuća ili opadajuća.
+2. Izračunaj @f(0)@ i @f(1), f(-1)@.
+3. Odredi asimptotu (ako je dodana konstanta @q@, to je @y=q@).
+4. Nule traži rješavanjem eksponencijalne jednačine.
+--- V
+{"t":"param","f":"a^x+q","p":[["a",0.2,4,2],["q",-3,3,0]],"v":[-4,4,-4,8],"cap":"Za @a>1@ raste, za @a<1@ opada. Asimptota je @y=q@."}
+--- E
+!L vr ["2^x","3"],["3^x","-2"],["4*2^x","0"]
+!S expjed [3,1,-1,2],[2,1,2,-1]
+S: Odredi nulu i asimptotu funkcije @f(x)=2^x-8@.
+- @2^x=8=2^3 => x=3@.
+- Za @x->-oo@ je @2^x->0@, pa je asimptota @y=-8@.
+= nula @x=3@, asimptota @y=-8@
+# 3
+T: Odredi nule funkcije @f(x)=(x^2-4)*e^x@.
+- Proizvod je nula kad je neki faktor nula; @e^x>0@ nikad nije.
+- @x^2-4=0 => @ $x=\pm2$.
+= $x=\pm2$
+# 2;-2
+T: Odredi nule funkcije @f(x)=e^(2x)-4e^x+3@.
+- Smjena @t=e^x>0@: @t^2-4t+3=0@, @t=1@ ili @t=3@.
+- @e^x=1 => x=0@; @e^x=3 => x=ln(3)@.
+= @x=0@ ili @x=ln(3)@
+# 0;ln(3)
+T: Za @f(x)=5*(1/2)^(x/3)@ odredi kada je vrijednost 5/8.
+- @(1/2)^(x/3)=1/8=(1/2)^3@.
+- @x/3=3 => x=9@.
+= @x=9@
+# 9
+--- F
+X: @e^(-x)@ je negativna
+Y: $e^{-x}=\frac{1}{e^x}>0$
+Z: Minus u eksponentu ne mijenja predznak vrijednosti.
+X: @2^x@ i @x^2@ su ista vrsta funkcije
+Y: @2^x@ je eksponencijalna, @x^2@ stepena
+Z: Bitno je da li je @x@ u eksponentu ili u bazi – različita su i pravila deriviranja.
+--- G
+! vr ["2^x","-3"],["5^x","2"],["3*2^x","2"],["(1/2)^x","-4"],["1-3^x","1"]
+! expjed [2,1,0,4],[3,1,1,3],[5,-1,1,0]
+Q: Nula funkcije @f(x)=3^x-27@ je:
+- @3^x=3^3@.
+= @x=3@
+# 3
+Q: Nula funkcije @f(x)=(x+5)*e^(-x)@ je:
+- @e^(-x)>0@, pa @x+5=0@.
+= @x=-5@
+# -5
+--- H
+Q: Skup vrijednosti funkcije @e^x@ je:
++ $(0,+\infty)$ | Uvijek strogo pozitivno.
+- $[0,+\infty)$ | Nula se nikad ne dostiže.
+- $\mathbb R$ | Nema negativnih vrijednosti.
+- $(1,+\infty)$ | Npr. @e^(-1)<1@.
+Q: Funkcija @(1/3)^x@ je:
++ opadajuća | Baza je između 0 i 1.
+- rastuća | To važi za bazu veću od 1.
+- konstantna | Vrijednost zavisi od @x@.
+- neparna | @f(0)=1!=0@.
+Q: Horizontalna asimptota od @f(x)=e^x+2@ je:
++ @y=2@ | Za @x->-oo@ je @e^x->0@.
+- @y=0@ | Graf je pomjeren za 2 gore.
+- @x=2@ | To je vertikalna prava.
+- @y=3@ | To je @f(0)@.
+! expjed [2,1,-3,2]
+! vr ["2^x+1","-1"]
+
+=== Logaritamske funkcije | 20
+--- A
+Logaritamska funkcija je „ogledalo“ eksponencijalne. Ima prirodno ograničen domen i vertikalnu asimptotu.
+--- B
+Magnituda zemljotresa: svaki stepen više je 10 puta jači potres. Logaritam pretvara ogromne brojeve u male: @1000@ postaje 3, milion postaje 6. Zato raste sve sporije, ali nikad ne prestaje rasti.
+--- C
+$f(x)=\log_ax$, @a>0, a!=1@: domen $(0,+\infty)$, vrijednosti $\mathbb R$, nula @x=1@. Inverzna je funkciji @a^x@.
+- @a>1@: rastuća; @x->0@ zdesna daje @-oo@, pa je @x=0@ vertikalna asimptota.
+- @0<a<1@: opadajuća.
+Znak za @a>1@: @ln(x)<0@ za @0<x<1@, @ln(x)>0@ za @x>1@.
+--- D
+1. Postavi uslov argument @>0@.
+2. Nula: argument @=1@.
+3. Rub domena ispitaj kao asimptotu.
+4. Znak: uporedi argument s 1.
+--- V
+{"t":"param","f":"ln(x-p)+q","ref":"ln(x)","p":[["p",-4,4,0],["q",-3,3,0]],"v":[-5,9,-5,5],"cap":"Vertikalna asimptota je @x=p@."}
+--- E
+!L domen "ln(x-2)"
+!L logv [2,"32"]
+L: Nula funkcije @f(x)=ln(x-4)@.
+- @ln(u)=0@ za @u=1@: @x-4=1@.
+= @x=5@
+# 5
+!S domen "ln(x^2-9)"
+!S logjed [2,1,1,3]
+S: Odredi znak funkcije @f(x)=ln(x-1)@.
+- Domen @x>1@. Nula: @x-1=1 => x=2@.
+- Za @1<x<2@ argument je manji od 1, pa je @f<0@; za @x>2@ je @f>0@.
+= @f<0@ na $(1,2)$, @f>0@ na $(2,+\infty)$
+!T domen "ln((x+1)/(x-3))"
+T: Nule funkcije @f(x)=ln(x^2-3)@.
+- @x^2-3=1 => x^2=4@, $x=\pm2$.
+- Za oba je argument @1>0@, pa su u domenu.
+= $x=\pm2$
+# 2;-2
+T: Nule funkcije @f(x)=ln(x)^2-ln(x)-2@.
+- Domen @x>0@, smjena @t=ln(x)@: @t^2-t-2=0@, @t=2@ ili @t=-1@.
+= @x=e^2@ ili @x=1/e@
+# e^2;1/e
+--- F
+X: Nula od @ln(x)@ je @x=0@
+Y: Nula je @x=1@
+Z: @ln(0)@ ne postoji; @ln(1)=0@.
+X: @ln(x)>0@ za @x>0@
+Y: @ln(x)>0@ za @x>1@
+Z: Za @0<x<1@ logaritam je negativan.
+--- G
+! domen "ln(x+6)","ln(3-x)","ln(x^2-4)","ln(2x-5)","ln(x^2+1)"
+! logjed [3,1,-2,2],[10,1,0,1],[2,3,-1,3]
+Q: Nula funkcije @f(x)=ln(2x-5)@ je:
+- @2x-5=1@.
+= @x=3@
+# 3
+Q: Nula funkcije @f(x)=ln(x)-2@ je:
+- @ln(x)=2@.
+= @x=e^2@
+# e^2
+--- H
+! domen "ln(x-7)","ln(4-x^2)"
+Q: Za koje @x@ je @ln(x)<0@?
++ @0<x<1@ | Argument manji od 1.
+- @x<0@ | Tu logaritam ne postoji.
+- @x<1@ | Uključuje i nedozvoljene vrijednosti.
+- nikad | @ln(1/2)<0@.
+Q: Vertikalna asimptota od @ln(x+3)@ je:
++ @x=-3@ | Tu argument teži nuli.
+- @x=3@ | Pogrešan predznak.
+- @y=-3@ | To je horizontalna prava.
+- @x=0@ | Graf je pomjeren.
+Q: Inverzna funkcija od @e^x@ je:
++ @ln(x)@ | @ln(e^x)=x@.
+- @1/e^x@ | To je recipročna.
+- @e^(-x)@ | To je zrcaljenje oko y-ose.
+- @x^e@ | To je stepena funkcija.
+
+=== Trigonometrijske funkcije | 20
+--- A
+Učimo grafove sinusa, kosinusa i tangensa, njihov period i nule.
+--- B
+Plima i oseka, izmjena dana i noći, zvuk – sve se ponavlja. Sinus je „matematički val“: broj ispred (amplituda) mijenja visinu vala, broj uz @x@ mijenja koliko brzo se ponavlja.
+--- C
+@sin(x)@, @cos(x)@: domen $\mathbb R$, vrijednosti $[-1,1]$, osnovni period @2pi@. @tg(x)@: domen $x\ne\frac\pi2+k\pi$, period @pi@.
+
+Nule ($k\in\mathbb Z$): $\sin x=0\iff x=k\pi$; $\cos x=0\iff x=\frac\pi2+k\pi$; $\operatorname{tg}x=0\iff x=k\pi$.
+
+@f(x)=A*sin(b*x)@: amplituda $|A|$, period $T=\frac{2\pi}{|b|}$. Obrazloženje: @sin@ se ponavlja kad argument poraste za @2pi@, a @b*x@ poraste za @2pi@ kad @x@ poraste za $\frac{2\pi}{b}$.
+--- D
+1. Očitaj amplitudu i koeficijent uz @x@.
+2. Izračunaj period.
+3. Nule: argument izjednači sa @k*pi@ (sinus) ili @pi/2+k*pi@ (kosinus).
+4. Nacrtaj jedan period i ponavljaj.
+--- V
+{"t":"param","f":"a*sin(b*x)+q","p":[["a",-3,3,1],["b",0.5,4,1],["q",-2,2,0]],"v":[-7,7,-5,5],"cap":"Amplituda @a@, period @2pi/b@, pomak @q@."}
+--- E
+!L trig ["sin",5,6],["cos",1,1],["tg",-1,4]
+S: Period i amplituda funkcije @f(x)=3sin(2x)@.
+- Amplituda 3; period @2pi/2=pi@.
+= amplituda 3, period @pi@
+S: Riješi @sin(x)=1/2@ na $[0,2\pi)$.
+- Tablica: @pi/6@. Sinus je pozitivan i u 2. kvadrantu: @pi-pi/6=5pi/6@.
+= @pi/6@ i @5pi/6@
+# pi/6;5pi/6
+S: Nule funkcije @f(x)=cos(2x)@.
+- @2x=pi/2+k*pi => x=pi/4+k*pi/2@.
+= @x=pi/4+k*pi/2@, $k\in\mathbb Z$
+T: Riješi @2cos(x)^2-cos(x)=0@ na $[0,2\pi)$.
+- @cos(x)*(2cos(x)-1)=0@.
+- @cos(x)=0@: @pi/2, 3pi/2@. @cos(x)=1/2@: @pi/3, 5pi/3@.
+= @pi/3, pi/2, 3pi/2, 5pi/3@
+# pi/3;pi/2;3pi/2;5pi/3
+T: Skup vrijednosti funkcije @f(x)=2-3sin(x)@.
+- @-1<=sin(x)<=1@, pomnožimo sa @-3@ (okreće znakove): @-3<=-3sin(x)<=3@.
+- Dodamo 2: @-1<=f(x)<=5@.
+= $[-1,5]$
+T: Riješi @sin(x)=cos(x)@ na $[0,2\pi)$.
+- @cos(x)@ ne može biti 0 (tada je sinus $\pm1$), pa dijelimo: @tg(x)=1@.
+- @x=pi/4@ i @x=pi/4+pi=5pi/4@.
+= @pi/4@ i @5pi/4@
+# pi/4;5pi/4
+--- F
+X: Period od @sin(2x)@ je @4pi@
+Y: Period je @pi@
+Z: Veći koeficijent znači brže ponavljanje, dakle kraći period.
+X: @sin(x)=1/2@ samo za @pi/6@
+Y: i za @5pi/6@
+Z: Jednačine na kružnici najčešće imaju dva rješenja u krugu.
+--- G
+! trig ["cos",1,4],["sin",4,3],["cos",-1,3],["tg",5,4],["sin",-1,2],["cos",5,3]
+Q: Period funkcije @sin(4x)@ je:
+- @2pi/4@.
+= @pi/2@
+# pi/2
+Q: Period funkcije @cos(x/2)@ je:
+- $\frac{2\pi}{1/2}$.
+= @4pi@
+# 4pi
+Q: Najveća vrijednost funkcije @5+2cos(x)@ je:
+- @cos(x)<=1@.
+= @7@
+# 7
+Q: Riješi @cos(x)=-1@ na $[0,2\pi)$.
+- Tačka $(-1,0)$ na kružnici.
+= @x=pi@
+# pi
+--- H
+! trig ["sin",7,6],["cos",4,3],["tg",1,6]
+Q: Period funkcije @tg(x)@ je:
++ @pi@ | Predznaci sinusa i kosinusa se oba mijenjaju.
+- @2pi@ | To je period sinusa i kosinusa.
+- @pi/2@ | @tg(x+pi/2)!=tg(x)@.
+- @4pi@ | Najmanji period je @pi@.
+Q: Jednačina @sin(x)=2@:
++ nema rješenja | Sinus je između @-1@ i 1.
+- ima rješenje @pi/2@ | @sin(pi/2)=1@.
+- ima beskonačno rješenja | Vrijednost 2 se ne dostiže.
+- ima dva rješenja u krugu | Vrijednost 2 se ne dostiže.
+
+=== Kompozicija funkcija | 20
+--- A
+Kompozicija je „funkcija u funkciji“. Bez nje nema lančanog pravila – najvažnijeg pravila deriviranja.
+--- B
+U fabrici jedna mašina pere jabuke, druga ih cijedi. Izlaz prve je ulaz druge. Redoslijed je bitan: cijediti pa prati nije isto. Kao `f(g(x))` u programu: prvo se izvrši unutrašnji poziv.
+--- C
+$$(f\circ g)(x)=f(g(x))$$
+@g@ je **unutrašnja**, @f@ **vanjska** funkcija. Domen: svi @x@ iz $D_g$ za koje je $g(x)\in D_f$. Općenito $f\circ g\ne g\circ f$.
+
+Razlaganje: @sqrt(x^2+1)@ je vanjska @sqrt(u)@ i unutrašnja @u=x^2+1@. Vanjska je operacija koja se računa **posljednja**.
+--- D
+1. Napiši vanjsku funkciju s praznom zagradom umjesto @x@.
+2. U zagradu upiši cijelu unutrašnju funkciju.
+3. Sredi izraz.
+4. Provjeri domen polazne kompozicije, ne samo sređenog izraza.
+--- V
+{"t":"plain","fs":["x^2+1","sqrt(x)","sqrt(x^2+1)"],"v":[-4,4,-1,6],"cap":"Unutrašnja @x^2+1@, vanjska @sqrt(x)@ i kompozicija."}
+--- E
+!L komp ["2x+1","x-3","2x-5"],["x^2","x+2","(x+2)^2"],["sqrt(x)","x+4","sqrt(x+4)"]
+!S komp ["x^2-1","2x+1","4x^2+4x"],["1/x","x^2+3","1/(x^2+3)"],["e^x","-x^2","e^(-x^2)"]
+!T komp ["x/(x+1)","1/x","1/(1+x)"],["x^2+x","x-1","x^2-x"]
+T: Razloži @f(x)=ln(sin(x)+2)^3@ na vanjsku i unutrašnje funkcije.
+- Posljednja operacija je treći stepen: @u^3@.
+- Prije toga logaritam: @u=ln(v)@.
+- Najdublje: @v=sin(x)+2@.
+= @u^3@, @u=ln(v)@, @v=sin(x)+2@
+--- F
+X: @f(g(x))=f(x)*g(x)@
+Y: @g(x)@ se uvrštava umjesto @x@ u @f@
+Z: Kompozicija nije množenje.
+X: Za @f=x^2, g=x+1@: @f(g(x))=x^2+1@
+Y: @(x+1)^2@
+Z: Redoslijed: prvo @g@, pa @f@.
+--- G
+! komp ["3x-1","x+2","3x+5"],["x^2","3x","9x^2"],["x+5","x^2","x^2+5"],["1/x","x-4","1/(x-4)"],["x^2+2","x-1","x^2-2x+3"],["ln(x)","x^2+1","ln(x^2+1)"],["2^x","x+3","2^(x+3)"],["x^2-x","2x","4x^2-2x"]
+Q: Za @f(x)=x^2, g(x)=x-3@ izračunaj @f(g(5))@.
+- @g(5)=2@, @f(2)=4@.
+= @4@
+# 4
+Q: Za @f(x)=x^2, g(x)=x-3@ izračunaj @g(f(5))@.
+- @f(5)=25@, @g(25)=22@.
+= @22@
+# 22
+--- H
+! komp ["x^2","2x-1","(2x-1)^2"],["3x+2","x^2","3x^2+2"],["sqrt(x)","1-x","sqrt(1-x)"]
+Q: U @cos(5x-1)@ unutrašnja funkcija je:
++ @5x-1@ | Računa se prva.
+- @cos(x)@ | To je vanjska.
+- @5x@ | Argument je cijeli izraz @5x-1@.
+- @x-1@ | Koeficijent 5 također pripada argumentu.
+Q: Za @f(x)=x+1, g(x)=2x@: @f(g(3))@ je:
++ @7@ | @g(3)=6@, @f(6)=7@.
+- @8@ | To je @g(f(3))@.
+- @24@ | To je proizvod.
+- @10@ | To je zbir.
+
+=== Inverzna funkcija | 20
+--- A
+Inverzna funkcija „poništava“ djelovanje polazne. Tako su povezani korijen i kvadrat, logaritam i eksponent.
+--- B
+Šifra pomjera slova za 3 mjesta; dešifrovanje ih vraća nazad. Da bi dešifrovanje bilo moguće, dva različita slova ne smiju imati istu šifru. Isto važi za funkcije: inverz postoji samo ako različiti ulazi daju različite izlaze.
+--- C
+@f@ je **injektivna** ako iz $x_1\ne x_2$ slijedi $f(x_1)\ne f(x_2)$ (horizontalna prava siječe graf najviše jednom). Tada postoji $f^{-1}$ s osobinom
+$$f^{-1}(f(x))=x,\qquad f(f^{-1}(y))=y$$
+Domen inverzne je skup vrijednosti polazne i obrnuto. Grafovi su simetrični prema pravoj @y=x@.
+! $f^{-1}(x)$ nije $\frac{1}{f(x)}$.
+--- D
+1. Provjeri injektivnost (npr. stroga monotonost).
+2. Napiši @y=f(x)@ i izrazi @x@ preko @y@.
+3. Zamijeni imena @x@ i @y@.
+4. Provjeri kompozicijom.
+--- V
+{"t":"plain","fs":["2x+1","(x-1)/2",{"f":"x","dash":true,"c":3,"l":"y = x"}],"v":[-5,5,-4,5],"cap":"@f(x)=2x+1@ i njena inverzna simetrične su prema @y=x@."}
+--- E
+!L inv [1,5,0,1],[3,0,0,1],[2,-1,0,1]
+!S inv [4,3,0,5],[1,0,1,1]
+S: Inverz od @f(x)=e^x+2@.
+- @y=e^x+2 => e^x=y-2@, uz @y>2@.
+- Logaritmujemo: @x=ln(y-2)@.
+= $f^{-1}(x)=\ln(x-2)$, @x>2@
+# ln(x-2)
+!T inv [2,1,1,-3],[3,-2,2,1]
+T: Inverz od @f(x)=x^2-4@ za @x>=0@.
+- Na $[0,+\infty)$ funkcija je strogo rastuća, pa inverz postoji.
+- @x^2=y+4@, a zbog @x>=0@ uzimamo pozitivan korijen: @x=sqrt(y+4)@, @y>=-4@.
+= $f^{-1}(x)=\sqrt{x+4}$, @x>=-4@
+# sqrt(x+4)
+--- F
+X: $f^{-1}(x)=\frac{1}{f(x)}$
+Y: $f^{-1}$ je funkcija koja poništava @f@
+Z: Oznaka @-1@ ovdje nije eksponent.
+X: Inverz od @x^2@ na $\mathbb R$ je @sqrt(x)@
+Y: Inverz postoji tek na $[0,+\infty)$
+Z: Na cijelom $\mathbb R$ funkcija nije injektivna: @f(2)=f(-2)@.
+--- G
+! inv [1,-7,0,1],[5,0,0,1],[3,4,0,1],[1,2,0,3],[2,-5,0,3],[1,1,1,-2],[2,3,1,1],[1,-4,3,0]
+Q: Inverz od @f(x)=ln(x)-1@ je || e^(x+1)
+- @y+1=ln(x) => x=e^(y+1)@.
+= $f^{-1}(x)=e^{x+1}$
+# e^(x+1)
+Q: Za @f(x)=x^3@ izračunaj $f^{-1}(8)$.
+- Koji @x@ daje @x^3=8@?
+= @2@
+# 2
+--- H
+! inv [4,-3,0,1],[1,3,1,-1]
+Q: Ako je @f(2)=7@, onda je $f^{-1}(7)$:
++ @2@ | Inverz vraća ulaz.
+- @7@ | To je izlaz.
+- @1/7@ | Nije recipročna vrijednost.
+- @-2@ | Nema promjene predznaka.
+Q: Koja funkcija nema inverznu na $\mathbb R$?
++ @x^2@ | Nije injektivna.
+- @x^3@ | Strogo raste.
+- @2x-1@ | Strogo raste.
+- @e^x@ | Strogo raste.
+Q: Grafovi @f@ i $f^{-1}$ su simetrični prema:
++ pravoj @y=x@ | Zamjena koordinata.
+- x-osi | To je graf od @-f(x)@.
+- y-osi | To je graf od @f(-x)@.
+- ishodištu | To je osobina neparnih funkcija.

@@ -1,0 +1,524 @@
+MODUL Izvodi funkcija | Od nagiba pravca do izvoda složenih funkcija – svako pravilo s obrazloženjem zašto važi.
+
+=== Ideja izvoda: nagib, sekanta, tangenta, brzina | 30
+--- A
+Izvod mjeri koliko se brzo funkcija mijenja u **jednoj tački**. Iz njega čitamo rast, pad, ekstreme i oblik grafa.
+--- B
+Putovao si 120 km za 2 sata: prosječna brzina je 60 km/h. Ali brzinomjer u jednom trenutku pokazuje npr. 85. Kako izračunati **trenutnu** brzinu? Uzmi sve kraći vremenski razmak: posljednji minut, sekundu, stotinku… Prosjeci se približavaju jednom broju – to je trenutna brzina, odnosno izvod.
+
+Geometrijski: spojiš dvije tačke grafa (sekanta) i drugu primičeš prvoj. Sekanta se okreće u **tangentu** – pravu koja prati graf u toj tački.
+--- C
+Nagib sekante kroz $A(x_0,f(x_0))$ i $B(x_0+h,f(x_0+h))$:
+$$\frac{\Delta y}{\Delta x}=\frac{f(x_0+h)-f(x_0)}{h}\quad\text{(prosječna brzina promjene)}$$
+**Izvod** u $x_0$ je limes tih nagiba:
+$$f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}$$
+Značenja: nagib tangente; trenutna brzina promjene; ako je @s(t)@ put, @s'(t)@ je brzina, a izvod brzine ubrzanje. Oznake: $f'(x)$, $y'$, $\frac{dy}{dx}$.
+
+Jednačina tangente: $y-f(x_0)=f'(x_0)(x-x_0)$.
+! Ako limes ne postoji, izvod ne postoji: npr. @abs(x)@ u 0 ima „špic“. Ako je $f$ diferencijabilna u tački, onda je i neprekidna u njoj; obrnuto ne mora.
+--- D
+1. Izračunaj @f(x_0+h)@.
+2. Oduzmi @f(x_0)@.
+3. Podijeli sa @h@ i skrati.
+4. Pusti @h@ ka nuli.
+5. Za tangentu uvrsti tačku i nagib.
+--- V
+{"t":"secant","f":"x^2/2","x":1,"v":[-3,4,-2,7],"cap":"Smanjuj @h@: tačka B klizi ka A, a sekanta prelazi u tangentu."}
+{"t":"plain","f":"abs(x)","v":[-4,4,-1,4],"cap":"@abs(x)@ u nuli nema tangentu: lijevi nagib je @-1@, desni 1."}
+--- E
+L: Prosječna brzina promjene od @f(x)=x^2@ između 1 i 3.
+- $\frac{f(3)-f(1)}{3-1}=\frac{9-1}{2}$.
+= @4@
+# 4
+L: Nagib prave @y=3x-5@ i njen izvod.
+- Svaka sekanta leži na samoj pravoj, nagib je uvijek 3.
+= @3@
+# 3
+L: Trenutna brzina za @s(t)=t^2@ u @t=1@.
+- $\frac{(1+h)^2-1}{h}=\frac{2h+h^2}{h}=2+h\to2$.
+= @2@
+# 2
+!S tang ["x^2","2"],["x^2-3x","1"],["x^3","1"]
+T: Pokaži da @abs(x)@ nema izvod u 0.
+- Desno (@h>0@): $\frac{|h|}{h}=1$. Lijevo (@h<0@): $\frac{|h|}{h}=-1$.
+- Jednostrani limesi su različiti.
+= Izvod ne postoji
+!T tang ["1/x","2"]
+T: U kojoj tački je tangenta na @y=x^2-4x@ vodoravna?
+- $f'(x)=\lim_{h\to0}\frac{2xh+h^2-4h}{h}=2x-4$.
+- Vodoravna: nagib 0, @2x-4=0 => x=2@, @y=-4@.
+= $(2,-4)$
+--- F
+X: $f'(x_0)=\frac{f(x_0)}{x_0}$
+Y: $f'(x_0)=\lim\frac{f(x_0+h)-f(x_0)}{h}$
+Z: Nagib je odnos promjena, a ne odnos koordinata.
+X: U jednačinu tangente uvrstim @f'(x)@ kao izraz
+Y: Uvrstim broj $f'(x_0)$
+Z: Tangenta je prava s jednim nagibom.
+--- G
+! tang ["x^2+1","1"],["x^2-x","3"],["2x^2","-1"],["x^3-x","1"],["sqrt(x)","4"],["x^2-5x+6","2"],["x^3","-2"]
+Q: Prosječna promjena od @x^2+x@ između 0 i 4.
+- $\frac{20-0}{4}$
+= @5@
+# 5
+Q: Prosječna promjena od @x^3@ između 1 i 2.
+- $\frac{8-1}{1}$
+= @7@
+# 7
+Q: Izvod konstantne funkcije @f(x)=9@ u svakoj tački.
+- $\frac{9-9}{h}=0$
+= @0@
+# 0
+--- H
+Q: $f'(x_0)$ geometrijski je:
++ nagib tangente u $x_0$ | Granični položaj sekanti.
+- vrijednost funkcije | To je $f(x_0)$.
+- nagib sekante | To je prije limesa.
+- površina ispod grafa | To je integral.
+Q: Ako je @s(t)@ put, @s'(t)@ je:
++ trenutna brzina | Promjena puta po vremenu.
+- ubrzanje | To je drugi izvod.
+- prosječna brzina | To je prije limesa.
+- vrijeme | Nije.
+Q: @abs(x)@ u 0:
++ neprekidna, ali nema izvod | „Špic“.
+- ima izvod 0 | Jednostrani nagibi su $\pm1$.
+- ima izvod 1 | Samo zdesna.
+- prekidna | Limes je 0 = vrijednost.
+! tang ["x^2","3"],["x^2+2x","0"]
+
+=== Izvod po definiciji | 25
+--- A
+Prije pravila treba znati odakle dolaze. Ovdje računamo izvode direktno iz limesa.
+--- B
+To je kao da prvo ručno izgradiš nekoliko kuća, pa tek onda koristiš montažne elemente (pravila).
+--- C
+$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$$
+@h@ je mala promjena ulaza; brojnik je promjena izlaza. Uvrštavanje @h=0@ uvijek daje $\frac00$, pa izraz treba preurediti da se @h@ skrati.
+
+Osnovni rezultati: $(c)'=0$, $(x)'=1$, $(x^2)'=2x$, $\left(\frac1x\right)'=-\frac1{x^2}$, $(\sqrt x)'=\frac1{2\sqrt x}$.
+--- D
+1. Napiši @f(x+h)@ – svako @x@ zamijeni sa @(x+h)@.
+2. Oduzmi @f(x)@ i sredi; članovi bez @h@ moraju nestati.
+3. Skrati @h@.
+4. Uvrsti @h=0@.
+--- V
+{"t":"secant","f":"x^2-1","x":0.5,"v":[-3,4,-3,8],"cap":"Za @f(x)=x^2-1@ nagib sekante je @2x+h@, a tangente @2x@."}
+--- E
+!L defizv "3x+2","x^2","x^2+5x"
+!S defizv "2x^2-3x+1","x^3"
+S: Izvod od $\frac1x$ || (1/(x+h)-1/x)/h
+~ Zajednički nazivnik u brojniku | ((x-(x+h))/(x*(x+h)))/h
+~ Sredimo brojnik: @x-x-h=-h@ | (-h)/(h*x*(x+h))
+~ Skratimo @h@ | -1/(x*(x+h))
+- @h->0@: $-\frac{1}{x^2}$.
+= $f'(x)=-\frac1{x^2}$
+# -1/x^2
+T: Izvod od @sqrt(x)@ || (sqrt(x+h)-sqrt(x))/h
+~ Konjugovani izraz | (x+h-x)/(h*(sqrt(x+h)+sqrt(x)))
+~ Skratimo @h@ | 1/(sqrt(x+h)+sqrt(x))
+- @h->0@: $\frac{1}{2\sqrt x}$.
+= $f'(x)=\frac{1}{2\sqrt x}$
+# 1/(2sqrt(x))
+T: Izvod od @sin(x)@
+- $\sin(x+h)-\sin x=2\cos\left(x+\frac h2\right)\sin\frac h2$ (razlika sinusa).
+- Dijelimo sa @h@: $\cos\left(x+\frac h2\right)\cdot\frac{\sin\frac h2}{\frac h2}$.
+- Drugi faktor teži 1, prvi ka @cos(x)@.
+= $(\sin x)'=\cos x$
+# cos(x)
+!T defizv "x^3-2x^2"
+--- F
+X: @f(x+h)=f(x)+h@
+Y: Svako @x@ zamijeni sa @x+h@
+Z: Za @x^2@: @(x+h)^2=x^2+2x*h+h^2@, a ne @x^2+h@.
+X: @(x+h)^2=x^2+h^2@
+Y: @x^2+2x*h+h^2@
+Z: Upravo srednji član daje izvod.
+--- G
+! defizv "5x-1","x^2-3","3x^2","x^2-4x+2","4-x^2","x^3+1","2x^3","x^2-7x","x^2/2"
+Q: Izvod od $\frac{2}{x}$ po definiciji.
+- $\frac{2x-2(x+h)}{hx(x+h)}=\frac{-2}{x(x+h)}\to-\frac2{x^2}$
+= $-\frac{2}{x^2}$
+# -2/x^2
+--- H
+! defizv "x^2+x","4x","x^2-6","x^3-x"
+Q: Zašto smijemo skratiti @h@?
++ jer @h@ teži nuli, ali nije nula | Smisao limesa.
+- jer je @h=0@ | Nulom se ne dijeli.
+- jer je @h=1@ | Nije.
+- ne smijemo | U limesu smijemo.
+
+=== Konstanta, potencija, zbir i razlika | 30
+--- A
+Ovim pravilima deriviraš svaki polinom u nekoliko sekundi – uz razumijevanje zašto.
+--- B
+Ako jedan zaposleni zarađuje 10, a drugi 15 KM na sat, zajedno zarađuju 25 na sat: brzine se sabiraju. Ako svima udvostručiš platu, udvostruči se i brzina. Konstanta (fiksna kirija) se ne mijenja – njena brzina je 0.
+--- C
+$$(c)'=0,\quad(x^n)'=nx^{n-1},\quad(cf)'=cf',\quad(f\pm g)'=f'\pm g'$$
+**Zašto potencija?** $(x+h)^n=x^n+nx^{n-1}h+(\text{članovi s }h^2)$. Nakon oduzimanja $x^n$ i dijeljenja sa $h$ ostaje $nx^{n-1}+(\text{članovi s }h)\to nx^{n-1}$.
+
+**Zašto zbir?** Limes zbira je zbir limesa. **Zašto konstanta ispred?** Faktor se izvlači ispred limesa.
+
+Pravilo potencije važi za svaki realan eksponent: $\frac1{x^2}=x^{-2}$, $\sqrt x=x^{1/2}$.
+--- D
+1. Razlomke i korijene zapiši kao stepene.
+2. Deriviraj član po član.
+3. Eksponent spusti ispred i pomnoži koeficijentom; eksponent umanji za 1.
+4. Konstante nestaju.
+5. Vrati u oblik razlomka/korijena.
+--- V
+{"t":"tangent","f":"x^3/3-x","x":-1.5,"v":[-3.5,3.5,-4,4],"d":true,"cap":"Plava je funkcija, isprekidana njen izvod @x^2-1@."}
+--- E
+!L izv "7","x^5","3x^2+4x"
+!S izv "2x^4-5x^3+x-9",["1/x^3","-3/x^4"],"x^3/3-x^2/2+6x"
+!T izv ["sqrt(x)+1/x","1/(2sqrt(x))-1/x^2"],["x^2*sqrt(x)","(5/2)*x*sqrt(x)"],["(x^2-1)^2","4x^3-4x","4x*(x^2-1)"]
+--- F
+X: $(5)'=5$
+Y: $(5)'=0$
+Z: Konstanta se ne mijenja.
+X: $(x^4)'=4x^4$
+Y: $4x^3$
+Z: Eksponent se umanjuje za 1.
+X: $\left(\frac{1}{x^2}\right)'=\frac{1}{2x}$
+Y: $(x^{-2})'=-2x^{-3}=-\frac{2}{x^3}$
+Z: Prvo prebaci u negativan stepen.
+--- G
+! izv "x^7","4x^3-2x","x^2-6x+9","5-x^4","x^6/6",["2/x","-2/x^2"],"3x^5-x^3+8x-2",["x^3-1/x^2","3x^2+2/x^3"],["6sqrt(x)","3/sqrt(x)"],"(x+1)*5"
+--- H
+! izv "x^4-3x^2","2x^3+7",["1/x^4","-4/x^5"],"x^2/4-x"
+Q: $(3f(x)+2)'=$
++ $3f'(x)$ | Konstanta nestaje, faktor ostaje.
+- $3f'(x)+2$ | Izvod konstante je 0.
+- $f'(x)$ | Faktor 3 ostaje.
+- $3f(x)$ | Funkcija se derivira.
+
+=== Izvod proizvoda | 25
+--- A
+Kada su dvije funkcije pomnožene, ne smije se samo pomnožiti izvode. Ovdje učimo ispravno pravilo.
+--- B
+Pravougaonik sa stranicama @u@ i @v@ raste. Povećanje površine dolazi od produženja jedne stranice (traka $u'v$) **i** od produženja druge (traka $uv'$). Mali ugaoni kvadratić je zanemarivo mali.
+--- C
+$$(uv)'=u'v+uv'$$
+**Zašto?** $u(x+h)v(x+h)-u(x)v(x)=[u(x+h)-u(x)]v(x+h)+u(x)[v(x+h)-v(x)]$ (dodali smo i oduzeli isti izraz). Podijelimo sa $h$: prvi dio teži $u'v$ (jer je $v$ neprekidna), drugi $uv'$.
+
+Za tri faktora: $(uvw)'=u'vw+uv'w+uvw'$.
+--- D
+1. Označi @u@ i @v@.
+2. Posebno izračunaj @u'@ i @v'@.
+3. Uvrsti u formulu.
+4. Izvuci zajednički faktor i sredi.
+--- V
+{"t":"tangent","f":"x*e^(-x)","x":0.5,"v":[-1.5,6,-2,1.5],"d":true,"cap":"@f(x)=x*e^(-x)@, izvod @(1-x)*e^(-x)@: nula izvoda je u vrhu."}
+--- E
+!L izv ["x*(x+3)","2x+3"],["x^2*(x-1)","3x^2-2x"],["x*e^x","e^x*(1+x)"]
+!S izv ["x^2*e^x","x*e^x*(2+x)"],["x*ln(x)","ln(x)+1"],["(x^2+1)*(x^3-x)","5x^4-1"]
+!T izv ["x*sqrt(x+1)","(3x+2)/(2sqrt(x+1))"],["e^x*sin(x)","e^x*(sin(x)+cos(x))"],["x^2*ln(x)*3","3x*(2ln(x)+1)"]
+--- F
+X: $(x^2e^x)'=2xe^x$
+Y: $2xe^x+x^2e^x$
+Z: Zaboravljen drugi sabirak $uv'$.
+X: $(uv)'=u'v'$
+Y: $u'v+uv'$
+Z: Provjera: $(x\cdot x)'=2x$, a $1\cdot1=1$.
+--- G
+! izv ["x*(x-5)","2x-5"],["(x+1)*(x+2)","2x+3"],["x^3*e^x","x^2*e^x*(3+x)"],["x^2*ln(x)","x*(2ln(x)+1)"],["x*sin(x)","sin(x)+x*cos(x)"],["(x-1)*e^x","x*e^x"],["x^2*cos(x)","2x*cos(x)-x^2*sin(x)"],["(x^2-3)*e^x","e^x*(x^2+2x-3)"],["sqrt(x)*(x-1)","(3x-1)/(2sqrt(x))"],["e^x*ln(x)","e^x*(ln(x)+1/x)"]
+--- H
+! izv ["x*e^x","e^x*(x+1)"],["x^3*ln(x)","x^2*(3ln(x)+1)"],["(x+2)*(x-4)","2x-2"],["x*cos(x)","cos(x)-x*sin(x)"]
+Q: Pravilo proizvoda je:
++ $u'v+uv'$ | Da.
+- $u'v'$ | Provjeri na $x\cdot x$.
+- $u'v-uv'$ | To je brojnik količnika.
+- $u'+v'$ | To je za zbir.
+
+=== Izvod količnika i racionalne funkcije | 25
+--- A
+Racionalne funkcije deriviramo pravilom količnika. Ključna je pažnja s minusom i sređivanje.
+--- B
+Cijena po komadu je trošak kroz količina. Ako trošak raste, cijena raste (plus); ako količina raste, cijena pada (minus). Zato u formuli stoji minus ispred @v'@.
+--- C
+$$\left(\frac uv\right)'=\frac{u'v-uv'}{v^2},\quad v\ne0$$
+**Zašto?** Neka je $q=\frac uv$, tj. $u=qv$. Pravilo proizvoda: $u'=q'v+qv'$. Odatle $q'=\frac{u'-qv'}{v}=\frac{u'-\frac uvv'}{v}=\frac{u'v-uv'}{v^2}$.
+
+Posebno: $\left(\frac cv\right)'=-\frac{cv'}{v^2}$.
+--- D
+1. Označi brojnik @u@ i nazivnik @v@; izračunaj izvode.
+2. Uvrsti (redoslijed: prvo @u'v@).
+3. Oslobodi se zagrada u **brojniku**; nazivnik ostavi kao kvadrat.
+4. Rastavi brojnik na faktore.
+--- V
+{"t":"tangent","f":"x/(x^2+1)","x":0.5,"v":[-5,5,-1.2,1.2],"d":true,"cap":"Izvod je $\\frac{1-x^2}{(x^2+1)^2}$: nule u $\\pm1$."}
+--- E
+!L izv ["1/x","-1/x^2"],["x/(x+1)","1/(x+1)^2"],["3/(x-2)","-3/(x-2)^2"]
+!S izv ["(2x+1)/(x-3)","-7/(x-3)^2"],["x^2/(x-1)","(x^2-2x)/(x-1)^2","x*(x-2)/(x-1)^2"],["x/(x^2+1)","(1-x^2)/(x^2+1)^2"]
+!T izv ["(x^2-1)/(x^2+1)","4x/(x^2+1)^2"],["e^x/x","e^x*(x-1)/x^2"],["ln(x)/x","(1-ln(x))/x^2"]
+--- F
+X: $\frac{uv'-u'v}{v^2}$
+Y: $\frac{u'v-uv'}{v^2}$
+Z: Redoslijed mijenja predznak.
+X: $-(x^2+1)\cdot2x=-2x^3+2x$
+Y: $-2x^3-2x$
+Z: Minus djeluje na oba člana.
+--- G
+! izv ["5/x","-5/x^2"],["x/(x-4)","-4/(x-4)^2"],["(x-1)/(x+1)","2/(x+1)^2"],["(x^2+1)/x","(x^2-1)/x^2"],["1/(x^2+4)","-2x/(x^2+4)^2"],["x^2/(x+2)","x*(x+4)/(x+2)^2"],["(3x-2)/(x+5)","17/(x+5)^2"],["x/e^x","(1-x)/e^x"],["(x^2+3)/(x-1)","(x^2-2x-3)/(x-1)^2"],["sin(x)/x","(x*cos(x)-sin(x))/x^2"]
+--- H
+! izv ["x/(x+3)","3/(x+3)^2"],["(x+1)/(x-1)","-2/(x-1)^2"],["1/(x^2+1)","-2x/(x^2+1)^2"],["x^2/(x-3)","x*(x-6)/(x-3)^2"]
+Q: Nazivnik izvoda količnika je:
++ $v^2$ | Da.
+- $v$ | Mora biti kvadrat.
+- $v'$ | Nije.
+- $u^2$ | To je brojnik na kvadrat.
+
+=== Lančano pravilo | 30
+--- A
+Lančano pravilo derivira funkciju u funkciji. Bez njega ne ide skoro nijedan ozbiljan zadatak.
+--- B
+Zupčanici: prvi se okrene 3 puta brže od pedale, drugi 2 puta brže od prvog. Drugi je @2*3=6@ puta brži od pedale. Brzine u lancu se **množe**.
+--- C
+$$\left(f(g(x))\right)'=f'(g(x))\cdot g'(x)$$
+Riječima: izvod vanjske (unutrašnja ostaje netaknuta) puta izvod unutrašnje. **Zašto?** $\frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}$; u limesu dobijamo proizvod izvoda (kad je $\Delta u\neq0$; preostali slučaj se dokazuje posebno).
+
+Posebno: $(u^n)'=nu^{n-1}u'$. Za tri sloja množe se tri izvoda.
+--- D
+1. Odredi vanjsku (računa se posljednja) i unutrašnju @u@.
+2. Deriviraj vanjsku po @u@ i vrati @u@.
+3. Pomnoži sa @u'@.
+4. Ako je @u@ i sama složena, ponovi.
+--- V
+{"t":"tangent","f":"sin(2x)","x":0.3,"v":[-4,4,-3,3],"d":true,"cap":"Izvod od @sin(2x)@ je @2cos(2x)@: unutrašnja dvojka udvostručuje strminu."}
+--- E
+!L izv "(x+1)^3","(2x-1)^4","(x^2+3)^2"
+!S izv ["(x^2-3x)^3","3*(x^2-3x)^2*(2x-3)"],["1/(2x+1)^2","-4/(2x+1)^3"],["(5-x)^6","-6*(5-x)^5"]
+!T izv ["x*(x-2)^3","(x-2)^3+3x*(x-2)^2","(x-2)^2*(4x-2)"],["((x-1)/(x+1))^2","4*(x-1)/(x+1)^3"],["((2x+1)^2+x)^3","3*((2x+1)^2+x)^2*(8x+5)"]
+--- F
+X: $\left((2x+1)^5\right)'=5(2x+1)^4$
+Y: $10(2x+1)^4$
+Z: Množi se izvodom unutrašnje, 2.
+X: $\left((x^2)^3\right)'=3(2x)^2$
+Y: $3(x^2)^2\cdot2x=6x^5$
+Z: Unutrašnja ostaje nepromijenjena u vanjskom izvodu.
+--- G
+! izv "(3x+2)^4","(x-7)^5","(1-x)^3","(x^2+1)^4",["(x^3-x)^2","2*(x^3-x)*(3x^2-1)"],["1/(x-3)^2","-2/(x-3)^3"],["(4x-1)^3*2","24*(4x-1)^2"],["x^2*(x+1)^2","2x*(x+1)*(2x+1)"],["(x+1)^3/x","(x+1)^2*(2x-1)/x^2"],["(2x-3)^2*(x+1)","4*(2x-3)*(x+1)+(2x-3)^2","(2x-3)*(6x+1)"]
+--- H
+! izv "(x+4)^6","(5x-2)^3",["(x^2+x)^2","2*(x^2+x)*(2x+1)"],["1/(x+1)^3","-3/(x+1)^4"]
+Q: U $(f(g(x)))'$ množimo:
++ $f'(g(x))$ i $g'(x)$ | Lančano pravilo.
+- $f'(x)$ i $g'(x)$ | Vanjski izvod se računa u tački @g(x)@.
+- $f(x)$ i $g'(x)$ | Vanjska se mora derivirati.
+- $f'(g'(x))$ | Unutrašnja se ne derivira unutar vanjske.
+
+=== Izvodi korijenskih funkcija | 20
+--- A
+Korijen je stepen s razlomljenim eksponentom – pravilo potencije i lančano pravilo su dovoljni.
+--- B
+Strmina @sqrt(x)@ na početku je ogromna, a kasnije sve manja: kao učenje novog jezika – prve riječi brzo mijenjaju sve, kasnije napredak po satu opada.
+--- C
+$$(\sqrt x)'=\frac{1}{2\sqrt x},\qquad(\sqrt u)'=\frac{u'}{2\sqrt u},\qquad(\sqrt[n]{u})'=\frac{u'}{n\sqrt[n]{u^{n-1}}}$$
+**Zašto?** $(x^{1/2})'=\frac12x^{-1/2}=\frac{1}{2\sqrt x}$. U tačkama gdje je korijen nula izvod obično ne postoji (tangenta je uspravna ili je rub domena).
+--- D
+1. Prepoznaj izraz pod korijenom @u@.
+2. Izračunaj @u'@.
+3. Napiši $\frac{u'}{2\sqrt u}$ i skrati.
+4. U zbiru/proizvodu svedi na zajednički nazivnik.
+--- V
+{"t":"tangent","f":"sqrt(x)","x":1,"v":[-0.5,8,-0.5,3.5],"d":true,"cap":"Izvod @1/(2sqrt(x))@ je ogroman blizu nule."}
+--- E
+!L izv ["sqrt(x)","1/(2sqrt(x))"],["sqrt(x+5)","1/(2sqrt(x+5))"],["sqrt(3x)","3/(2sqrt(3x))"]
+!S izv ["sqrt(x^2+1)","x/sqrt(x^2+1)"],["sqrt(4-x^2)","-x/sqrt(4-x^2)"],["cbrt(x)","1/(3cbrt(x^2))"]
+!T izv ["x*sqrt(x^2+1)","(2x^2+1)/sqrt(x^2+1)"],["x/sqrt(x+1)","(x+2)/(2*(x+1)*sqrt(x+1))"],["sqrt((x-1)^3)","(3/2)*sqrt(x-1)"]
+--- F
+X: $(\sqrt{x^2+1})'=\frac{1}{2\sqrt{x^2+1}}$
+Y: $\frac{2x}{2\sqrt{x^2+1}}=\frac{x}{\sqrt{x^2+1}}$
+Z: Zaboravljen $u'=2x$.
+X: $(\sqrt x)'=\sqrt1=1$
+Y: $\frac{1}{2\sqrt x}$
+Z: Ne derivira se ispod korijena.
+--- G
+! izv ["sqrt(x-3)","1/(2sqrt(x-3))"],["sqrt(2x+1)","1/sqrt(2x+1)"],["sqrt(x^2-4)","x/sqrt(x^2-4)"],["sqrt(9-x^2)","-x/sqrt(9-x^2)"],["4sqrt(x)","2/sqrt(x)"],["x-sqrt(x)","1-1/(2sqrt(x))"],["sqrt(x^3+1)","3x^2/(2sqrt(x^3+1))"],["1/sqrt(x)","-1/(2x*sqrt(x))"],["(x-1)*sqrt(x)","(3x-1)/(2sqrt(x))"],["cbrt(x^2)","2/(3cbrt(x))"]
+--- H
+! izv ["sqrt(x+9)","1/(2sqrt(x+9))"],["sqrt(6x)","3/sqrt(6x)"],["sqrt(x^2+5)","x/sqrt(x^2+5)"],["sqrt(1-x)","-1/(2sqrt(1-x))"]
+Q: @sqrt(x)@ u 0:
++ nema konačan izvod | Nagib teži $+\infty$.
+- ima izvod 0 | Nagib raste neograničeno.
+- ima izvod @1/2@ | To je u @x=1@.
+- nije definisana | @sqrt(0)=0@.
+
+=== Izvodi eksponencijalnih funkcija | 25
+--- A
+@e^x@ je jednaka svom izvodu. Zato se pojavljuje u rastu, raspadu i skoro svakom ispitu.
+--- B
+Što je više bakterija, to ih se više rađa: brzina rasta proporcionalna je broju. Funkcija čija je brzina **jednaka** vrijednosti je upravo @e^x@.
+--- C
+$$(e^x)'=e^x,\quad(a^x)'=a^x\ln a,\quad(e^u)'=e^uu'$$
+**Zašto?** $\frac{e^{x+h}-e^x}{h}=e^x\cdot\frac{e^h-1}{h}\to e^x\cdot1$. Za bazu $a$: $a^x=e^{x\ln a}$ i lančano pravilo daje faktor $\ln a$.
+! Pravilo potencije **ne važi** za @e^x@: promjenljiva je u eksponentu.
+--- D
+1. Prepoznaj eksponent @u@.
+2. Prepiši cijeli stepen.
+3. Pomnoži sa @u'@ (i $\ln a$ za bazu $a$).
+4. Izvuci @e^u@ kao zajednički faktor.
+--- V
+{"t":"tangent","f":"e^x","x":0,"v":[-4,3,-1,8],"d":true,"cap":"Graf izvoda se poklapa s grafom funkcije."}
+--- E
+!L izv "e^x+x^2",["5e^x","5e^x"],"e^(3x)"
+!S izv ["e^(-x)","-e^(-x)"],"2^x",["x^2*e^(-x)","x*(2-x)*e^(-x)"]
+!T izv ["e^(-x^2)","-2x*e^(-x^2)"],["e^(1/x)","-e^(1/x)/x^2"],["(e^x-1)/(e^x+1)","2e^x/(e^x+1)^2"]
+--- F
+X: $(e^x)'=xe^{x-1}$
+Y: $e^x$
+Z: To je pravilo potencije, koje ovdje ne važi.
+X: $(e^{2x})'=e^{2x}$
+Y: $2e^{2x}$
+Z: Lančano pravilo.
+--- G
+! izv "e^(5x)",["e^(-2x)","-2e^(-2x)"],["x-e^x","1-e^x"],["e^(x^2)","2x*e^(x^2)"],"3^x",["(x+1)*e^x","(x+2)*e^x"],["x*e^(-2x)","(1-2x)*e^(-2x)"],["e^x/x^2","e^x*(x-2)/x^3"],["e^(x^2-x)","(2x-1)*e^(x^2-x)"],["e^x+e^(-x)","e^x-e^(-x)"]
+--- H
+! izv "e^(4x)",["e^(-x^2)","-2x*e^(-x^2)"],["x*e^(2x)","(1+2x)*e^(2x)"],"5^x"
+Q: Koja funkcija je jednaka svom izvodu?
++ @e^x@ | Da.
+- @2^x@ | Izvod ima faktor $\ln2$.
+- @x^2@ | Izvod je @2x@.
+- @e^(2x)@ | Izvod je @2e^(2x)@.
+
+=== Izvodi logaritamskih funkcija | 20
+--- A
+Izvod logaritma je jednostavan razlomak – zato je @ln@ omiljen u analizi.
+--- B
+Logaritam raste sve sporije: na @x=100@ strmina je samo @1/100@. Kao bogataš: dodatna 1 KM mu znači to manje što ih više ima.
+--- C
+$$(\ln x)'=\frac1x\ (x>0),\quad(\log_ax)'=\frac{1}{x\ln a},\quad(\ln u)'=\frac{u'}{u}$$
+**Zašto?** Iz $e^{\ln x}=x$ deriviranjem: $e^{\ln x}(\ln x)'=1$, tj. $x(\ln x)'=1$. Također $(\ln|x|)'=\frac1x$ za $x\ne0$.
+
+Savjet: prije deriviranja rastavi logaritam: $\ln\frac{u}{v}=\ln u-\ln v$ (uz $u,v>0$).
+--- D
+1. Ako može, pojednostavi pravilima logaritma.
+2. Napiši $\frac{u'}{u}$.
+3. Svedi na jedan razlomak.
+4. Zapamti domen: argument @>0@.
+--- V
+{"t":"tangent","f":"ln(x)","x":1,"v":[-0.5,7,-3,3],"d":true,"cap":"Izvod @1/x@ je pozitivan, ali opada."}
+--- E
+!L izv "ln(x)+x","3ln(x)",["ln(5x)","1/x"]
+!S izv "ln(x^2+1)",["x*ln(x)-x","ln(x)"],["ln(x)^2","2ln(x)/x"]
+!T izv ["ln((x-1)/(x+1))","2/((x-1)*(x+1))"],["ln(x)/x^2","(1-2ln(x))/x^3"],["ln(x+sqrt(x^2+1))","1/sqrt(x^2+1)"]
+--- F
+X: $(\ln5x)'=\frac1{5x}$
+Y: $\frac{5}{5x}=\frac1x$
+Z: Množi se sa @u'=5@.
+X: $(\ln^2x)'=\frac{2}{x}$
+Y: $\frac{2\ln x}{x}$
+Z: Vanjska je kvadrat: @2u*u'@ s @u=ln(x)@.
+--- G
+! izv ["ln(3x)","1/x"],["ln(x-4)","1/(x-4)"],["ln(x^2)","2/x"],"ln(2x+3)",["x^2*ln(x)","x*(2ln(x)+1)"],["ln(x)/x","(1-ln(x))/x^2"],["ln(x^2-9)","2x/(x^2-9)"],["ln(sin(x))","cos(x)/sin(x)"],["1/ln(x)","-1/(x*ln(x)^2)"],["ln(e^x+1)","e^x/(e^x+1)"]
+--- H
+! izv "ln(x+6)",["ln(x^2+4)","2x/(x^2+4)"],["x*ln(x)","ln(x)+1"],["ln(x)^3","3ln(x)^2/x"]
+Q: $(\ln 7)'=$
++ @0@ | @ln(7)@ je konstanta.
+- @1/7@ | Ne deriviramo po 7.
+- @7@ | Nije.
+- @1/x@ | To je izvod od @ln(x)@.
+
+=== Izvodi trigonometrijskih funkcija | 20
+--- A
+Izvodi sinusa i kosinusa kruže jedan u drugi; tangens se dobija količnikom.
+--- B
+Na ljuljački: kad si na vrhu (sinus maksimalan), brzina je 0; kad prolaziš sredinu, brzina je najveća. Brzina je pomaknuti val – kosinus.
+--- C
+$$(\sin x)'=\cos x,\quad(\cos x)'=-\sin x,\quad(\operatorname{tg}x)'=\frac{1}{\cos^2x},\quad(\operatorname{ctg}x)'=-\frac{1}{\sin^2x}$$
+Sinus: lekcija „Izvod po definiciji“. Kosinus: $\cos x=\sin\left(\frac\pi2-x\right)$ i lančano pravilo. Tangens: $\left(\frac{\sin x}{\cos x}\right)'=\frac{\cos^2x+\sin^2x}{\cos^2x}$.
+
+Inverzne: $(\operatorname{arctg}x)'=\frac1{1+x^2}$, $(\arcsin x)'=\frac1{\sqrt{1-x^2}}$. Za arkus tangens: iz $\operatorname{tg}y=x$ slijedi $\frac{y'}{\cos^2y}=1$, a $\cos^2y=\frac{1}{1+x^2}$.
+--- D
+1. Odredi argument @u@.
+2. Deriviraj vanjsku trigonometrijsku.
+3. Pomnoži sa @u'@.
+4. Stepene poput $\sin^2x$ čitaj kao $(\sin x)^2$.
+--- V
+{"t":"tangent","f":"sin(x)","x":0,"v":[-7,7,-2,2],"d":true,"cap":"Izvod sinusa je kosinus."}
+--- E
+!L izv "sin(x)+cos(x)","3sin(x)",["x-tg(x)","1-1/cos(x)^2"]
+!S izv "sin(4x)",["cos(x^2)","-2x*sin(x^2)"],["x*sin(x)","sin(x)+x*cos(x)"]
+!T izv ["sin(x)^2","2sin(x)*cos(x)","sin(2x)"],["sin(x)/(1+cos(x))","1/(1+cos(x))"],["arctg(1/x)","-1/(x^2+1)"]
+--- F
+X: $(\cos x)'=\sin x$
+Y: $-\sin x$
+Z: Kosinus iz maksimuma u 0 opada.
+X: $(\sin x^2)'=2\sin x\cos x$
+Y: $2x\cos x^2$
+Z: $\sin x^2$ je sinus od $x^2$, a $\sin^2x$ kvadrat sinusa.
+--- G
+! izv "2cos(x)","sin(3x)",["cos(5x)","-5sin(5x)"],"tg(2x)",["cos(x)^2","-2sin(x)*cos(x)"],["x^2*sin(x)","2x*sin(x)+x^2*cos(x)"],["sin(x)/x","(x*cos(x)-sin(x))/x^2"],["e^x*cos(x)","e^x*(cos(x)-sin(x))"],"arctg(2x)",["sin(x)*cos(x)","cos(x)^2-sin(x)^2","cos(2x)"]
+--- H
+! izv "sin(6x)",["cos(2x)","-2sin(2x)"],["x*cos(x)","cos(x)-x*sin(x)"],["sin(x)^3","3sin(x)^2*cos(x)"],"arctg(x)"
+
+=== Izvodi složenih funkcija | 30
+--- A
+Sada kombinujemo sva pravila. Ključ je prepoznati **posljednju** operaciju.
+--- B
+Luk se guli sloj po sloj izvana. Tako i izraz: prvo vanjska operacija, pa dublje.
+--- C
+Tabela odlučivanja:
+| Posljednja operacija | Pravilo
+| $+,-$ | član po član
+| $\cdot$ | proizvod
+| razlomačka crta | količnik
+| stepen, korijen, funkcija od izraza | lančano
+**Logaritamsko deriviranje** za $f^g$: $y=f^g\Rightarrow\ln y=g\ln f\Rightarrow\frac{y'}{y}=(g\ln f)'$, pa $y'=f^g\,(g\ln f)'$ (uz $f>0$).
+--- D
+1. Koja operacija se računa posljednja? To određuje prvo pravilo.
+2. Dijelove deriviraj odvojeno.
+3. Sastavi, pa tek onda sređuj.
+4. Faktoriši rezultat – trebaće za nule izvoda.
+--- V
+{"t":"tangent","f":"x^2*e^(-x)","x":1,"v":[-1.5,7,-1.5,2],"d":true,"cap":"Proizvod + lančano pravilo."}
+--- E
+!L izv ["e^(x^2+x)","(2x+1)*e^(x^2+x)"],["ln(3x^2+1)","6x/(3x^2+1)"],["sqrt(x^2+2x)","(x+1)/sqrt(x^2+2x)"]
+!S izv ["x*e^(-x^2)","(1-2x^2)*e^(-x^2)"],["ln(x)/sqrt(x)","(2-ln(x))/(2x*sqrt(x))"],["sin(e^x)","e^x*cos(e^x)"]
+!T izv ["x^x","x^x*(ln(x)+1)"],["sqrt((x-1)/(x+1))","1/((x+1)^2*sqrt((x-1)/(x+1)))"],["e^x*(x^2-2x+2)","x^2*e^x"]
+--- F
+X: $(x^x)'=x\cdot x^{x-1}$
+Y: $x^x(\ln x+1)$
+Z: Ni baza ni eksponent nisu konstantni.
+X: $(xe^{-x^2})'=e^{-x^2}\cdot(-2x)$
+Y: $e^{-x^2}+x\cdot(-2x)e^{-x^2}$
+Z: Zaboravljen je sabirak $u'v$.
+--- G
+! izv ["e^(sin(x))","cos(x)*e^(sin(x))"],["ln(ln(x))","1/(x*ln(x))"],["(x^2+1)*e^(2x)","2*(x^2+x+1)*e^(2x)"],["sqrt(ln(x))","1/(2x*sqrt(ln(x)))"],["x^2/e^x","x*(2-x)/e^x"],["ln(x^2-x+1)","(2x-1)/(x^2-x+1)"],["(ln(x)+1)^2","2*(ln(x)+1)/x"],["x*sqrt(4-x^2)","(4-2x^2)/sqrt(4-x^2)"],["e^x/(x+1)","x*e^x/(x+1)^2"],["arctg(x^2)","2x/(1+x^4)"]
+--- H
+! izv ["x*e^(-x)","(1-x)*e^(-x)"],["ln(sqrt(x))","1/(2x)"],["e^(2x)*sin(x)","e^(2x)*(2sin(x)+cos(x))"],["(x^2-1)^3","6x*(x^2-1)^2"],["sqrt(e^x)","sqrt(e^x)/2"]
+
+=== Drugi, treći i viši izvodi | 20
+--- A
+Izvod izvoda je drugi izvod. On opisuje zakrivljenost grafa.
+--- B
+Put – brzina – ubrzanje – trzaj: svaki je izvod prethodnog. Kad pritisneš gas, brzina se mijenja; to je drugi izvod puta.
+--- C
+$$f''=(f')',\quad f'''=(f'')',\quad f^{(n)}=\left(f^{(n-1)}\right)'$$
+Polinom stepena $n$: $f^{(n)}$ je konstanta, a $f^{(n+1)}=0$. $(e^x)^{(n)}=e^x$; $\sin$ se ponavlja nakon 4 izvoda.
+! Prije sljedećeg deriviranja uvijek sredi prethodni izvod.
+--- D
+1. Izračunaj i sredi prvi izvod.
+2. Deriviraj ga kao novu funkciju.
+3. Ponovi koliko treba.
+4. Faktoriši rezultat.
+--- V
+{"t":"plain","fs":["x^3/3-x","x^2-1","2x"],"v":[-3,3,-4,4],"cap":"Funkcija, prvi i drugi izvod."}
+--- E
+!L visi ["x^3",2],["x^4-2x^2",2],["e^x",3]
+!S visi ["x*e^x",2,"(x+2)*e^x"],["sin(x)",4,"sin(x)"],["1/x",2,"2/x^3"]
+!T visi ["x*ln(x)",3,"-1/x^2"],["e^(-x^2)",2,"(4x^2-2)*e^(-x^2)"],["x/(x^2+1)",2,"(2x^3-6x)/(x^2+1)^3"]
+--- F
+X: $f''=(f')^2$
+Y: $f''=(f')'$
+Z: Derivira se, ne kvadrira.
+X: $(x^3)''=3x^2\cdot2x$
+Y: $(3x^2)'=6x$
+Z: Prvi izvod se derivira kao obična funkcija.
+--- G
+! visi ["x^5",2],["2x^3-x^2+4",2],["x^4",3],["e^(2x)",2,"4e^(2x)"],["ln(x)",2,"-1/x^2"],["cos(x)",2,"-cos(x)"],["x^2*e^x",2,"(x^2+4x+2)*e^x"],["1/(x-1)",2,"2/(x-1)^3"],["sqrt(x)",2,"-1/(4x*sqrt(x))"],["x^3-6x^2+9x",3]
+--- H
+! visi ["x^4-x",2],["e^(-x)",2,"e^(-x)"],["x^3+2x",3],["1/x",2,"2/x^3"]
+Q: Ako je @s(t)@ put, @s''(t)@ je:
++ ubrzanje | Izvod brzine.
+- brzina | To je prvi izvod.
+- put | To je funkcija.
+- vrijeme | Nije.

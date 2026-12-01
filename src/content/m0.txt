@@ -1,0 +1,1030 @@
+MODUL Matematičke osnove i priprema | Sve što ti treba iz srednje škole, objašnjeno od početka: računanje, razlomci, stepeni, korijeni, jednačine, logaritmi i trigonometrija.
+
+=== Osnovne matematičke operacije | 20
+--- A
+Četiri operacije – sabiranje, oduzimanje, množenje i dijeljenje – temelj su svega što slijedi. Skoro svaka greška u analizi funkcije na kraju je računska greška, zato ovdje utvrđujemo šta operacije znače i kako su povezane.
+--- B
+Sabiranje je spajanje, oduzimanje je vraćanje unazad. Ako imaš 5 KM i dobiješ 3 KM, imaš 8 KM; ako ih potrošiš, vraćaš se na 5 KM. Množenje je skraćeno sabiranje: @4*3@ znači „četiri puta po tri“, @3+3+3+3@. Dijeljenje pita „koliko puta stane“: @12/3=4@ jer trojka u dvanaest stane četiri puta.
+
+Zašto se ne dijeli nulom? Pitanje @6/0@ glasi „koji broj pomnožen nulom daje 6?“. Takav broj ne postoji, jer je svaki broj puta nula jednak nuli. Ovo pravilo će kasnije određivati domen funkcija.
+--- C
+Za sve realne brojeve @a, b, c@ važe zakoni:
+| Zakon | Zapis | Riječima
+| Komutativnost | @a+b=b+a@, @a*b=b*a@ | redoslijed sabiraka i faktora nije važan
+| Asocijativnost | @(a+b)+c=a+(b+c)@ | grupisanje nije važno
+| Distributivnost | @a*(b+c)=a*b+a*c@ | faktor množi svaki sabirak u zagradi
+| Neutralni elementi | @a+0=a@, @a*1=a@ | nula i jedinica ništa ne mijenjaju
+Oduzimanje je sabiranje suprotnog broja: @a-b=a+(-b)@. Dijeljenje je množenje recipročnim brojem: @a/b=a*(1/b)@, uz @b!=0@.
+! Oduzimanje i dijeljenje NISU komutativni: @5-3!=3-5@ i @6/2!=2/6@.
+--- D
+1. Prepoznaj operacije u izrazu.
+2. Ako postoji zagrada s faktorom ispred, možeš prvo izračunati zagradu ili primijeniti distributivnost.
+3. Računaj jednu po jednu operaciju i prepisuj cijeli izraz nakon svakog koraka.
+4. Provjeri rezultat suprotnom operacijom (zbir oduzimanjem, količnik množenjem).
+--- V
+{"t":"line","cap":"Brojevna prava: pomjeraj tačku i posmatraj udaljenost od nule. Sabiranje pomjera udesno, oduzimanje ulijevo."}
+--- E
+!L calc "17+25-9","6*7-12","48/6+5"
+!S calc "5*(8-3)+4","(36+12)/(10-4)"
+S: Primijeni distributivnost || 3*(x+5)
+~ Trojka množi svaki sabirak u zagradi | 3*x+3*5
+~ Izračunamo @3*5=15@ | 3x+15
+!T calc "(7*8-6)/5+3*(9-4)","100-4*(3+2*(8-5))"
+T: Oslobodi se zagrada i sredi || 2*(3x-4)-5*(x-2)
+~ Distributivnost u prvoj zagradi: @2*3x=6x@, @2*(-4)=-8@ | 6x-8-5*(x-2)
+~ Distributivnost u drugoj: @-5*x=-5x@, a @-5*(-2)=+10@ | 6x-8-5x+10
+~ Saberemo članove s @x@ i slobodne članove | x+2
+--- F
+X: @3*(x+5)=3x+5@
+Y: @3*(x+5)=3x+15@
+Z: Faktor množi **svaki** sabirak u zagradi, ne samo prvi.
+X: @10-(4-1)=10-4-1=5@
+Y: @10-(4-1)=10-4+1=7@
+Z: Minus ispred zagrade mijenja predznak svakog člana u njoj.
+--- G
+! calc "34-18+7","9*6-20","72/8-3","4*(9-2)","(15+9)/(2*3)","7*(3+4)-5*6","(50-2*(6+4))/6"
+Q: Oslobodi se zagrade || 4*(x-3)
+~ Četvorka množi oba člana | 4x-12
+Q: Sredi || 5x+3-2x+8
+~ Grupišemo slične članove: @5x-2x@ i @3+8@ | 3x+11
+Q: Sredi || 3*(2x+1)-(x-4)
+~ Množimo prvu zagradu, u drugoj mijenjamo predznake | 6x+3-x+4
+~ Saberemo slične članove | 5x+7
+--- H
+! calc "8+4*2","(20-8)/4","3*(5+2)-6"
+Q: Koja jednakost je posljedica distributivnosti?
++ @a*(b+c)=a*b+a*c@ | Faktor množi svaki sabirak.
+- @a+b=b+a@ | To je komutativnost sabiranja.
+- @(a*b)*c=a*(b*c)@ | To je asocijativnost množenja.
+- @a*1=a@ | To je svojstvo neutralnog elementa.
+Q: Zašto @5/0@ nije definisano?
++ Jer ne postoji broj koji pomnožen nulom daje 5 | Dijeljenje je obrnuta operacija množenja.
+- Jer je rezultat 0 | Da je rezultat 0, moralo bi biti @0*0=5@, što nije tačno.
+- Jer je rezultat beskonačan broj | Beskonačno nije realan broj; količnik jednostavno ne postoji.
+- Jer 5 nije djeljivo sa 10 | To nema veze s dijeljenjem nulom.
+Q: Koji izraz je jednak @-(x-3)@?
++ @3-x@ | Predznaci oba člana se mijenjaju: @-x+3@.
+- @-x-3@ | I članu @-3@ se mijenja predznak u plus.
+- @x-3@ | Minus ispred zagrade nije primijenjen.
+- @x+3@ | Član @x@ treba dobiti minus.
+
+=== Redoslijed računskih operacija | 20
+--- A
+Kada u izrazu ima više operacija, svi moramo računati istim redom da bismo dobili isti rezultat. Taj dogovor koristiš svaki put kada uvrštavaš broj u funkciju.
+--- B
+Zamisli recept: „umuti jaja, dodaj brašno, peci“. Ako pečeš prije nego što dodaš brašno, rezultat je drugačiji. Tako i @2+3*4@: ako prvo sabereš dobiješ 20, a ispravno je 14, jer množenje ima prednost. Množenje „jače veže“ brojeve, jer je @3*4@ samo kratica za @3+3+3+3@.
+--- C
+Redoslijed: **1) zagrade**, **2) stepeni i korijeni**, **3) množenje i dijeljenje** (slijeva nadesno), **4) sabiranje i oduzimanje** (slijeva nadesno).
+
+Razlomačka crta je nevidljiva zagrada: $\frac{a+b}{c+d}=(a+b):(c+d)$. Isto važi za crtu korijena: $\sqrt{a+b}$ znači da se prvo računa $a+b$.
+! Minus ispred stepena: @-3^2=-9@ (stepen ima prednost), ali @(-3)^2=9@.
+--- D
+1. Pronađi najdublju zagradu (i brojnik, nazivnik, izraz pod korijenom).
+2. U njoj računaj stepene, pa množenje/dijeljenje, pa sabiranje/oduzimanje.
+3. Prepiši izraz s dobijenim brojem i ponovi postupak.
+4. Kad nema zagrada, isti redoslijed primijeni na cijeli izraz.
+--- V
+{"t":"param","f":"a+b*x","p":[["a",-4,4,2],["b",-3,3,1]],"cap":"U izrazu @a+b*x@ prvo se množi @b*x@, pa se dodaje @a@. Zato @a@ pomjera graf gore-dolje, a @b@ mijenja strminu."}
+--- E
+!L calc "2+3*4","20-12/4","(2+3)*4"
+!S calc "3+2^3*5","(8-2)^2/4-1","18/(3+6)*5"
+!T calc "2*(3+4^2)-(10-6)^3/8","(5^2-3*(2+6))/(7-2*3)+4","-3^2+(-3)^2-2*(1-4)^3"
+--- F
+X: @2+3*4=5*4=20@
+Y: @2+3*4=2+12=14@
+Z: Množenje ima prednost nad sabiranjem.
+X: @-3^2=9@
+Y: @-3^2=-(3^2)=-9@
+Z: Stepen se računa prije predznaka; da bi se kvadrirao cijeli broj @-3@, potrebna je zagrada.
+X: @24/4*2=24/8=3@
+Y: @24/4*2=6*2=12@
+Z: Množenje i dijeljenje su ravnopravni i računaju se slijeva nadesno.
+--- G
+! calc "7+2*9","30-18/3","(7+2)*9","4^2-3*5","2*3^2","(2*3)^2","50-2*(3+4)^2/7","(6+2*5)/(9-1)","-2^4+20","3*(2-(4-7))"
+--- H
+! calc "6+4*5","10-2^3","(4+2)^2/3-5","12/3*2+1"
+Q: Koja operacija se u izrazu @5+2*(8-3)^2@ računa prva?
++ @8-3@ | Zagrada ima najveći prioritet.
+- @5+2@ | Sabiranje je posljednje.
+- @2*8@ | Množenje čeka zagradu i stepen.
+- stepenovanje | Baza stepena je zagrada, koja mora biti izračunata prije.
+Q: Koliko je @-5^2@?
++ @-25@ | Kvadrira se samo 5, pa se doda minus.
+- @25@ | To bi bilo @(-5)^2@.
+- @-10@ | Kvadrat nije množenje sa 2.
+- @10@ | Kvadrat nije množenje sa 2.
+
+=== Pozitivni i negativni brojevi | 20
+--- A
+Negativni brojevi se pojavljuju u svakom zadatku: pri uvrštavanju, u diskriminanti, u tabelama predznaka. Ovdje učimo sigurno računati s predznacima.
+--- B
+Negativan broj je dug. Imaš @-5@ KM (dug 5); neko ti da 8 KM i sada imaš 3 KM: @-5+8=3@. Ako ti neko **oduzme dug** od 5 KM, bogatiji si za 5: @3-(-5)=8@. Zato „minus i minus“ daje plus.
+
+Za množenje: @3*(-4)@ su tri duga po 4 KM, ukupno @-12@. A @-3*(-4)@ znači da se tri takva duga brišu – dobitak 12.
+--- C
+Suprotan broj od @a@ je @-a@ i važi @a+(-a)=0@. Apsolutna vrijednost (udaljenost od nule) je iznos bez predznaka.
+| Operacija | Pravilo
+| zbir istih predznaka | saberi iznose, zadrži predznak
+| zbir različitih predznaka | oduzmi iznose, uzmi predznak broja s većim iznosom
+| proizvod ili količnik istih predznaka | pozitivan
+| proizvod ili količnik različitih predznaka | negativan
+| oduzimanje | @a-b=a+(-b)@
+Zašto je minus puta minus plus? Iz distributivnosti: @0=(-3)*(4+(-4))=-12+(-3)*(-4)@, pa @(-3)*(-4)@ mora biti @12@.
+--- D
+1. Oduzimanje pretvori u sabiranje suprotnog broja.
+2. Kod množenja prvo odredi predznak, pa pomnoži iznose.
+3. Kod stepena negativne baze: paran eksponent daje plus, neparan minus.
+4. Negativne brojeve pri uvrštavanju uvijek piši u zagradi.
+--- V
+{"t":"line","cap":"Negativni brojevi su lijevo od nule. Iznos (apsolutna vrijednost) je udaljenost od nule i nikad nije negativan."}
+--- E
+!L calc "-7+12","-4-9","5*(-6)"
+!S calc "-8-(-3)","(-6)*(-7)+10","(-36)/(-4)-15"
+!T calc "-2*(5-(-3))+(-4)^2","(-2)^3-(-3)*(4-9)","(-1)^5*(6-10)^2/(-8)"
+--- F
+X: @-4-9=5@
+Y: @-4-9=-13@
+Z: Dva duga se sabiraju. „Minus i minus daje plus“ važi za množenje i za @-(-b)@, a ne za sabiranje dugova.
+X: @-8-(-3)=-11@
+Y: @-8-(-3)=-8+3=-5@
+Z: Oduzimanje negativnog broja je dodavanje.
+--- G
+! calc "-9+4","-3-11","8-(-5)","-7*(-3)","(-45)/9","(-2)^4","(-3)^3","-6+(-4)*(-5)","(-8-2)/(3-8)","-(4-9)-(-2)^2"
+--- H
+! calc "-6-8","4-(-9)","(-5)*(-4)-30","(-2)^3+10"
+Q: Kakvog je predznaka proizvod pet negativnih brojeva?
++ negativan | Neparan broj minusa daje minus.
+- pozitivan | Parovi minusa daju plus, ali jedan minus ostaje.
+- nula | Nijedan faktor nije nula.
+- zavisi od iznosa | Predznak ne zavisi od iznosa.
+Q: Za @x=-2@ koliko je @x^2-3x@?
++ @10@ | @(-2)^2-3*(-2)=4+6@.
+- @-2@ | @-3*(-2)@ je @+6@, a ne @-6@.
+- @-10@ | @(-2)^2@ je @+4@.
+- @2@ | @(-2)^2=4@, a ne @-4@.
+
+=== Razlomci i operacije s razlomcima | 30
+--- A
+Razlomci se pojavljuju kao nagibi, vrijednosti ekstrema i kao racionalne funkcije. Ko sigurno sabira brojčane razlomke, znat će sabirati i razlomke s @x@.
+--- B
+Razlomak @3/4@ znači: cjelinu podijeli na 4 jednaka dijela i uzmi 3. Pice isječene na četvrtine i na šestine ne možeš direktno sabrati „komad plus komad“ jer komadi nisu isti. Zato prvo sve isiječemo na jednake (dvanaestine) – to je **zajednički nazivnik**.
+--- C
+Razlomak @a/b@ (@b!=0@): @a@ je brojnik, @b@ nazivnik.
+| Operacija | Pravilo
+| proširivanje i skraćivanje | $\frac ab=\frac{a\cdot k}{b\cdot k}$, @k!=0@
+| zbir | $\frac ab+\frac cd=\frac{ad+bc}{bd}$
+| proizvod | $\frac ab\cdot\frac cd=\frac{ac}{bd}$
+| količnik | $\frac ab:\frac cd=\frac ab\cdot\frac dc$
+Zašto se kod dijeljenja množi recipročnim? Pitanje „koliko polovina stane u 3?“ ima odgovor 6, a to je @3*2@.
+! Skraćivati se smiju samo **faktori** (dijelovi proizvoda), nikad sabirci: $\frac{a+b}{a}\ne b$.
+--- D
+1. Sabiranje: nađi najmanji zajednički sadržalac (NZS) nazivnika.
+2. Svaki razlomak proširi do tog nazivnika.
+3. Saberi ili oduzmi brojnike, nazivnik prepiši.
+4. Na kraju skrati. Kod množenja skraćuj prije množenja; dijeljenje pretvori u množenje.
+--- V
+{"t":"plain","f":"1/x","v":[-6,6,-5,5],"va":[0],"cap":"Graf @y=1/x@: što je nazivnik bliži nuli, vrijednost razlomka je po iznosu veća. U @x=0@ razlomak ne postoji."}
+--- E
+!L calc "1/5+2/5","2/3*3/4","1/2+1/3"
+!S calc "5/6-3/4","(2/3)/(4/9)","2+3/4-1/6"
+!T calc "(1/2+1/3)/(3/4-1/6)","(2/3-5/4)*(6/7)+1/2"
+T: Svedi na jedan razlomak || 1/x+2/(x+1)
+~ Zajednički nazivnik je @x*(x+1)@. Prvi razlomak proširimo sa @x+1@, drugi sa @x@ | (x+1)/(x*(x+1))+2x/(x*(x+1))
+~ Nazivnici su isti, saberemo brojnike | (x+1+2x)/(x*(x+1))
+~ Sredimo brojnik | (3x+1)/(x*(x+1))
+--- F
+X: @1/2+1/3=2/5@
+Y: @1/2+1/3=3/6+2/6=5/6@
+Z: Brojnici i nazivnici se ne sabiraju odvojeno. Provjera razumom: zbir mora biti veći od @1/2@, a @2/5@ je manji.
+X: $\frac{x+3}{3}=x$
+Y: $\frac{x+3}{3}=\frac x3+1$
+Z: 3 je u brojniku sabirak, a ne faktor. Skraćuju se samo faktori.
+--- G
+! calc "2/7+3/7","1/4+1/6","3/5-1/2","4/9*3/8","(5/6)/(10/3)","1-2/5","-1/3+3/4","(1/2)^2+1/4","(3/4)/(1/2+1/4)"
+Q: Svedi na jedan razlomak || 1/(x-1)-1/(x+1)
+~ Zajednički nazivnik @(x-1)*(x+1)@ | ((x+1)-(x-1))/((x-1)*(x+1))
+~ Minus mijenja oba predznaka: @x+1-x+1=2@ | 2/((x-1)*(x+1))
+--- H
+! calc "1/3+1/4","5/8-1/4","(3/5)/(9/10)","2/3*6/5"
+Q: Smije li se u $\frac{x(x-2)}{x-2}$ skratiti @x-2@?
++ Da, uz uslov @x!=2@ | @x-2@ je faktor, a za @x!=2@ nije nula.
+- Ne, nikada | Zajednički faktor se smije skratiti kada nije nula.
+- Da, bez ikakvog uslova | Za @x=2@ bi dijelili nulom.
+- Da, i rezultat je @x-2@ | Nakon skraćivanja ostaje @x@.
+Q: Koliko je $\frac{1}{\frac{2}{3}}$?
++ @3/2@ | Dijeljenje razlomkom je množenje recipročnim.
+- @2/3@ | Recipročna vrijednost nije izvršena.
+- @1/6@ | Nazivnici se ne množe bez okretanja.
+- @6@ | Provjera: @6*(2/3)=4@, a ne 1.
+
+=== Stepenovanje | 20
+--- A
+Polinomi, izvodi i eksponencijalne funkcije grade se od stepena. Ovdje učimo šta znače prirodan, nulti, negativan i razlomljen eksponent.
+--- B
+List papira presavijaš napola: nakon jednog savijanja 2 sloja, nakon dva 4, nakon tri 8. To je @2^n@. Ideš li unazad, svaki korak **dijeli** sa 2: @2^1=2@, @2^0=1@, @2^(-1)=1/2@. Tako nulti i negativni eksponenti nisu izmišljeni – oni nastavljaju obrazac.
+--- C
+Za @n@ prirodan broj: $a^n=\underbrace{a\cdot a\cdots a}_{n}$. Broj @a@ je **baza**, @n@ **eksponent**. Dalje, za @a!=0@:
+$$a^0=1,\qquad a^{-n}=\frac{1}{a^n},\qquad a^{\frac mn}=\sqrt[n]{a^m}\ (a>0)$$
+Posljednje slijedi iz zahtjeva $\left(a^{1/n}\right)^n=a$: broj čiji je @n@-ti stepen @a@ zove se @n@-ti korijen.
+! Izraz @0^0@ nije definisan, kao ni @0^(-1)@ (dijeljenje nulom).
+--- D
+1. Odredi šta je baza (pazi na zagradu i minus).
+2. Negativan eksponent: okreni bazu u recipročnu i eksponent učini pozitivnim.
+3. Razlomljen eksponent: nazivnik je korijen, brojnik stepen; korijen računaj prvi.
+4. Izračunaj ponovljenim množenjem.
+--- V
+{"t":"param","f":"a^x","p":[["a",0.3,3,2]],"v":[-4,4,-1,8],"cap":"Stepen s promjenljivim eksponentom. Za @x=0@ svaka kriva prolazi kroz 1, jer je @a^0=1@."}
+--- E
+!L calc "2^5","(-3)^2","5^0"
+!S calc "2^(-3)","(2/3)^3","(1/2)^(-2)"
+!T calc "8^(2/3)","16^(-3/4)","(-2)^(-3)+4^(1/2)"
+--- F
+X: @2^3=6@
+Y: @2^3=2*2*2=8@
+Z: Eksponent broji faktore, ne množi se s bazom.
+X: @2^(-3)=-8@
+Y: @2^(-3)=1/8@
+Z: Negativan eksponent daje recipročnu vrijednost, a ne negativan broj.
+--- G
+! calc "3^4","(-2)^5","-2^4","7^0","5^(-2)","(3/4)^2","(2/5)^(-1)","27^(1/3)","4^(3/2)","32^(-2/5)"
+--- H
+! calc "2^6","3^(-2)","25^(1/2)","(1/3)^(-2)"
+Q: Šta znači @a^(-1)@ za @a!=0@?
++ @1/a@ | Negativan eksponent je recipročna vrijednost.
+- @-a@ | To je suprotan broj.
+- @a-1@ | Eksponent nije sabirak.
+- @0@ | Recipročna vrijednost nikad nije nula.
+Q: Koliko je @(-1)^100@?
++ @1@ | Paran broj minusa daje plus.
+- @-1@ | To bi važilo za neparan eksponent.
+- @-100@ | Eksponent se ne množi s bazom.
+- @100@ | Eksponent se ne množi s bazom.
+
+=== Pravila sa stepenima | 25
+--- A
+Pravila sa stepenima omogućavaju sređivanje izraza bez računanja svakog stepena posebno. Koristit ćeš ih pri deriviranju i limesima.
+--- B
+Ako napišeš @a^2*a^3@ kao @(a*a)*(a*a*a)@, vidiš pet faktora. Zato se eksponenti **sabiraju**. Kod dijeljenja se faktori krate, pa se eksponenti oduzimaju. Stepen stepena, npr. @(a^2)^3@, su tri grupe po dva faktora: ukupno 6, dakle **množenje**.
+--- C
+Za @a,b>0@ i realne @m,n@:
+| Pravilo | Zašto
+| $a^m\cdot a^n=a^{m+n}$ | spajamo faktore
+| $\frac{a^m}{a^n}=a^{m-n}$ | kratimo faktore
+| $(a^m)^n=a^{mn}$ | @n@ grupa po @m@ faktora
+| $(ab)^n=a^nb^n$ | presložimo faktore
+| $\left(\frac ab\right)^n=\frac{a^n}{b^n}$ | množenje razlomaka
+! Za zbir nema pravila: @(a+b)^2=a^2+2a*b+b^2@, a ne @a^2+b^2@.
+--- D
+1. Sve baze svedi na iste (npr. @8=2^3@, @9=3^2@).
+2. Riješi zagrade pravilom stepena stepena.
+3. Kod množenja iste baze sabiraj, kod dijeljenja oduzimaj eksponente.
+4. Negativne eksponente na kraju napiši kao razlomke.
+--- V
+{"t":"plain","fs":["x","x^2","x^3"],"v":[-2.5,2.5,-4,4],"cap":"Stepene funkcije: paran eksponent daje simetričan graf, neparan mijenja znak zajedno s @x@."}
+--- E
+L: Uprosti || x^3*x^4
+~ Ista baza, množenje: eksponente sabiramo | x^(3+4)
+~ Saberemo | x^7
+L: Uprosti || x^9/x^5
+~ Ista baza, dijeljenje: eksponente oduzimamo | x^(9-5)
+~ Oduzmemo | x^4
+L: Uprosti || (x^2)^5
+~ Stepen stepena: eksponente množimo | x^(2*5)
+~ Pomnožimo | x^10
+S: Uprosti || (2x^3)^2*x
+~ Stepen proizvoda: svaki faktor se kvadrira | 2^2*(x^3)^2*x
+~ @2^2=4@, @(x^3)^2=x^6@ | 4x^6*x
+~ @x=x^1@, saberemo @6+1@ | 4x^7
+S: Uprosti || x^2/x^5
+~ Oduzmemo eksponente: @2-5=-3@ | x^(-3)
+~ Negativan eksponent je recipročna vrijednost | 1/x^3
+S: Izračunaj svodeći na bazu 2 || 8^2*4/16
+~ @8=2^3@, @4=2^2@, @16=2^4@ | (2^3)^2*2^2/2^4
+~ Stepen stepena: @(2^3)^2=2^6@ | 2^6*2^2/2^4
+~ Saberemo i oduzmemo eksponente: @6+2-4=4@ | 2^4
+~ Izračunamo | 16
+T: Uprosti (uz @x>0@) || x*sqrt(x)
+~ Korijen je eksponent @1/2@ | x^1*x^(1/2)
+~ Saberemo eksponente: @1+1/2=3/2@ | x^(3/2)
+T: Uprosti || (3x^2)^3/(9x^4)
+~ Stepen proizvoda u brojniku: @3^3=27@, @(x^2)^3=x^6@ | 27x^6/(9x^4)
+~ Podijelimo brojeve i oduzmemo eksponente | 3x^2
+T: Uprosti (uz @x>0@) || (x^2*sqrt(x))/x^(1/2)
+~ @sqrt(x)=x^(1/2)@; u brojniku je @x^(2+1/2)@ | x^(5/2)/x^(1/2)
+~ Oduzmemo: @5/2-1/2=2@ | x^2
+--- F
+X: @x^3*x^4=x^12@
+Y: @x^3*x^4=x^7@
+Z: Kod množenja istih baza eksponenti se sabiraju.
+X: @(x+2)^2=x^2+4@
+Y: @(x+2)^2=x^2+4x+4@
+Z: Kvadrat zbira ima i srednji član @2*x*2@.
+X: @(2x)^3=2x^3@
+Y: @(2x)^3=8x^3@
+Z: Stepen djeluje i na koeficijent.
+--- G
+Q: Uprosti || x^5*x^2
+~ Saberemo eksponente | x^7
+Q: Uprosti || x^8/x^2
+~ Oduzmemo eksponente | x^6
+Q: Uprosti || (x^3)^4
+~ Pomnožimo eksponente | x^12
+Q: Uprosti || (5x)^2
+~ Kvadriramo svaki faktor | 25x^2
+Q: Uprosti || x^3/x^7
+~ @3-7=-4@ | x^(-4)
+~ Recipročna vrijednost | 1/x^4
+Q: Uprosti || (2x^2)^3/x
+~ @2^3=8@, @(x^2)^3=x^6@ | 8x^6/x
+~ Oduzmemo eksponente | 8x^5
+Q: Uprosti || (x^4/x)^2
+~ U zagradi @x^(4-1)=x^3@ | (x^3)^2
+~ Množimo eksponente | x^6
+Q: Razvij || (x+3)^2
+~ @(a+b)^2=a^2+2a*b+b^2@ za @a=x, b=3@ | x^2+2*x*3+9
+~ Sredimo | x^2+6x+9
+Q: Razvij || (2x-1)^2
+~ @(a-b)^2=a^2-2a*b+b^2@ za @a=2x, b=1@ | (2x)^2-2*2x*1+1
+~ Sredimo | 4x^2-4x+1
+Q: Izračunaj || 9^2*3/27
+~ Svedemo na bazu 3 | 3^4*3/3^3
+~ @4+1-3=2@ | 9
+--- H
+Q: @x^6*x^2=@
++ @x^8@ | Eksponenti se sabiraju.
+- @x^12@ | Množe se samo kod stepena stepena.
+- @x^4@ | Oduzimaju se kod dijeljenja.
+- @2x^8@ | Baza se ne sabira.
+Q: @(x^4)^3=@
++ @x^12@ | Eksponenti se množe.
+- @x^7@ | Sabiraju se kod množenja istih baza.
+- @x^64@ | Eksponent se ne stepenuje.
+- @3x^4@ | Stepen nije množenje.
+Q: @(3x^2)^2=@
++ @9x^4@ | Kvadrira se i 3 i @x^2@.
+- @3x^4@ | I koeficijent 3 se kvadrira.
+- @9x^2@ | Eksponent uz @x@ se množi sa 2.
+- @6x^4@ | @3^2=9@, a ne 6.
+Q: @(x-4)^2=@
++ @x^2-8x+16@ | Srednji član je @-2*x*4@.
+- @x^2-16@ | To je razlika kvadrata @(x-4)*(x+4)@.
+- @x^2+16@ | Nedostaje srednji član.
+- @x^2-4x+16@ | Srednji član je dvostruk.
+Q: @1/x^5=@
++ @x^(-5)@ | Recipročna vrijednost je negativan eksponent.
+- @-x^5@ | Negativan eksponent nije negativan broj.
+- @x^(1/5)@ | To je peti korijen.
+- @5/x@ | Eksponent nije faktor.
+
+=== Kvadratni i drugi korijeni | 25
+--- A
+Korijen je suprotna operacija od stepenovanja. Trebat će nam za kvadratne jednačine, domene i mnoge limese.
+--- B
+Kvadratna bašta ima 49 m². Kolika joj je stranica? Tražiš broj koji pomnožen sam sobom daje 49: to je 7. Dakle @sqrt(49)=7@. Bašta ne može imati negativnu površinu, pa kvadratni korijen negativnog broja ne postoji među realnim brojevima.
+
+Kubni korijen je drugačiji: pitamo koji broj na treću daje @-8@; to je @-2@, jer je @(-2)^3=-8@. Neparni korijeni zato rade i za negativne brojeve.
+--- C
+Za @a>=0@, @sqrt(a)@ je **nenegativan** broj čiji je kvadrat @a@. Opšte: $\sqrt[n]{a}=b\iff b^n=a$ (za paran @n@ traži se @a>=0, b>=0@).
+$$\sqrt{ab}=\sqrt a\sqrt b,\quad \sqrt{\tfrac ab}=\frac{\sqrt a}{\sqrt b},\quad \sqrt{a^2}=|a|$$
+Prva dva pravila važe za @a,b>=0@ (u drugom @b>0@). Treće ima apsolutnu vrijednost jer je npr. @sqrt((-5)^2)=sqrt(25)=5@, a ne @-5@.
+! @sqrt(a+b)!=sqrt(a)+sqrt(b)@: @sqrt(9+16)=5@, a @3+4=7@.
+--- D
+1. Broj pod korijenom rastavi na najveći potpuni kvadrat puta ostatak.
+2. Korijen kvadrata izvuci ispred.
+3. Sabiraj samo korijene s istim brojem pod korijenom (kao @3x+5x@).
+4. Za neparne korijene negativan predznak smije izaći ispred.
+--- V
+{"t":"plain","fs":["sqrt(x)","cbrt(x)"],"v":[-5,9,-3,4],"cap":"Kvadratni korijen postoji samo za @x>=0@, a kubni za sve realne brojeve."}
+--- E
+!L korijen 81,50
+!L calc "cbrt(-27)"
+!S korijen 72,98
+S: Saberi korijene || sqrt(12)+sqrt(27)
+~ Rastavimo: @12=4*3@, @27=9*3@ | 2sqrt(3)+3sqrt(3)
+~ Isti korijen sabiramo kao slične članove | 5sqrt(3)
+T: Izračunaj || sqrt(6)*sqrt(24)
+~ Korijen proizvoda: spojimo pod jedan korijen | sqrt(144)
+~ @12^2=144@ | 12
+T: Sredi || sqrt(50)-2sqrt(18)+sqrt(8)
+~ @50=25*2, 18=9*2, 8=4*2@ | 5sqrt(2)-2*3sqrt(2)+2sqrt(2)
+~ Saberemo koeficijente @5-6+2=1@ | sqrt(2)
+T: Uprosti za svako realno @x@ || sqrt(x^2-6x+9)
+~ Pod korijenom je kvadrat razlike | sqrt((x-3)^2)
+~ @sqrt(u^2)=abs(u)@ | abs(x-3)
+--- F
+X: @sqrt(9+16)=3+4=7@
+Y: @sqrt(9+16)=sqrt(25)=5@
+Z: Korijen se ne „raspoređuje“ po zbiru.
+X: @sqrt(16)=+4@ ili @-4@
+Y: @sqrt(16)=4@
+Z: Simbol korijena označava samo nenegativnu vrijednost. Jednačina @x^2=16@ ima dva rješenja, $x=\pm4$.
+X: @sqrt(x^2)=x@
+Y: @sqrt(x^2)=abs(x)@
+Z: Za negativno @x@ rezultat mora biti pozitivan.
+--- G
+! korijen 64,45,28,200,75
+! calc "cbrt(64)","root(4,16)","sqrt(49)-cbrt(-8)"
+Q: Saberi || sqrt(8)+sqrt(18)
+~ @8=4*2, 18=9*2@ | 2sqrt(2)+3sqrt(2)
+~ Saberemo | 5sqrt(2)
+Q: Pomnoži || sqrt(3)*sqrt(12)
+~ Spojimo korijene | sqrt(36)
+~ Korijen | 6
+--- H
+! korijen 48,20,121
+Q: Koliko je @sqrt((-7)^2)@?
++ @7@ | @sqrt(49)=7@.
+- @-7@ | Korijen nije negativan.
+- nije definisano | Pod korijenom je @49@, pozitivan broj.
+- $\pm7$ | Korijen daje samo jednu vrijednost.
+Q: Za koje @x@ postoji @sqrt(x-2)@ u realnim brojevima?
++ @x>=2@ | Izraz pod korijenom mora biti nenegativan.
+- @x>2@ | Nula pod korijenom je dozvoljena.
+- @x<=2@ | Za @x<2@ izraz je negativan.
+- za sve @x@ | Za npr. @x=0@ pod korijenom je @-2@.
+Q: Koliko je @cbrt(-64)@?
++ @-4@ | @(-4)^3=-64@.
+- @4@ | @4^3=64@, a ne @-64@.
+- nije definisano | Neparan korijen negativnog broja postoji.
+- @-8@ | @(-8)^3=-512@.
+
+=== Racionalizacija nazivnika | 20
+--- A
+Racionalizacija je uklanjanje korijena iz nazivnika. Ista tehnika (množenje konjugovanim izrazom) kasnije rješava limese oblika @0/0@.
+--- B
+Dijeliti sa @sqrt(2)~=1.41421@ nezgodno je; dijeliti sa 2 je lako. Zato razlomak proširimo tako da se korijen u nazivniku „pomnoži sam sa sobom“ i nestane. Vrijednost se ne mijenja, jer proširujemo brojem @1@ zapisanim kao $\frac{\sqrt2}{\sqrt2}$.
+--- C
+Jedan korijen: $\frac{a}{\sqrt b}=\frac{a}{\sqrt b}\cdot\frac{\sqrt b}{\sqrt b}=\frac{a\sqrt b}{b}$.
+
+Binom: **konjugovani izraz** od $\sqrt b-\sqrt c$ je $\sqrt b+\sqrt c$. Njihov proizvod je razlika kvadrata:
+$$(\sqrt b-\sqrt c)(\sqrt b+\sqrt c)=b-c$$
+--- D
+1. Pogledaj nazivnik: jedan korijen ili binom?
+2. Jedan korijen: proširi tim korijenom. Binom: proširi konjugovanim izrazom (promijeni samo srednji znak).
+3. Brojnik pomnoži distributivno, nazivnik preko razlike kvadrata.
+4. Skrati ako je moguće.
+--- V
+{"t":"plain","f":"(sqrt(x+1)-1)/x","v":[-1.5,6,-0.5,1.5],"dots":[[0,0.5,"rupa (0; 0,5)",true]],"cap":"Funkcija $\\frac{\\sqrt{x+1}-1}{x}$ nije definisana u nuli, ali racionalizacija otkriva da se graf približava vrijednosti @1/2@."}
+--- E
+!L rac1 [1,2],[6,3],[5,7]
+!S rac1 [4,6]
+!S rac2 [1,3,2],[2,5,3]
+!T rac2 [4,5,1,"+"],[3,7,4]
+T: Racionalizuj **brojnik** (ista ideja, trebat će za limese) || (sqrt(x)-2)/(x-4)
+~ Proširimo konjugovanim izrazom @sqrt(x)+2@ | ((sqrt(x)-2)*(sqrt(x)+2))/((x-4)*(sqrt(x)+2))
+~ Razlika kvadrata u brojniku: @x-4@ | (x-4)/((x-4)*(sqrt(x)+2))
+~ Skratimo @x-4@ (uz @x!=4@) | 1/(sqrt(x)+2)
+--- F
+X: $\frac{1}{\sqrt3-1}=\frac{\sqrt3-1}{(\sqrt3-1)^2}$
+Y: $\frac{1}{\sqrt3-1}=\frac{\sqrt3+1}{3-1}$
+Z: Množenje istim izrazom ostavlja korijen u srednjem članu; konjugovani izraz ga uklanja.
+X: $\frac{6}{\sqrt3}=\frac{6}{3}=2$
+Y: $\frac{6}{\sqrt3}=\frac{6\sqrt3}{3}=2\sqrt3$
+Z: Mora se pomnožiti i brojnik.
+--- G
+! rac1 [1,5],[2,2],[10,5],[3,6],[7,14]
+! rac2 [1,2,1],[6,7,1,"+"],[1,6,5],[4,3,1]
+Q: Racionalizuj brojnik || (sqrt(x)-3)/(x-9)
+~ Proširimo sa @sqrt(x)+3@; u brojniku je @x-9@ | (x-9)/((x-9)*(sqrt(x)+3))
+~ Skratimo | 1/(sqrt(x)+3)
+--- H
+! rac1 [8,2],[1,7]
+! rac2 [2,3,1],[1,5,4,"+"]
+Q: Konjugovani izraz od @sqrt(x)-5@ je:
++ @sqrt(x)+5@ | Mijenja se samo znak između članova.
+- @5-sqrt(x)@ | To je suprotan izraz (pomnožen sa @-1@).
+- @-sqrt(x)-5@ | Mijenja se samo srednji znak.
+- @x-25@ | To je proizvod s konjugovanim.
+
+=== Rastavljanje polinoma na faktore | 25
+--- A
+Polinom je zbir članova oblika @a*x^n@. Rastaviti ga na faktore znači zapisati ga kao proizvod. To je ključ za nule, znak funkcije, skraćivanje i limese.
+--- B
+Broj 12 lakše razumiješ kao @2*2*3@. Isto tako @x^2-5x+6@ postaje jasan kao @(x-2)*(x-3)@: odmah vidiš da je nula za @x=2@ i @x=3@, jer je **proizvod nula samo ako je neki faktor nula**.
+--- C
+**Polinom** stepena @n@: $a_nx^n+\dots+a_1x+a_0$, $a_n\ne0$. Broj $a_n$ je vodeći koeficijent.
+
+Metode: (1) izvlačenje zajedničkog faktora $ab+ac=a(b+c)$; (2) grupisanje; (3) trinom $x^2+(m+n)x+mn=(x+m)(x+n)$; (4) formule (razlika kvadrata, kvadrat binoma); (5) **Bezuov stav**: ako je $P(c)=0$, onda je $P(x)$ djeljiv sa $(x-c)$. Cjelobrojne nule polinoma s cijelim koeficijentima traže se među djeliteljima slobodnog člana.
+--- D
+1. Uvijek prvo izvuci najveći zajednički faktor.
+2. Dva člana: traži razliku kvadrata. Tri člana: traži brojeve čiji je zbir srednji, a proizvod slobodni koeficijent.
+3. Četiri člana: probaj grupisanje.
+4. Viši stepen: pogodi nulu među djeliteljima slobodnog člana, pa podijeli.
+5. Provjeri množenjem.
+--- V
+{"t":"plain","f":"x^3-2x^2-x+2","v":[-3,4,-5,5],"marks":[[-1,0,"N"],[1,0,"N"],[2,0,"N"]],"cap":"@x^3-2x^2-x+2=(x+1)*(x-1)*(x-2)@: svaki linearni faktor daje jednu nulu grafa."}
+--- E
+L: Izvuci zajednički faktor || 6x^2+9x
+~ Oba člana sadrže @3x@: @6x^2=3x*2x@, @9x=3x*3@ | 3x*(2x+3)
+!L trinom [5,6],[-7,10]
+!S trinom [2,-15],[-1,-12]
+S: Rastavi || 2x^3-10x^2+12x
+~ Izvučemo @2x@ | 2x*(x^2-5x+6)
+~ Trinom: zbir @-5@, proizvod 6 daju @-2@ i @-3@ | 2x*(x-2)*(x-3)
+T: Rastavi grupisanjem || x^3+3x^2-4x-12
+~ Grupišemo po dva člana | x^2*(x+3)-4*(x+3)
+~ Zajednički faktor @x+3@ | (x^2-4)*(x+3)
+~ Razlika kvadrata | (x-2)*(x+2)*(x+3)
+T: Rastavi koristeći nulu @x=1@ || x^3-6x^2+11x-6
+- Provjera nule: @1-6+11-6=0@, pa je polinom djeljiv sa @x-1@.
+~ Dijeljenjem polinoma sa @x-1@ dobijamo količnik @x^2-5x+6@ | (x-1)*(x^2-5x+6)
+~ Trinom: zbir @-5@, proizvod 6 | (x-1)*(x-2)*(x-3)
+T: Rastavi || x^4-5x^2+4
+~ Smjena @t=x^2@: @t^2-5t+4=(t-1)*(t-4)@ | (x^2-1)*(x^2-4)
+~ Dvije razlike kvadrata | (x-1)*(x+1)*(x-2)*(x+2)
+--- F
+X: @x^2+5x+6=x*(x+5)+6@ je rastav
+Y: @x^2+5x+6=(x+2)*(x+3)@
+Z: Rastav na faktore mora biti čist proizvod, bez sabiraka izvan zagrada.
+X: @6x^2+3x=3x*(2x)@
+Y: @6x^2+3x=3x*(2x+1)@
+Z: Kad se izvuče cijeli član, na njegovom mjestu ostaje @1@, ne ništa.
+--- G
+! trinom [7,12],[-8,15],[3,-10],[-2,-24],[6,9]
+Q: Rastavi || 5x^2-20x
+~ Zajednički faktor @5x@ | 5x*(x-4)
+Q: Rastavi || x^3-4x
+~ Izvučemo @x@ | x*(x^2-4)
+~ Razlika kvadrata | x*(x-2)*(x+2)
+Q: Rastavi || x^3+x^2-6x
+~ Izvučemo @x@ | x*(x^2+x-6)
+~ Trinom | x*(x+3)*(x-2)
+Q: Rastavi || x^3-x^2-9x+9
+~ Grupišemo | x^2*(x-1)-9*(x-1)
+~ Zajednički faktor i razlika kvadrata | (x-1)*(x-3)*(x+3)
+Q: Rastavi || 3x^2-12x+12
+~ Izvučemo 3 | 3*(x^2-4x+4)
+~ Kvadrat razlike | 3*(x-2)^2
+--- H
+! trinom [9,20],[-3,-18],[4,-5]
+Q: Rastav od @x^3-9x@ je:
++ @x*(x-3)*(x+3)@ | Izvučen @x@, pa razlika kvadrata.
+- @x*(x-9)@ | U zagradi ostaje @x^2-9@.
+- @x*(x-3)^2@ | @(x-3)^2@ ima srednji član.
+- @(x-3)*(x+3)@ | Zaboravljen faktor @x@.
+Q: Ako je @P(2)=0@, tada je polinom djeljiv sa:
++ @x-2@ | Bezuov stav.
+- @x+2@ | Za @x+2@ bi moralo biti @P(-2)=0@.
+- @2x@ | Nula polinoma određuje faktor @x-2@.
+- @x^2@ | Za to bi 0 morala biti dvostruka nula.
+
+=== Razlika kvadrata | 15
+--- A
+Razlika kvadrata je najčešće korištena formula kursa: pojavljuje se u rastavima, racionalizaciji i limesima.
+--- B
+Od kvadratne ploče stranice @a@ isijeci mali kvadrat stranice @b@. Preostalu površinu @a^2-b^2@ možeš presložiti u pravougaonik sa stranicama @a-b@ i @a+b@. Zato je @a^2-b^2=(a-b)*(a+b)@.
+--- C
+$$a^2-b^2=(a-b)(a+b)$$
+Dokaz množenjem: @(a-b)*(a+b)=a^2+a*b-a*b-b^2=a^2-b^2@. Srednji članovi se ponište.
+
+Ovdje @a@ i @b@ mogu biti bilo koji izrazi. Srodne formule: $a^3-b^3=(a-b)(a^2+ab+b^2)$ i $a^3+b^3=(a+b)(a^2-ab+b^2)$.
+! Zbir kvadrata @a^2+b^2@ se ne rastavlja na realne linearne faktore.
+--- D
+1. Provjeri da su tačno dva člana i da je između njih **minus**.
+2. Svaki član zapiši kao kvadrat.
+3. Napiši proizvod razlike i zbira osnova.
+4. Provjeri može li se neki faktor dalje rastaviti.
+--- V
+{"t":"plain","f":"x^2-4","v":[-5,5,-5,6],"marks":[[-2,0,"N"],[2,0,"N"]],"cap":"@x^2-4=(x-2)*(x+2)@: nule su simetrične, @-2@ i @2@."}
+--- E
+!L razkv [1,5],[1,9],[2,3]
+!S razkv [3,4],[5,6]
+S: Rastavi || 2x^2-50
+~ Izvučemo 2 | 2*(x^2-25)
+~ Razlika kvadrata | 2*(x-5)*(x+5)
+T: Rastavi || x^4-16
+~ @x^4=(x^2)^2@, @16=4^2@ | (x^2-4)*(x^2+4)
+~ @x^2-4@ se dalje rastavlja, @x^2+4@ ne | (x-2)*(x+2)*(x^2+4)
+T: Rastavi || (x+1)^2-9
+~ @a=x+1, b=3@ | (x+1-3)*(x+1+3)
+~ Sredimo | (x-2)*(x+4)
+T: Rastavi || x^3-8
+~ Razlika kubova: @a=x, b=2@ | (x-2)*(x^2+2x+4)
+--- F
+X: @x^2+9=(x+3)*(x-3)@
+Y: @x^2+9@ se ne rastavlja; @x^2-9=(x-3)*(x+3)@
+Z: Formula traži razliku, ne zbir.
+X: @4x^2-9=(4x-3)*(4x+3)@
+Y: @4x^2-9=(2x-3)*(2x+3)@
+Z: Osnova od @4x^2@ je @2x@.
+--- G
+! razkv [1,2],[1,8],[1,10],[2,5],[4,1],[3,7],[6,5]
+Q: Rastavi || 3x^2-12
+~ Izvučemo 3 | 3*(x^2-4)
+~ Razlika kvadrata | 3*(x-2)*(x+2)
+Q: Rastavi || (x-2)^2-1
+~ @a=x-2, b=1@ | (x-2-1)*(x-2+1)
+~ Sredimo | (x-3)*(x-1)
+Q: Rastavi || x^3+27
+~ Zbir kubova, @a=x, b=3@ | (x+3)*(x^2-3x+9)
+--- H
+! razkv [1,7],[2,7],[3,2]
+Q: Koji izraz se NE može rastaviti na realne linearne faktore?
++ @x^2+4@ | Zbir kvadrata nema realnih nula.
+- @x^2-4@ | To je razlika kvadrata.
+- @x^2-4x+4@ | To je @(x-2)^2@.
+- @x^2+4x@ | To je @x*(x+4)@.
+Q: @(sqrt(x)-1)*(sqrt(x)+1)=@
++ @x-1@ | Razlika kvadrata za @a=sqrt(x)@.
+- @x+1@ | U formuli je minus.
+- @sqrt(x)-1@ | Korijen nestaje kvadriranjem.
+- @x^2-1@ | @sqrt(x)@ na kvadrat je @x@.
+
+=== Kvadratne jednačine | 25
+--- A
+Kvadratna jednačina @a*x^2+b*x+c=0@ pojavljuje se pri traženju nula, domena, stacionarnih tačaka i infleksija.
+--- B
+Baciš loptu uvis; visina zavisi od kvadrata vremena. Pitanje „kada je lopta na zemlji?“ je kvadratna jednačina i može imati dva odgovora (trenutak bacanja i pada), jedan ili nijedan.
+--- C
+**Opšti oblik:** @a*x^2+b*x+c=0@, @a!=0@. Rješenja daje formula
+$$x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$
+Odakle dolazi? Podijelimo sa @a@ i dopunimo do kvadrata: $\left(x+\frac{b}{2a}\right)^2=\frac{b^2-4ac}{4a^2}$, pa korjenujemo. Znak $\pm$ dolazi od toga što i @t@ i @-t@ imaju isti kvadrat.
+
+Nepotpune: @a*x^2+b*x=0@ rješavamo izvlačenjem @x@; @a*x^2+c=0@ prebacivanjem i korjenovanjem. **Viète:** @x_1+x_2=-b/a@, @x_1*x_2=c/a@.
+--- D
+1. Sve članove prebaci na lijevu stranu i uredi po stepenima.
+2. Ako je @c=0@, izvuci @x@. Ako je @b=0@, izrazi @x^2@.
+3. Inače probaj rastav na faktore ili koristi formulu.
+4. Provjeri rješenja uvrštavanjem ili Viètovim formulama.
+--- V
+{"t":"param","f":"a*x^2+b*x+c","p":[["a",-3,3,1],["b",-5,5,-1],["c",-5,5,-2]],"cap":"Rješenja jednačine su presjeci parabole s x-osom. Mijenjaj @c@ i posmatraj kako dva presjeka postaju jedan pa nijedan."}
+--- E
+!L kvadratna [1,-5,6],[1,2,-8],[1,0,-9]
+!S kvadratna [2,-7,3],[1,-6,9],[3,6,0]
+!T kvadratna [1,-2,-1],[2,3,4],[6,-1,-2]
+--- F
+X: @x^2=5x => x=5@
+Y: @x^2-5x=0 => x*(x-5)=0@, pa je @x=0@ ili @x=5@
+Z: Dijeljenjem sa @x@ izgubljeno je rješenje @x=0@.
+X: @x^2=9 => x=3@
+Y: $x=\pm3$
+Z: I @(-3)^2=9@.
+X: U formuli za @b=-5@: @-b=-5@
+Y: @-b=-(-5)=5@
+Z: Minus ispred negativnog broja daje plus.
+--- G
+! kvadratna [1,-3,2],[1,4,3],[1,-1,-6],[1,0,-16],[1,-8,0],[2,5,-3],[1,-4,4],[1,-4,1],[1,1,1],[4,-4,-3]
+--- H
+! kvadratna [1,-7,12],[1,3,-10],[2,-8,0],[1,2,5]
+Q: Zbir rješenja jednačine @x^2-6x+5=0@ je:
++ @6@ | Viète: @-b/a=6@.
+- @-6@ | Zbir je @-b/a@, a @b=-6@.
+- @5@ | To je proizvod rješenja.
+- @1@ | To je samo jedno rješenje.
+
+=== Diskriminanta | 15
+--- A
+Diskriminanta govori koliko rješenja ima kvadratna jednačina – bez rješavanja. Pomoću nje ćemo odmah znati siječe li parabola x-osu.
+--- B
+U formuli se korjenuje broj @b^2-4a*c@. Ako je pozitivan, dobijemo dvije vrijednosti ($\pm$). Ako je nula, oba znaka daju isto. Ako je negativan, korijen ne postoji. Taj broj je „semafor“: zeleno – dva rješenja, žuto – jedno, crveno – nijedno.
+--- C
+$$D=b^2-4ac$$
+| Uslov | Rješenja | Parabola
+| @D>0@ | dva različita realna | siječe x-osu dvaput
+| @D=0@ | jedno dvostruko | dodiruje x-osu u tjemenu
+| @D<0@ | nema realnih | ne siječe x-osu
+Za @D>=0@ rastav je $ax^2+bx+c=a(x-x_1)(x-x_2)$. Za @D<0@ trinom ima **stalan znak** – isti kao @a@.
+--- D
+1. Uredi jednačinu i očitaj @a, b, c@ zajedno s predznacima.
+2. Izračunaj @b^2@ (uvijek nenegativno), pa @4a*c@.
+3. Oduzmi i protumači znak.
+4. Ako se traži parametar, postavi uslov na @D@ i riješi ga.
+--- V
+{"t":"param","f":"x^2-2x+c","p":[["c",-4,4,0]],"v":[-4,6,-5,8],"cap":"Za @x^2-2x+c@ je @D=4-4c@. Za @c<1@ dva presjeka, za @c=1@ dodir, za @c>1@ nijedan."}
+--- E
+!L kvadratna [1,-4,3],[1,-10,25],[1,1,3]
+S: Koliko rješenja ima @3x^2-5x+1=0@?
+- @a=3, b=-5, c=1@.
+- @D=(-5)^2-4*3*1=25-12=13@.
+- @13>0@, pa jednačina ima dva realna rješenja.
+= dva realna rješenja (@D=13@)
+# 13
+S: Za koje @m@ jednačina @x^2+4x+m=0@ ima jedno dvostruko rješenje?
+- Uslov je @D=0@: @16-4m=0@.
+- @4m=16 => m=4@.
+= @m=4@
+# 4
+S: Koji je znak trinoma @x^2+2x+5@?
+- @D=4-20=-16<0@, pa nema nula i ne mijenja znak.
+- @a=1>0@, pa je pozitivan za svako @x@ (npr. za @x=0@ iznosi 5).
+= uvijek pozitivan
+T: Za koje @m@ jednačina @m*x^2-6x+3=0@, @m!=0@, ima dva različita rješenja?
+- @D=36-12m>0@.
+- @-12m>-36@; dijelimo sa @-12@ i okrećemo znak: @m<3@.
+- Uz uslov @m!=0@ (inače nije kvadratna).
+= @m<3@, @m!=0@
+T: Za koje @m@ je @x^2+m*x+9>0@ za svako @x@?
+- Vodeći koeficijent je @1>0@, pa treba @D<0@: @m^2-36<0@.
+- @(m-6)*(m+6)<0@ važi između nula: @-6<m<6@.
+= @-6<m<6@
+T: Za koje @k@ pravac @y=k*x-4@ dodiruje parabolu @y=x^2@?
+- Presjek: @x^2=k*x-4 => x^2-k*x+4=0@.
+- Dodir znači @D=0@: @k^2-16=0@, pa je $k=\pm4$.
+= @k=4@ ili @k=-4@
+# 4;-4
+--- F
+X: Za @x^2-3x-4@: @D=9-16=-7@
+Y: @D=(-3)^2-4*1*(-4)=9+16=25@
+Z: @c=-4@ je negativno, pa je @-4a*c@ pozitivno.
+X: @D<0@ znači da trinom ima vrijednost 0
+Y: @D<0@ znači da trinom nikad nije 0
+Z: Nema nula, pa je stalno istog znaka kao @a@.
+--- G
+! kvadratna [1,-2,-15],[1,6,9],[2,1,1],[3,-2,-1]
+Q: Izračunaj @D@ za @2x^2-3x-5=0@.
+- @D=(-3)^2-4*2*(-5)=9+40=49@.
+= @49@
+# 49
+Q: Izračunaj @D@ za @x^2+x+1=0@.
+- @D=1-4=-3@; nema realnih rješenja.
+= @-3@
+# -3
+Q: Za koje @m@ jednačina @x^2-2x+m=0@ ima dvostruko rješenje?
+- @4-4m=0@.
+= @m=1@
+# 1
+Q: Za koje @m>0@ jednačina @x^2+m*x+16=0@ ima dvostruko rješenje?
+- @m^2-64=0@, a @m>0@.
+= @m=8@
+# 8
+Q: Za koje @c@ jednačina @x^2-6x+c=0@ ima proizvod rješenja 8?
+- Viète: @x_1*x_2=c@.
+= @c=8@
+# 8
+Q: Najveći cijeli @m@ za koji @x^2+4x+m=0@ ima dva različita rješenja?
+- @D=16-4m>0 => m<4@.
+= @m=3@
+# 3
+--- H
+Q: Ako je @D=0@, parabola:
++ dodiruje x-osu u jednoj tački | Postoji jedno dvostruko rješenje.
+- siječe x-osu u dvije tačke | To je za @D>0@.
+- ne siječe x-osu | To je za @D<0@.
+- postaje prava | Oblik krive ne zavisi od @D@.
+Q: @D@ za @x^2-4x-5=0@ iznosi:
++ @36@ | @16+20@.
+- @-4@ | @-4*1*(-5)=+20@.
+- @4@ | Član @-4a*c@ je @+20@.
+- @16@ | Zaboravljen je član @-4a*c@.
+Q: @x^2+x+2@ je:
++ uvijek pozitivno | @D=-7<0@ i @a>0@.
+- uvijek negativno | @a>0@, pa je pozitivno.
+- nula za @x=-2@ | @4-2+2=4@.
+- negativno između nula | Nema nula.
+! kvadratna [1,-5,-6],[1,-2,7]
+
+=== Apsolutna vrijednost | 20
+--- A
+Apsolutna vrijednost mjeri udaljenost. Koristi se u definiciji limesa, kod @sqrt(x^2)=abs(x)@ i u komadno zadanim funkcijama.
+--- B
+Kuća na broju 5 desno i kuća na broju 5 lijevo od škole jednako su udaljene: 5. Udaljenost nema predznak. @abs(x-3)@ je udaljenost broja @x@ od broja 3 na brojevnoj pravoj.
+--- C
+$$|x|=\begin{cases}x,& x\ge0\\-x,& x<0\end{cases}$$
+Za negativno @x@ zapis @-x@ je **pozitivan** broj (npr. @x=-5@ daje @-x=5@).
+
+Za @c>0@: $|u|=c\iff u=c$ ili $u=-c$; $|u|<c\iff -c<u<c$; $|u|>c\iff u<-c$ ili $u>c$.
+
+Svojstva: @abs(a*b)=abs(a)*abs(b)@; $|a+b|\le|a|+|b|$.
+--- D
+1. Izoluj apsolutnu vrijednost na jednoj strani.
+2. Jednačina: ako je desna strana negativna, nema rješenja; inače napiši dva slučaja.
+3. Nejednačina „manje“: dvostruka nejednačina. „Veće“: dva odvojena slučaja i unija.
+4. Više apsolutnih vrijednosti: podijeli pravu tačkama gdje su izrazi nula.
+--- V
+{"t":"line","m":3,"cap":"Udaljenost od broja 3: @abs(x-3)@."}
+{"t":"param","f":"abs(x-a)+b","p":[["a",-4,4,0],["b",-3,3,0]],"cap":"Graf @y=abs(x-a)+b@: vrh „slova V“ je u tački $(a,b)$."}
+--- E
+!L absjed [1,0,4],[1,-3,5]
+!L absnej [1,0,3,"<"]
+!S absjed [2,1,7]
+!S absnej [1,-2,4,"<="],[2,-1,5,">"]
+!T absnej [3,6,9,">="]
+T: Zapiši bez apsolutne vrijednosti $f(x)=|x-2|+x$.
+- Izraz @x-2@ mijenja znak u @x=2@.
+- Za @x>=2@: @abs(x-2)=x-2@, pa je @f(x)=x-2+x=2x-2@.
+- Za @x<2@: @abs(x-2)=-(x-2)=2-x@, pa je @f(x)=2-x+x=2@.
+= $f(x)=\begin{cases}2,&x<2\\2x-2,&x\ge2\end{cases}$
+T: Riješi @abs(x-1)=2x+1@.
+- Za @x>=1@: @x-1=2x+1 => x=-2@, što nije @>=1@, odbacujemo.
+- Za @x<1@: @1-x=2x+1 => 3x=0 => x=0@, što jeste @<1@.
+- Provjera: @abs(0-1)=1@ i @2*0+1=1@.
+= @x=0@
+# 0
+--- F
+X: $|x|<3\Rightarrow x<3$
+Y: $|x|<3\Rightarrow -3<x<3$
+Z: Broj @-10@ je manji od 3, ali mu je udaljenost od nule 10.
+X: $|x|=-2\Rightarrow x=\pm2$
+Y: nema rješenja
+Z: Udaljenost nije negativna.
+--- G
+! absjed [1,0,9],[1,2,6],[2,-5,3],[3,0,12]
+! absnej [1,0,5,"<"],[1,1,3,"<="],[1,-4,2,">"],[2,3,7,"<"],[2,0,6,">="]
+! calc "abs(3-8)-abs(-2)"
+--- H
+! absjed [1,-4,3],[2,2,8]
+! absnej [1,-1,2,"<"],[1,3,5,">"]
+Q: Za @x<0@, @abs(x)@ je jednako:
++ @-x@ | Za negativno @x@ broj @-x@ je pozitivan.
+- @x@ | @x@ je negativno, a apsolutna vrijednost nije.
+- @0@ | Nula je samo za @x=0@.
+- @x^2@ | Npr. za @x=-3@ to je 9, a ne 3.
+
+=== Eksponencijalni izrazi i jednačine | 20
+--- A
+Kod eksponencijalnih izraza nepoznata je u eksponentu. Njima se opisuje rast populacije, kamata i radioaktivni raspad, a funkcija @e^x@ će biti centralna u ovom kursu.
+--- B
+Novac koji se svake godine udvostruči: 1, 2, 4, 8, 16 … Na početku raste sporo, a onda eksplozivno. Pitanje „nakon koliko godina imam 32 KM?“ je jednačina @2^x=32@.
+--- C
+Eksponencijalna jednačina: $a^{f(x)}=a^{g(x)}\iff f(x)=g(x)$, za @a>0, a!=1@. Važi jer je funkcija @a^x@ strogo rastuća (@a>1@) ili strogo opadajuća (@0<a<1@), pa jednake vrijednosti daje samo za jednake eksponente.
+
+**Broj e** (približno 2,71828) dobija se kao granična vrijednost $\left(1+\frac1n\right)^n$ kad @n@ raste. Važno: @e^x>0@ za svako @x@, @e^0=1@.
+--- D
+1. Obje strane zapiši kao stepene iste baze.
+2. Izjednači eksponente i riješi običnu jednačinu.
+3. Ako se pojavljuje @a^(2x)@ i @a^x@, uvedi smjenu @t=a^x@, @t>0@.
+4. Ako baze ne možeš izjednačiti, koristi logaritam (sljedeća lekcija).
+--- V
+{"t":"plain","fs":["2^x","e^x","(1/2)^x"],"v":[-4,4,-1,8],"cap":"Sve krive prolaze kroz (0; 1) i uvijek su iznad x-ose."}
+--- E
+!L expjed [2,1,0,5],[3,1,1,4],[5,2,0,2]
+!S expjed [2,3,-1,5],[4,1,-2,-1],[3,-1,2,-3]
+T: Riješi @4^x-5*2^x+4=0@.
+- @4^x=(2^2)^x=(2^x)^2@. Smjena @t=2^x>0@: @t^2-5t+4=0@.
+- @D=25-16=9@, pa je @t=1@ ili @t=4@.
+- @2^x=1 => x=0@; @2^x=4 => x=2@.
+= @x=0@ ili @x=2@
+# 0;2
+T: Riješi @8^x=4^(x+1)@.
+- Baza 2: @2^(3x)=2^(2*(x+1))@.
+- @3x=2x+2 => x=2@.
+= @x=2@
+# 2
+T: Riješi @e^(2x)-3e^x=0@.
+- Izvučemo @e^x@: @e^x*(e^x-3)=0@.
+- @e^x@ nikad nije nula, pa je @e^x=3 => x=ln(3)@.
+= @x=ln(3)@
+# ln(3)
+--- F
+X: @2^x=16 => x=8@
+Y: @2^x=2^4 => x=4@
+Z: Ne dijeli se sa 2; traži se eksponent.
+X: @e^x=0 => x=0@
+Y: @e^x=0@ nema rješenja
+Z: @e^x@ je uvijek pozitivno; @e^0=1@.
+--- G
+! expjed [2,1,0,6],[3,2,0,4],[2,1,3,1],[5,1,-1,2],[10,1,0,-2],[2,-1,0,3],[7,3,1,1],[4,2,-3,1]
+Q: Riješi @9^x=27@.
+- @3^(2x)=3^3 => 2x=3@.
+= @x=3/2@
+# 3/2
+Q: Riješi @x*e^x-2e^x=0@.
+- @e^x*(x-2)=0@, @e^x>0@.
+= @x=2@
+# 2
+--- H
+! expjed [3,1,0,3],[2,2,1,5],[5,-1,0,2]
+Q: Koliko rješenja ima @e^x=-1@?
++ nijedno | Eksponencijalna funkcija je uvijek pozitivna.
+- jedno, @x=0@ | @e^0=1@.
+- jedno, @x=-1@ | @e^(-1)=1/e>0@.
+- dva | Strogo rastuća funkcija najviše jednom uzima neku vrijednost.
+Q: Za @t=2^x@, izraz @4^x@ je:
++ @t^2@ | @4^x=(2^x)^2@.
+- @2t@ | To bi bilo @2*2^x@.
+- @t^4@ | @t^4=2^(4x)=16^x@.
+- @4t@ | Baza 4 nije faktor.
+
+=== Logaritmi i njihova pravila | 30
+--- A
+Logaritam odgovara na pitanje „na koji stepen?“. Bez njega ne možemo riješiti @2^x=5@ niti raditi s funkcijom @ln(x)@.
+--- B
+Koliko puta treba udvostručiti 1 KM da dobiješ 32 KM? Pet puta, jer je @2^5=32@. Upravo to je @log(2,32)=5@. Logaritam „vadi“ eksponent iz stepena, kao što korijen vadi bazu.
+--- C
+Za @a>0, a!=1, x>0@: $\log_a x=y\iff a^y=x$. Broj @x@ je **argument**. Prirodni logaritam: @ln(x)@ ima bazu @e@; @lg(x)@ ima bazu 10.
+
+Zašto mora biti @x>0@? Jer je @a^y@ uvijek pozitivno, pa ne postoji eksponent koji bi dao nulu ili negativan broj.
+| Pravilo (@x,y>0@) | Zašto
+| $\log_a(xy)=\log_ax+\log_ay$ | eksponenti se pri množenju sabiraju
+| $\log_a\frac xy=\log_ax-\log_ay$ | pri dijeljenju se oduzimaju
+| $\log_ax^n=n\log_ax$ | stepen stepena množi eksponente
+| $\log_ax=\frac{\ln x}{\ln a}$ | promjena baze
+Posebno: @ln(1)=0@, @ln(e)=1@, @ln(e^x)=x@, @e^(ln(x))=x@ za @x>0@.
+--- D
+1. Vrijednost: pretvori u pitanje „baza na koliko daje argument?“.
+2. Jednačina: napiši uslove (argumenti @>0@), svedi na jedan logaritam, pređi na stepen.
+3. Na kraju provjeri rješenja u uslovima – pravila mogu proširiti domen.
+--- V
+{"t":"plain","fs":["ln(x)","e^x",{"f":"x","dash":true,"c":3,"l":"y = x"}],"v":[-4,5,-4,5],"cap":"@ln(x)@ i @e^x@ su inverzne: grafovi su simetrični prema pravoj @y=x@. @ln(x)@ postoji samo za @x>0@."}
+--- E
+!L logv [2,"8"],[10,"1000"],[3,"1/9"]
+!S logjed [2,1,-1,3],[3,2,1,2]
+S: Svedi na jedan logaritam (uz @x>0@) || 2ln(x)+ln(3)
+~ Koeficijent 2 prelazi u eksponent | ln(x^2)+ln(3)
+~ Zbir logaritama je logaritam proizvoda | ln(3x^2)
+T: Riješi @ln(x)+ln(x-2)=ln(3)@.
+- Uslovi: @x>0@ i @x-2>0@, dakle @x>2@.
+- @ln(x*(x-2))=ln(3) => x^2-2x-3=0@.
+- @D=4+12=16@, pa je @x=3@ ili @x=-1@.
+- @x=-1@ ne zadovoljava @x>2@, odbacujemo.
+= @x=3@
+# 3
+T: Riješi @ln(x)^2-3ln(x)+2=0@.
+- Uslov @x>0@. Smjena @t=ln(x)@: @t^2-3t+2=0@.
+- @t=1@ ili @t=2@, pa je @x=e@ ili @x=e^2@.
+= @x=e@ ili @x=e^2@
+# e;e^2
+T: Riješi @5^x=3@ tačno.
+- Logaritmujemo: @ln(5^x)=ln(3)@, tj. @x*ln(5)=ln(3)@.
+- Podijelimo sa @ln(5)@ (nije nula).
+= $x=\frac{\ln3}{\ln5}$
+# ln(3)/ln(5)
+--- F
+X: @ln(x+y)=ln(x)+ln(y)@
+Y: @ln(x*y)=ln(x)+ln(y)@
+Z: Zbir logaritama dolazi od proizvoda argumenata; za logaritam zbira nema pravila.
+X: @ln(x)^2=2ln(x)@
+Y: @ln(x^2)=2ln(x)@ za @x>0@
+Z: U prvom se kvadrira cijeli logaritam, u drugom samo argument.
+X: Rješenja @ln(x^2)=0@: samo @x=1@
+Y: @x=1@ i @x=-1@
+Z: @ln(x^2)=2ln(abs(x))@ postoji i za negativne @x@.
+--- G
+! logv [2,"16"],[5,"125"],[10,"1/100"],[4,"2"],[9,"27"]
+! logjed [2,1,3,4],[10,1,0,2],[3,1,-5,1]
+Q: Sredi (uz @x>0@) || ln(x^5)-2ln(x)
+~ Eksponent ispred | 5ln(x)-2ln(x)
+~ Oduzmemo | 3ln(x)
+Q: Izračunaj @ln(e^4)-ln(1)@.
+- @ln(e^4)=4@, @ln(1)=0@.
+= @4@
+# 4
+--- H
+! logv [3,"81"],[2,"1/8"]
+! logjed [2,1,-3,2],[5,2,-1,1]
+Q: Koliko je @ln(0)@?
++ nije definisano | Nijedan stepen broja @e@ nije nula.
+- @0@ | @ln(1)=0@.
+- @1@ | @ln(e)=1@.
+- @-1@ | @ln(1/e)=-1@.
+Q: @ln(6)@ je jednako:
++ @ln(2)+ln(3)@ | @6=2*3@.
+- @ln(2)*ln(3)@ | Logaritam proizvoda je zbir.
+- @ln(3)^2@ | @6!=3^2@.
+- @ln(8)-ln(2)@ | To je @ln(4)@.
+
+=== Osnovne trigonometrijske funkcije | 30
+--- A
+Sinus, kosinus i tangens opisuju kružno i talasno kretanje. Treba nam njihovo značenje, vrijednosti za poznate uglove i osnovni identiteti.
+--- B
+Zamisli panoramski točak poluprečnika 1. Dok se okreće, tvoja **visina** iznad centra je sinus, a **vodoravni pomak** kosinus. Nakon punog kruga sve se ponavlja – zato su ove funkcije periodične, a vrijednosti su uvijek između @-1@ i @1@.
+--- C
+**Radijan:** ugao se mjeri dužinom luka na kružnici poluprečnika 1. Pun krug je @2pi@, dakle @180@ stepeni @=pi@ radijana. U analizi se uglovi uvijek mjere u radijanima.
+
+Za tačku $(x,y)$ na jediničnoj kružnici pod uglom @t@: @cos(t)=x@, @sin(t)=y@, $\operatorname{tg}t=\frac{\sin t}{\cos t}$ (@cos(t)!=0@).
+| @t@ | 0 | @pi/6@ | @pi/4@ | @pi/3@ | @pi/2@
+| @sin(t)@ | 0 | @1/2@ | @sqrt(2)/2@ | @sqrt(3)/2@ | 1
+| @cos(t)@ | 1 | @sqrt(3)/2@ | @sqrt(2)/2@ | @1/2@ | 0
+| @tg(t)@ | 0 | @sqrt(3)/3@ | 1 | @sqrt(3)@ | –
+Osnovni identitet (Pitagora): @sin(t)^2+cos(t)^2=1@. Dvostruki ugao: @sin(2t)=2sin(t)*cos(t)@, @cos(2t)=cos(t)^2-sin(t)^2@. Parnost: @cos(-t)=cos(t)@, @sin(-t)=-sin(t)@.
+--- D
+1. Ugao svedi na jedan krug (dodaj ili oduzmi @2pi@).
+2. Odredi kvadrant i oštri ugao prema x-osi.
+3. Očitaj iznos iz tablice.
+4. Predznak: sinus je visina (gore plus), kosinus vodoravni pomak (desno plus).
+--- V
+{"t":"circle","cap":"Jedinična kružnica: kosinus je vodoravna, a sinus uspravna projekcija."}
+{"t":"plain","fs":["sin(x)","cos(x)"],"v":[-7,7,-2,2],"cap":"Grafovi sinusa i kosinusa, period @2pi@."}
+--- E
+!L trig ["sin",1,6],["cos",1,3],["tg",1,4]
+!S trig ["sin",2,3],["cos",5,6],["sin",-1,4]
+!T trig ["cos",7,3],["tg",2,3]
+T: Uprosti || (1-cos(x)^2)/sin(x)
+~ Iz osnovnog identiteta: @1-cos(x)^2=sin(x)^2@ | sin(x)^2/sin(x)
+~ Skratimo @sin(x)@ (uz @sin(x)!=0@) | sin(x)
+--- F
+X: @sin(2x)=2sin(x)@
+Y: @sin(2x)=2sin(x)*cos(x)@
+Z: Broj 2 je unutar argumenta, ne smije se izvući.
+X: @sin(x+y)=sin(x)+sin(y)@
+Y: @sin(x+y)=sin(x)*cos(y)+cos(x)*sin(y)@
+Z: Sinus se ne raspoređuje po zbiru; npr. @sin(pi/2+pi/2)=0@, a ne 2.
+X: @sin(30)=1/2@ u analizi
+Y: @sin(pi/6)=1/2@
+Z: Bez oznake stepena argument je u radijanima.
+--- G
+! trig ["sin",1,4],["cos",1,6],["sin",1,2],["cos",1,1],["sin",5,6],["cos",2,3],["tg",1,3],["sin",-1,6],["cos",3,2]
+Q: Uprosti || sin(x)^2+cos(x)^2+1
+~ Osnovni identitet | 2
+--- H
+! trig ["sin",1,3],["cos",3,4],["tg",3,4],["sin",3,2]
+Q: Koliko radijana je 90 stepeni?
++ @pi/2@ | 180 stepeni je @pi@.
+- @pi@ | To je 180 stepeni.
+- @2pi@ | To je pun krug.
+- @pi/4@ | To je 45 stepeni.
+Q: Za koje @x@ iz $[0,2\pi)$ tangens nije definisan?
++ @pi/2@ i @3pi/2@ | Tu je kosinus nula.
+- @0@ i @pi@ | Tu je tangens nula.
+- @pi/4@ | Tu je tangens 1.
+- definisan je svuda | Nazivnik @cos(x)@ može biti nula.

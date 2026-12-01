@@ -1,0 +1,168 @@
+=== bank | Osnovni nivo | Provjera temelja: jedan postupak po zadatku.
+! domen "1/(x-6)","sqrt(x+5)","ln(x-4)"
+! nule "x^2-7x+10","(x-2)/(x+3)"
+! znak "x^2-x-2"
+! par "x^4-3x^2","x^3+2x"
+! limdir ["x^2-5x+1","2"]
+! limfak ["x^2-9","x-3",3]
+! limbes ["3x-1","x+2"]
+! asim ["x+1","x-3"]
+! izv "x^3-4x^2+7x-2",["x*e^x","(x+1)*e^x"],["ln(x^2+3)","2x/(x^2+3)"],"(3x-1)^4"
+! mono ["x^2-6x+5","2*(x-3)"]
+! ekst ["x^3-3x","3*(x-1)*(x+1)"]
+! konv ["x^3-6x^2","3x*(x-4)","6*(x-2)"]
+! tang ["x^2-x","2"]
+
+=== bank | Srednji nivo | Tipični kolokvijski zadaci.
+! domen "sqrt(x^2-x-6)","ln(x^2-9)","sqrt(x+1)/(x-3)"
+! nule "x^3-2x^2-8x","(x^2-4)/(x-2)"
+! znak "(x^2-1)/(x+3)"
+! par "x/(x^2+4)","x^2+x"
+! limfak ["x^2-5x+6","x^2-4",2],["x^3-8","x-2",2]
+! limkor [1,5,3,4]
+! limtrig ["ss",3,4]
+! lime [2,1]
+! nparam ["k*x+2","x^2+1","3"]
+! asim ["x^2+3x","x-1"],["x^2-1","x^2-4"]
+! izv ["(x^2+1)/(x-2)","(x^2-4x-1)/(x-2)^2"],["x^2*ln(x)","x*(2ln(x)+1)"],["e^(x^2-3x)","(2x-3)*e^(x^2-3x)"],["sqrt(x^2+5)","x/sqrt(x^2+5)"]
+! mono ["x^3-3x^2-9x","3*(x-3)*(x+1)"]
+! ekst ["x+4/x",["1-4/x^2","(x-2)*(x+2)/x^2"],["-2","2"],["0"]]
+! konv ["x^4-6x^2","4x*(x^2-3)","12*(x-1)*(x+1)"]
+! analiza {"f":"x^3-6x^2+9x","fp":"3*(x-1)*(x-3)","fpp":"6*(x-2)","v":[-1.5,5.5,-4,8]},{"f":"x/(x-2)","fp":"-2/(x-2)^2","fpp":"4/(x-2)^3","v":[-5,9,-6,8]}
+
+=== bank | Napredni nivo | Više metoda u jednom zadatku.
+! domen "ln((x-2)/(x+4))",["sqrt(6-x)/ln(x)",[["ln(x)",["1"],"$\\ln x=0$ za $x=1$, pa se 1 isključuje."]]]
+! limfak ["x^3-3x+2","x^2-2x+1",1]
+! limlh ["1-cos(3x)","x^2","0",2,"9/2"],["x-sin(x)","x^3","0",3,"1/6"],["ln(x)","sqrt(x)","oo",1,"0","\\frac{\\infty}{\\infty}"]
+! lime [-2,3]
+! prekid ["x^2-x-2","x^2-4"]
+! asim ["x^3-1","x^2-4"]
+! izv ["x*sqrt(x^2+1)","(2x^2+1)/sqrt(x^2+1)"],["ln(x)/x^2","(1-2ln(x))/x^3"],["e^x/(x^2+1)","(x-1)^2*e^x/(x^2+1)^2"],["sin(x)^2*cos(x)","2sin(x)*cos(x)^2-sin(x)^3"]
+! visi ["x*e^(-x)",2,"(x-2)*e^(-x)"],["x/(x^2+1)",2,"2x*(x^2-3)/(x^2+1)^3"]
+! glob ["x^3-3x^2+1","-1","3","3x*(x-2)"],["x*e^(-x)","0","2","(1-x)*e^(-x)",["1"],{"1":"1/e","2":"2/e^2"}]
+! ekst ["x^2*e^(-x)","x*(2-x)*e^(-x)",["0","2"],[],{"0":"0","2":"4/e^2"}]
+! analiza {"f":"x^2/(x-1)","fp":"x*(x-2)/(x-1)^2","fpp":"2/(x-1)^3","v":[-6,8,-8,12]},{"f":"x/(x^2+1)","fp":"(1-x^2)/(x^2+1)^2","fpp":"2x*(x^2-3)/(x^2+1)^3","v":[-6,6,-1.2,1.2]},{"f":"x*e^(-x)","z":["0"],"zt":"$e^{-x}>0$, pa je nula samo $x=0$.","lim":["$\\lim_{x\\to+\\infty}\\frac{x}{e^x}=0$ (L'Hôpital), asimptota $y=0$ desno; $\\lim_{x\\to-\\infty}xe^{-x}=-\\infty$, $\\frac{f(x)}{x}=e^{-x}\\to+\\infty$, kose nema."],"ha":[0],"fp":"(1-x)*e^(-x)","cz":["1"],"fpp":"(x-2)*e^(-x)","iz":["2"],"vals":{"1":"1/e","2":"2/e^2"},"v":[-1.5,7,-2,1]}
+
+=== bank | Teški fakultetski nivo | Zadaci kakvi odlučuju o najvišoj ocjeni.
+! domen ["sqrt(ln(x-2))",[["ln(x-2)",["3"],"$\\ln u\\ge0$ za $u\\ge1$: $x-2\\ge1$."]]],["ln(sqrt(x+1)-2)",[["sqrt(x+1)-2",["3"],"$\\sqrt{x+1}>2$; kvadriramo: $x+1>4$."]]]
+! limlh ["e^x-e^(-x)-2x","x-sin(x)","0",3,"2"],["ln(cos(x))","x^2","0",2,"-1/2"],["x^2*e^x","e^x-1-x","0",2,"2"]
+! izv ["x^x","x^x*(ln(x)+1)"],["ln(x+sqrt(x^2+1))","1/sqrt(x^2+1)"],["arctg((x-1)/(x+1))","1/(x^2+1)"],["e^(-x)*(x^2+2x+2)","-x^2*e^(-x)"]
+! konv ["1/(x^2+3)","-2x/(x^2+3)^2","6*(x-1)*(x+1)/(x^2+3)^3"],["e^(-x^2)","-2x*e^(-x^2)","(4x^2-2)*e^(-x^2)",["-1/sqrt(2)","1/sqrt(2)"],[],{"(1/sqrt(2))":"1/sqrt(e)","((-1)/sqrt(2))":"1/sqrt(e)"}]
+! ekst ["x*sqrt(4-x^2)",["sqrt(4-x^2)-x^2/sqrt(4-x^2)","(4-2x^2)/sqrt(4-x^2)"],["-sqrt(2)","sqrt(2)"],["-2","2"],{"sqrt(2)":"2","(-sqrt(2))":"-2"}]
+! analiza {"f":"x^3/(x^2-1)","fp":"x^2*(x^2-3)/(x^2-1)^2","fpp":"2x*(x^2+3)/(x^2-1)^3","v":[-5,5,-8,8]},{"f":"x^2/(x^2-4)","fp":"-8x/(x^2-4)^2","fpp":"8*(3x^2+4)/(x^2-4)^3","v":[-7,7,-6,7]},{"f":"ln(x)/x","z":["1"],"zt":"$\\ln x=0$ za $x=1$.","lim":["$\\lim_{x\\to0^+}f=-\\infty$: $x=0$; $\\lim_{x\\to+\\infty}f=0$ (L'Hôpital): $y=0$."],"va":[0],"ha":[0],"fp":"(1-ln(x))/x^2","cz":["e"],"fpp":"(2ln(x)-3)/x^3","iz":["e^(3/2)"],"vals":{"e":"1/e","(e^(3/2))":"3/(2e^(3/2))"},"v":[-0.5,11,-2,1]},{"f":"x*e^(1/x)","z":[],"zt":"$0\\notin D_f$ i $e^{1/x}>0$.","lim":["$\\lim_{x\\to0^-}f=0$, $\\lim_{x\\to0^+}f=+\\infty$ (smjena $t=\\frac1x$): $x=0$ je vertikalna zdesna.","$k=\\lim e^{1/x}=1$, $n=\\lim x(e^{1/x}-1)=1$: kosa $y=x+1$."],"va":[0],"la":["x+1"],"fp":["e^(1/x)-e^(1/x)/x","(x-1)*e^(1/x)/x"],"cz":["1"],"fpp":"e^(1/x)/x^3","iz":[],"vals":{"1":"e"},"v":[-6,7,-6,9]}
+
+=== sim | Simulacija 1 – racionalna funkcija | 75
+## Dio A – pojedinačni zadaci
+%6
+! domen "sqrt(x+2)/(x-1)"
+! limfak ["x^2-4x+3","x^2-9",3]
+! limbes ["2x^2-1","x^2+5x"]
+! izv ["x^2*e^x","x*(x+2)*e^x"],["ln(x^2+4)","2x/(x^2+4)"]
+! nparam ["x+k","2x+1","2"]
+## Dio B – kompletna analiza funkcije s istim izrazom
+%8
+! domen "x^2/(x-2)"
+! nule "x^2/(x-2)"
+! znak "x^2/(x-2)"
+! par "x^2/(x-2)"
+! asim ["x^2","x-2"]
+! mono ["x^2/(x-2)","x*(x-4)/(x-2)^2"]
+! ekst ["x^2/(x-2)","x*(x-4)/(x-2)^2"]
+! konv ["x^2/(x-2)","x*(x-4)/(x-2)^2","8/(x-2)^3"]
+!R analiza {"f":"x^2/(x-2)","fp":"x*(x-4)/(x-2)^2","fpp":"8/(x-2)^3","v":[-8,11,-10,18]}
+
+=== sim | Simulacija 2 – polinomska funkcija | 75
+## Dio A – pojedinačni zadaci
+%6
+! domen "ln(x^2-1)"
+! limkor [1,3,2,1]
+! limtrig ["s",5,3]
+! izv ["(x-1)/(x^2+3)","(-x^2+2x+3)/(x^2+3)^2"],["sqrt(2x+1)","1/sqrt(2x+1)"]
+! tang ["x^3-2x","1"]
+## Dio B – kompletna analiza funkcije s istim izrazom
+%8
+! domen "x^4-8x^2"
+! nule "x^4-8x^2"
+! znak "x^4-8x^2"
+! par "x^4-8x^2"
+Q: Limesi i asimptote funkcije @f(x)=x^4-8x^2@:
++ $\lim_{x\to\pm\infty}f=+\infty$, nema asimptota | Vodeći član @x^4@ je paran i pozitivan; polinom nema asimptota.
+- $\lim_{x\to-\infty}f=-\infty$, nema asimptota | @x^4@ je pozitivno i za negativne @x@.
+- horizontalna @y=-8@ | Polinom nema horizontalnih asimptota.
+- vertikalna @x=0@ | Polinom je neprekidan.
+! mono ["x^4-8x^2","4x*(x-2)*(x+2)"]
+! ekst ["x^4-8x^2","4x*(x-2)*(x+2)"]
+! konv ["x^4-8x^2","4x*(x-2)*(x+2)","4*(3x^2-4)"]
+!R analiza {"f":"x^4-8x^2","fp":"4x*(x-2)*(x+2)","fpp":"4*(3x^2-4)","v":[-4,4,-20,15]}
+
+=== sim | Simulacija 3 – eksponencijalna funkcija | 90
+## Dio A – pojedinačni zadaci
+%6
+! domen "ln(4-x)/(x+1)"
+! limlh ["e^(3x)-1","sin(x)","0",1,"3"]
+! lime [3,2]
+! prekid ["x^2-4x+3","x-3"]
+! izv ["ln(x)/x","(1-ln(x))/x^2"],["(2x-3)^5","10*(2x-3)^4"]
+## Dio B – kompletna analiza funkcije s istim izrazom
+%8
+! domen "(x-2)*e^x"
+! nule ["(x-2)*e^x",["2"],"$e^x>0$, pa je $x-2=0$."]
+! znak ["(x-2)*e^x",["2"],"$e^x>0$, pa znak određuje $x-2$."]
+! par "(x-2)*e^x"
+Q: Asimptote funkcije @f(x)=(x-2)*e^x@:
++ horizontalna @y=0@ za $x\to-\infty$ | $\frac{x-2}{e^{-x}}$, L'Hôpital: $\frac{1}{-e^{-x}}\to0$; desno $f\to+\infty$ brže od prave.
+- horizontalna @y=0@ na obje strane | Za $x\to+\infty$ funkcija raste neograničeno.
+- vertikalna @x=2@ | 2 je nula, domen je $\mathbb R$.
+- kosa @y=x-2@ | $\frac{f(x)}{x}\to+\infty$ desno.
+! mono ["(x-2)*e^x","(x-1)*e^x",["1"]]
+! ekst ["(x-2)*e^x","(x-1)*e^x",["1"],[],{"1":"-e"}]
+! konv ["(x-2)*e^x","(x-1)*e^x","x*e^x",["0"]]
+!R analiza {"f":"(x-2)*e^x","z":["2"],"zt":"$e^x>0$, pa je $x-2=0$.","lim":["$\\lim_{x\\to-\\infty}(x-2)e^x=\\lim\\frac{x-2}{e^{-x}}$; L'Hôpital: $\\lim\\frac{1}{-e^{-x}}=0$, asimptota $y=0$ lijevo.","$\\lim_{x\\to+\\infty}f=+\\infty$, $\\frac{f(x)}{x}\\to+\\infty$, kose nema."],"ha":[0],"fp":"(x-1)*e^x","cz":["1"],"fpp":"x*e^x","iz":["0"],"vals":{"1":"-e","0":"-2"},"v":[-5,3,-4,5]}
+
+=== sim | Simulacija 4 – logaritamska funkcija | 90
+## Dio A – pojedinačni zadaci
+%6
+! domen "sqrt((x-4)/(x+1))"
+! limfak ["x^3-27","x^2-9",3]
+! limbes ["x^2-3x","1-x","-oo"]
+! nepr ["x^2-1","x+3","2","5"]
+! izv ["x*e^(-2x)","(1-2x)*e^(-2x)"],["sin(x)/x","(x*cos(x)-sin(x))/x^2"]
+## Dio B – kompletna analiza funkcije s istim izrazom
+%8
+! domen "x-ln(x)"
+Q: Nule i znak funkcije @f(x)=x-ln(x)@:
++ nema nula, @f>0@ na cijelom domenu | Globalni minimum je @f(1)=1>0@.
+- nula je @x=1@ | @f(1)=1@.
+- nula je @x=e@ | @f(e)=e-1>0@.
+- @f<0@ za @0<x<1@ | Tu je @ln(x)<0@, pa je @f>0@.
+! par "x-ln(x)"
+Q: Asimptote funkcije @f(x)=x-ln(x)@:
++ samo vertikalna @x=0@ | $x\to0^+$: $f\to+\infty$. $k=\lim\left(1-\frac{\ln x}{x}\right)=1$, ali $n=\lim(-\ln x)=-\infty$, pa kose nema.
+- @x=0@ i kosa @y=x@ | @n@ nije konačan.
+- horizontalna @y=1@ | 1 je minimum, a ne limes.
+- nema asimptota | U nuli je limes beskonačan.
+! mono ["x-ln(x)",["1-1/x","(x-1)/x"],["1"],["0"]]
+! ekst ["x-ln(x)",["1-1/x","(x-1)/x"],["1"],["0"]]
+! konv ["x-ln(x)","1-1/x","1/x^2",[],["0"]]
+!R analiza {"f":"x-ln(x)","z":[],"zt":"Pokazat ćemo u koraku 6 da je globalni minimum $f(1)=1>0$, pa nula nema.","lim":["$\\lim_{x\\to0^+}(x-\\ln x)=0-(-\\infty)=+\\infty$: vertikalna asimptota $x=0$.","$\\lim_{x\\to+\\infty}(x-\\ln x)=\\lim x\\left(1-\\frac{\\ln x}{x}\\right)=+\\infty$. $k=1$, $n=\\lim(-\\ln x)=-\\infty$, kose nema."],"va":[0],"fp":["1-1/x","(x-1)/x"],"cz":["1"],"fpp":"1/x^2","iz":[],"v":[-0.5,6,-1,6]}
+
+=== sim | Simulacija 5 – teški fakultetski nivo | 100
+## Dio A – pojedinačni zadaci
+%6
+! domen "ln(x-1)/sqrt(9-x^2)"
+! limlh ["x-sin(x)","x^3","0",3,"1/6"]
+! lime [-3,2]
+! nparam ["k*x^2+1","3x+k","2"]
+! izv ["x*sqrt(x^2+4)","(2x^2+4)/sqrt(x^2+4)"],["e^x/(x+2)","(x+1)*e^x/(x+2)^2"]
+! glob ["x^3-3x+2","0","3","3*(x-1)*(x+1)"]
+## Dio B – kompletna analiza funkcije s istim izrazom
+%8
+! domen "x/(x^2-1)"
+! nule "x/(x^2-1)"
+! znak "x/(x^2-1)"
+! par "x/(x^2-1)"
+! asim ["x","x^2-1"]
+! mono ["x/(x^2-1)","(-x^2-1)/(x^2-1)^2"]
+! ekst ["x/(x^2-1)","(-x^2-1)/(x^2-1)^2"]
+! konv ["x/(x^2-1)","(-x^2-1)/(x^2-1)^2","2x*(x^2+3)/(x^2-1)^3"]
+!R analiza {"f":"x/(x^2-1)","fp":"(-x^2-1)/(x^2-1)^2","fpp":"2x*(x^2+3)/(x^2-1)^3","v":[-5,5,-5,5]}

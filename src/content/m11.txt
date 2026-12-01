@@ -1,0 +1,324 @@
+MODUL Kompletna analiza funkcije | Glavni modul: postupak u 8 koraka i 26 potpuno riješenih analiza.
+
+=== Postupak: koraci 1–4 (domen, nule, znak, parnost) | 30
+--- A
+Sve što si naučio sada se slaže u jedan recept. Prva četiri koraka koriste samo samu funkciju, bez izvoda.
+--- B
+Analiza je kao lični karton pacijenta: gdje živi (domen), gdje dodiruje tlo (nule), kada je iznad ili ispod (znak), ima li simetriju (parnost). Svaki podatak ograničava kako graf može izgledati.
+--- C
+| Korak | Šta radimo | Zašto | Zapis rezultata
+| 1. Domen | tražimo dozvoljene @x@ | izvan domena nema grafa | $D_f=\dots$
+| 2. Nule i presjeci | @f(x)=0@, @f(0)@ | tačke na osama | $(x_0,0)$, $(0,f(0))$
+| 3. Znak | tabela s nulama i prekidima | iznad/ispod x-ose | @f>0@ za …, @f<0@ za …
+| 4. Parnost | računamo @f(-x)@ | simetrija prepolovi posao | parna / neparna / ni jedno
+Sve nule i prekidi idu u istu tabelu. Parnost provjeravaj tek kad je domen simetričan.
+--- D
+1. Uslovi za domen → presjek.
+2. Riješi @f(x)=0@, odbaci što nije u domenu; izračunaj @f(0)@ ako postoji.
+3. Poredaj nule i prekide, u svakom intervalu probna vrijednost.
+4. Izračunaj @f(-x)@ i uporedi s @f(x)@, @-f(x)@.
+--- V
+{"t":"plain","f":"(x^2-1)/(x^2-4)","v":[-7,7,-6,6],"va":[-2,2],"marks":[[-1,0,"N"],[1,0,"N"]],"cap":"$\\frac{x^2-1}{x^2-4}$: domen bez $\\pm2$, nule $\\pm1$, parna."}
+--- E
+!L domen "(x^2-1)/(x^2-4)"
+!L nule "(x^2-1)/(x^2-4)"
+!L par "(x^2-1)/(x^2-4)"
+!S znak "(x^2-1)/(x^2-4)","x*(x-3)/(x+1)"
+!S domen "ln(x)/x"
+!T domen "ln((x-1)/(x+1))","x*sqrt(4-x^2)"
+!T nule ["ln(x^2-4)",["-sqrt(5)","sqrt(5)"],"$\\ln u=0$ za $u=1$: $x^2-4=1$, $x^2=5$."]
+--- F
+X: Prvo skratim razlomak, pa tražim domen
+Y: Domen iz početnog zapisa
+Z: Skraćivanjem se gube isključene tačke.
+X: U tabelu znaka unosim samo nule
+Y: Nule **i** prekide
+Z: Znak se mijenja i preko prekida.
+--- G
+! domen "x/(x^2-9)","sqrt(x^2-4)","x*e^(1/x)","ln(x^2+1)"
+! nule "x^3-6x^2+9x","x^2/(x-1)"
+! znak "x^3-3x^2","x/(x^2-1)"
+! par "x^3/(x^2-1)","e^(-x^2)"
+--- H
+! domen "(x+1)/(x^2-x)","x-2sqrt(x)"
+! nule "(x^2-x-2)/(x-3)"
+! znak "(x-1)/(x+2)"
+! par "x*e^(-x^2)"
+Q: Koji je pravilan redoslijed prvih koraka?
++ domen, nule, znak, parnost | Svaki koristi prethodni.
+- nule, domen, znak, parnost | Nule se moraju provjeriti u domenu.
+- parnost, izvod, domen | Domen je prvi.
+- znak, nule, domen | Znak traži nule i prekide.
+
+=== Postupak: koraci 5–8 (asimptote, izvodi, skica) | 30
+--- A
+Druga polovina recepta koristi limese i izvode, a završava skicom na kojoj se svi podaci moraju slagati.
+--- B
+Detektiv sastavlja priču iz tragova. Ako strelica kaže „raste“, a limes „ide u minus beskonačno“, negdje je greška. Skica je konačna provjera cijelog računa.
+--- C
+| Korak | Šta radimo | Formula | Zapis
+| 5. Limesi i asimptote | rubovi domena i $\pm\infty$ | $k=\lim\frac{f(x)}{x}$, $n=\lim[f(x)-kx]$ | $x=a$, $y=b$, $y=kx+n$
+| 6. Prvi izvod | znak $f'$ | $f'>0$ raste, $f'<0$ opada | intervali, max/min s koordinatama
+| 7. Drugi izvod | znak $f''$ | $f''>0$: $\cup$, $f''<0$: $\cap$ | intervali, infleksije
+| 8. Skica | spajamo sve | – | graf s označenim tačkama
+**Provjere:** parna funkcija ima simetrične ekstreme; uz vertikalnu asimptotu smjer mora odgovarati znaku i strelici; između dva susjedna ekstrema neprekidne dvaput diferencijabilne funkcije (max i min) postoji infleksija.
+--- D
+5. Limesi na svakom rubu domena; potom asimptote.
+6. $f'$ → faktori → tabela → ekstremi (vrijednosti iz $f$).
+7. $f''$ → faktori → tabela → infleksije.
+8. Osi, asimptote isprekidano, tačke, pa glatka linija po strelicama.
+--- V
+{"t":"mono","f":"x^2/(x-1)","v":[-6,8,-8,12],"va":[1],"marks":[[0,0,"max (0; 0)"],[2,4,"min (2; 4)"]],"cap":"Lokalni maksimum 0 je **manji** od lokalnog minimuma 4 – to je moguće zbog prekida."}
+--- E
+!L asim ["x^2","x-1"],["x","x^2+1"]
+!L mono ["x^2/(x-1)","x*(x-2)/(x-1)^2"]
+!S ekst ["x^2/(x-1)","x*(x-2)/(x-1)^2"],["x/(x^2+1)","(1-x^2)/(x^2+1)^2"]
+!S konv ["x^2/(x-1)","x*(x-2)/(x-1)^2","2/(x-1)^3"]
+!T asim ["x^3","x^2-1"]
+!T ekst ["x^3/(x^2-1)","x^2*(x^2-3)/(x^2-1)^2"]
+!T konv ["x^3/(x^2-1)","x^2*(x^2-3)/(x^2-1)^2","2x*(x^2+3)/(x^2-1)^3"]
+--- F
+X: Infleksiju tražim u prekidu
+Y: Samo u domenu
+Z: U prekidu nema tačke grafa.
+X: Skicu crtam bez asimptota
+Y: Prvo asimptote
+Z: One određuju krajeve svake grane.
+--- G
+! asim ["x^2+1","x"],["x-1","x+2"],["x^2","x^2-4"]
+! mono ["(x^2+1)/x","(x-1)*(x+1)/x^2"],["x^2/(x^2-4)","-8x/(x^2-4)^2"]
+! ekst ["(x^2+1)/x","(x-1)*(x+1)/x^2"],["x^2/(x^2-4)","-8x/(x^2-4)^2"],["(x-1)*e^x","x*e^x",["0"]]
+! konv ["(x^2+1)/x","(x-1)*(x+1)/x^2","2/x^3",[],["0"]],["(x-1)/(x+2)","3/(x+2)^2","-6/(x+2)^3"]
+--- H
+! asim ["2x^2-1","x+1"]
+! mono ["(x-1)/(x+2)","3/(x+2)^2"]
+! ekst ["x+25/x",["1-25/x^2","(x-5)*(x+5)/x^2"],["-5","5"],["0"]]
+! konv ["x^3-3x^2","3x*(x-2)","6*(x-1)"]
+Q: Uz @x=2@ lijevi limes je $+\infty$. Lijevo od 2, blizu asimptote, graf:
++ raste | Penje se prema $+\infty$.
+- opada | Ne bi dostigao $+\infty$.
+- je konstantan | Ne.
+- siječe x-osu | Ne slijedi.
+
+=== Analiza polinomskih funkcija | 35
+--- A
+Polinomi su najbolji početak: domen je $\mathbb R$, nema asimptota, sve je u rastavljanju na faktore.
+--- B
+Polinom je glatka krivudava cesta bez provalija. Parnost stepena i znak vodećeg koeficijenta kažu kuda idu krajevi.
+--- C
+Polinom stepena $n$: najviše $n$ nula, najviše $n-1$ ekstrema, najviše $n-2$ infleksije. Krajevi: ponaša se kao $a_nx^n$. **Dvostruka nula** – graf dodiruje x-osu; **jednostruka** – siječe je; **trostruka** – siječe s vodoravnom tangentom.
+--- D
+1. Domen $\mathbb R$.
+2. Faktoriši, nađi nule i njihovu višestrukost.
+3. Krajevi po vodećem članu.
+4. $f'$, $f''$ u faktorima; tabele; skica.
+--- V
+{"t":"mono","f":"x^3-3x","v":[-3,3,-5,5],"marks":[[-1,2,"max"],[1,-2,"min"],[0,0,"infleksija"]],"cap":"@x^3-3x@ – prva kompletna analiza ispod."}
+--- E
+!L analiza {"f":"x^3-3x","fp":"3*(x-1)*(x+1)","fpp":"6x","v":[-3.5,3.5,-6,6]},{"f":"x^3-3x^2","fp":"3x*(x-2)","fpp":"6*(x-1)","v":[-2.5,4.5,-7,6]}
+!L ekst ["x^3-12x","3*(x-2)*(x+2)"]
+!S analiza {"f":"x^3-6x^2+9x","fp":"3*(x-1)*(x-3)","fpp":"6*(x-2)","v":[-1.5,5.5,-4,8]},{"f":"x^4-2x^2","fp":"4x*(x-1)*(x+1)","fpp":"4*(3x^2-1)","v":[-3,3,-2,4]}
+!S konv ["x^4-2x^2","4x*(x-1)*(x+1)","4*(3x^2-1)"]
+!T analiza {"f":"x^4-4x^3","fp":"4x^2*(x-3)","fpp":"12x*(x-2)","v":[-3,6,-32,20]},{"f":"(x-1)^2*(x+2)","fp":["(x-1)*(3x+3)","3*(x-1)*(x+1)"],"fpp":"6x","v":[-4,4,-4,8]}
+!T mono ["x^5-5x^3","5x^2*(x^2-3)"]
+--- F
+X: Kod dvostruke nule graf siječe x-osu
+Y: Samo je dodiruje
+Z: Znak se ne mijenja.
+X: @x^4-4x^3@ ima ekstrem u 0
+Y: Nema; $f'=4x^2(x-3)$ ne mijenja znak u 0
+Z: Paran faktor.
+--- G
+! analiza {"f":"x^3-12x","fp":"3*(x-2)*(x+2)","fpp":"6x","v":[-5,5,-22,22]},{"f":"x^4-8x^2","fp":"4x*(x-2)*(x+2)","fpp":"4*(3x^2-4)","v":[-4,4,-20,15]},{"f":"-x^3+3x^2","fp":"-3x*(x-2)","fpp":"-6*(x-1)","v":[-2,4.5,-6,7]}
+! nule "x^4-2x^2","x^3-6x^2+9x"
+! mono ["x^3-3x^2-9x","3*(x-3)*(x+1)"],["x^4-4x^3","4x^2*(x-3)"]
+! ekst ["x^3-6x^2+9x","3*(x-1)*(x-3)"],["x^4-8x^2","4x*(x-2)*(x+2)"]
+! konv ["x^3-12x","3*(x-2)*(x+2)","6x"]
+--- H
+! nule "x^3-3x^2"
+! mono ["x^3-6x^2","3x*(x-4)"]
+! ekst ["x^4-2x^2","4x*(x-1)*(x+1)"]
+! konv ["x^4-4x^3","4x^2*(x-3)","12x*(x-2)"]
+Q: Za @f(x)=-x^3+2x@, kad $x\to+\infty$:
++ $f\to-\infty$ | Vodeći član je @-x^3@.
+- $f\to+\infty$ | Koeficijent je negativan.
+- $f\to0$ | Polinom nema konačan limes.
+- $f\to2$ | Ne.
+
+=== Analiza racionalnih funkcija | 40
+--- A
+Najčešći ispitni zadatak. Pored izvoda, ključne su asimptote i ponašanje uz prekide.
+--- B
+Prekidi dijele graf na zasebne „sobe“. Svaku sobu analiziraš, a asimptote su njeni zidovi.
+--- C
+U tabelama uvijek stoje i nule i prekidi. Nazivnik $f'$ je kvadrat (pozitivan), pa znak $f'$ određuje samo brojnik. Nazivnik $f''$ je na neparnom stepenu – mijenja znak u prekidu.
+
+Prije drugog deriviranja sredi $f'$; pri $f''$ skrati zajednički faktor nazivnika **prije** množenja zagrada.
+--- D
+1. Domen, nule, znak, parnost.
+2. Asimptote sa znakovima.
+3. $f'$ – samo brojnik odlučuje.
+4. $f''$ – brojnik i nazivnik.
+5. Skica po „sobama“.
+--- V
+{"t":"plain","f":"x^3/(x^2-1)","v":[-5,5,-8,8],"va":[-1,1],"la":["x"],"marks":[[-1.73205,-2.598,"max"],[1.73205,2.598,"min"],[0,0,"I"]],"cap":"Tri „sobe“ i kosa asimptota @y=x@."}
+--- E
+!L analiza {"f":"(x-1)/(x+2)","fp":"3/(x+2)^2","fpp":"-6/(x+2)^3","v":[-10,8,-7,9]},{"f":"(x^2+1)/x","fp":"(x-1)*(x+1)/x^2","fpp":"2/x^3","v":[-6,6,-8,8]}
+!L asim ["x-1","x+2"]
+!S analiza {"f":"x^2/(x-1)","fp":"x*(x-2)/(x-1)^2","fpp":"2/(x-1)^3","v":[-6,8,-8,12]},{"f":"x/(x^2+1)","fp":"(1-x^2)/(x^2+1)^2","fpp":"2x*(x^2-3)/(x^2+1)^3","v":[-6,6,-1.2,1.2]}
+!S ekst ["x/(x^2+1)","(1-x^2)/(x^2+1)^2"]
+!T analiza {"f":"x^2/(x^2-4)","fp":"-8x/(x^2-4)^2","fpp":"8*(3x^2+4)/(x^2-4)^3","v":[-7,7,-6,7]},{"f":"x^3/(x^2-1)","fp":"x^2*(x^2-3)/(x^2-1)^2","fpp":"2x*(x^2+3)/(x^2-1)^3","v":[-5,5,-8,8]},{"f":"(x^2-3x+2)/(x+1)","fp":["(x^2+2x-5)/(x+1)^2"],"fpp":"12/(x+1)^3","v":[-12,10,-25,15]}
+--- F
+X: Nazivnik $f''$ je uvijek pozitivan
+Y: $(x-a)^3$ mijenja znak
+Z: Zato se zakrivljenost mijenja preko prekida.
+X: Između grana povlačim crtu preko asimptote
+Y: Grane su odvojene
+Z: U prekidu graf ne postoji.
+--- G
+! analiza {"f":"x/(x-2)","fp":"-2/(x-2)^2","fpp":"4/(x-2)^3","v":[-5,9,-6,8]},{"f":"(x^2+4)/x","fp":"(x-2)*(x+2)/x^2","fpp":"8/x^3","v":[-8,8,-12,12]},{"f":"1/(x^2+1)","fp":"-2x/(x^2+1)^2","fpp":"2*(3x^2-1)/(x^2+1)^3","v":[-5,5,-0.5,1.5]}
+! asim ["x^2-3x+2","x+1"],["x^2","x^2-4"]
+! ekst ["x^2/(x+1)","x*(x+2)/(x+1)^2"],["4x/(x^2+4)","4*(4-x^2)/(x^2+4)^2"]
+! konv ["x/(x-2)","-2/(x-2)^2","4/(x-2)^3"],["x/(x^2-1)","(-x^2-1)/(x^2-1)^2","2x*(x^2+3)/(x^2-1)^3"]
+! mono ["x/(x^2-1)","(-x^2-1)/(x^2-1)^2"]
+--- H
+! asim ["x^2+2","x-1"]
+! mono ["x/(x-4)","-4/(x-4)^2"]
+! ekst ["(x^2+9)/x","(x-3)*(x+3)/x^2"]
+! konv ["1/(x-1)","-1/(x-1)^2","2/(x-1)^3"]
+! znak "x^2/(x-1)"
+
+=== Analiza korijenskih funkcija | 30
+--- A
+Posebnost: ograničen domen i rubne tačke u kojima izvod često ne postoji.
+--- B
+Domen je ograđeno dvorište. Na ogradi (rubu) graf počinje ili završava – tu provjeri vrijednost i nagib.
+--- C
+Na zatvorenom rubu izračunaj vrijednost; asimptotu na tom rubu nema jer je funkcija neprekidna. $f'$ na rubu obično teži $\pm\infty$ (uspravna tangenta). Za $\pm\infty$ provjeri kose asimptote: npr. $\sqrt{x^2-4}\approx|x|$.
+
+Nule $f'$ traži u brojniku nakon svođenja na zajednički nazivnik; odbaci one izvan domena.
+--- D
+1. Uslov pod korijenom.
+2. Vrijednosti na rubovima.
+3. $f'$ na jedan razlomak; samo brojnik.
+4. $f''$ pažljivo: $u\sqrt u$ u nazivniku.
+--- V
+{"t":"mono","f":"x-2sqrt(x)","v":[-1,9,-2,4],"marks":[[0,0,"rub"],[1,-1,"min"]],"cap":"Graf počinje u ishodištu s uspravnom tangentom."}
+--- E
+!L domen "sqrt(x^2-4)","x-2sqrt(x)"
+!L izv ["sqrt(x^2-4)","x/sqrt(x^2-4)"]
+!S analiza {"f":"x-2sqrt(x)","z":["0","4"],"zt":"$x=2\\sqrt x$; obje strane su nenegativne pa kvadriramo: $x^2=4x$, odakle $x=0$ ili $x=4$ (oba su u domenu i zadovoljavaju jednačinu).","lim":["Rub domena: $\\lim_{x\\to0^+}f(x)=0=f(0)$, pa nema vertikalne asimptote.","$\\lim_{x\\to+\\infty}(x-2\\sqrt x)=\\lim x\\left(1-\\frac{2}{\\sqrt x}\\right)=+\\infty$. Kosa: $k=\\lim\\left(1-\\frac{2}{\\sqrt x}\\right)=1$, ali $n=\\lim(-2\\sqrt x)=-\\infty$, pa kose nema."],"fp":["1-1/sqrt(x)","(sqrt(x)-1)/sqrt(x)"],"cz":["1"],"fpp":"1/(2x*sqrt(x))","iz":[],"v":[-1,9,-3,4]},{"f":"sqrt(x^2-4)","z":["-2","2"],"zt":"Korijen je nula kad je $x^2-4=0$, tj. $x=\\pm2$.","lim":["Rubovi $\\pm2$ pripadaju domenu, vrijednost je 0 – nema vertikalnih asimptota.","$\\lim_{x\\to\\pm\\infty}f(x)=+\\infty$. Kosa desno: $k=\\lim\\frac{\\sqrt{x^2-4}}{x}=1$, $n=\\lim(\\sqrt{x^2-4}-x)=\\lim\\frac{-4}{\\sqrt{x^2-4}+x}=0$: $y=x$. Lijevo zbog parnosti: $y=-x$."],"la":["x","-x"],"fp":"x/sqrt(x^2-4)","cz":[],"fpp":"-4/((x^2-4)*sqrt(x^2-4))","iz":[],"v":[-7,7,-2,7]}
+!S mono ["sqrt(x^2-4)","x/sqrt(x^2-4)",[],["-2","2"]]
+!T analiza {"f":"x*sqrt(4-x^2)","z":["-2","0","2"],"zt":"Proizvod je nula: $x=0$ ili $4-x^2=0$, tj. $x=\\pm2$.","lim":["Domen je zatvoren segment, funkcija je neprekidna, pa asimptota nema. Na rubovima je $f(\\pm2)=0$."],"fp":["sqrt(4-x^2)-x^2/sqrt(4-x^2)","(4-2x^2)/sqrt(4-x^2)"],"cz":["-sqrt(2)","sqrt(2)"],"fpp":"2x*(x^2-6)/((4-x^2)*sqrt(4-x^2))","iz":["0"],"vals":{"sqrt(2)":"2","(-sqrt(2))":"-2"},"v":[-3,3,-3,3]}
+!T ekst ["x*sqrt(4-x^2)",["sqrt(4-x^2)-x^2/sqrt(4-x^2)","(4-2x^2)/sqrt(4-x^2)"],["-sqrt(2)","sqrt(2)"],["-2","2"],{"sqrt(2)":"2","(-sqrt(2))":"-2"}],["x*sqrt(x+3)",["sqrt(x+3)+x/(2sqrt(x+3))","3*(x+2)/(2sqrt(x+3))"],["-2"],["-3"]]
+--- F
+X: $x=0$ je stacionarna tačka od $\sqrt{x^2-4}$
+Y: 0 nije u domenu
+Z: Uvijek provjeri domen.
+X: U rubu domena tražim asimptotu
+Y: Ako je rub u domenu i funkcija neprekidna, nema je
+Z: Limes je konačan.
+--- G
+! domen "sqrt(9-x^2)","sqrt(x+3)"
+! izv ["x*sqrt(x+3)","3*(x+2)/(2sqrt(x+3))"],["sqrt(9-x^2)","-x/sqrt(9-x^2)"],["sqrt(x)-x","1/(2sqrt(x))-1"]
+! mono ["sqrt(9-x^2)","-x/sqrt(9-x^2)",["0"],["-3","3"]],["sqrt(x^2+1)","x/sqrt(x^2+1)",["0"]]
+! ekst ["sqrt(x^2+4)","x/sqrt(x^2+4)",["0"]],["x-4sqrt(x)",["1-2/sqrt(x)","(sqrt(x)-2)/sqrt(x)"],["4"],["0"]]
+! konv ["sqrt(x^2+1)","x/sqrt(x^2+1)","1/((x^2+1)*sqrt(x^2+1))",[]]
+--- H
+! domen "x*sqrt(16-x^2)","sqrt(x^2-9)"
+! izv ["sqrt(x^2-9)","x/sqrt(x^2-9)"]
+! mono ["sqrt(16-x^2)","-x/sqrt(16-x^2)",["0"],["-4","4"]]
+! ekst ["x-6sqrt(x)",["1-3/sqrt(x)","(sqrt(x)-3)/sqrt(x)"],["9"],["0"]]
+
+=== Analiza eksponencijalnih funkcija | 35
+--- A
+Proizvod polinoma i eksponencijalne funkcije – klasik na ispitu. Trik je izvlačenje @e^u@.
+--- B
+Utrka polinoma i eksponencijalne: na jednoj strani beskonačnosti uvijek pobjeđuje @e^x@. Zato takvi grafovi imaju asimptotu samo s jedne strane.
+--- C
+Pošto je $e^u>0$: nule i znak dolaze samo od drugog faktora. Pri deriviranju izvuci $e^u$.
+
+Limesi: $\lim_{x\to+\infty}\frac{x^n}{e^x}=0$ (L'Hôpital $n$ puta). Zato $x^ne^{-x}\to0$ za $x\to+\infty$, a $|x^ne^{-x}|\to\infty$ za $x\to-\infty$.
+--- D
+1. Domen (paziti na razlomak u eksponentu).
+2. Nule drugog faktora.
+3. Limes u $+\infty$ i $-\infty$ odvojeno.
+4. $f'=(\dots)e^u$, $f''=(\dots)e^u$; tabele samo za zagradu.
+--- V
+{"t":"mono","f":"x^2*e^(-x)","v":[-1.5,8,-0.5,2],"marks":[[0,0,"min"],[2,0.5413,"max"]],"cap":"@x^2*e^(-x)@: asimptota @y=0@ samo desno.","ha":[0]}
+--- E
+!L analiza {"f":"x*e^(-x)","z":["0"],"zt":"$e^{-x}>0$, pa je $f(x)=0$ samo za $x=0$.","lim":["$\\lim_{x\\to+\\infty}xe^{-x}=\\lim\\frac{x}{e^x}$, oblik $\\frac{\\infty}{\\infty}$; L'Hôpital: $\\lim\\frac{1}{e^x}=0$. Horizontalna asimptota $y=0$ (desno).","$\\lim_{x\\to-\\infty}xe^{-x}=-\\infty\\cdot(+\\infty)=-\\infty$. Za kosu lijevo: $\\frac{f(x)}{x}=e^{-x}\\to+\\infty$, nema je. Vertikalnih nema (domen je $\\mathbb{R}$)."],"ha":[0],"fp":"(1-x)*e^(-x)","cz":["1"],"fpp":"(x-2)*e^(-x)","iz":["2"],"vals":{"1":"1/e","2":"2/e^2"},"v":[-1.5,7,-2,1]},{"f":"(x-1)*e^x","z":["1"],"zt":"$e^x>0$, pa je $x-1=0$.","lim":["$\\lim_{x\\to+\\infty}(x-1)e^x=+\\infty$; $\\frac{f(x)}{x}\\to+\\infty$, kose desno nema.","$\\lim_{x\\to-\\infty}(x-1)e^x$: oblik $\\infty\\cdot0$. Zapišemo $\\frac{x-1}{e^{-x}}$; L'Hôpital: $\\frac{1}{-e^{-x}}\\to0$. Horizontalna asimptota $y=0$ (lijevo)."],"ha":[0],"fp":"x*e^x","cz":["0"],"fpp":"(x+1)*e^x","iz":["-1"],"vals":{"0":"-1","(-1)":"-2/e"},"v":[-6,2.5,-2,4]}
+!L izv ["x*e^(-x)","(1-x)*e^(-x)"]
+!S analiza {"f":"e^(-x^2)","z":[],"zt":"$e^{-x^2}>0$ za svako $x$.","lim":["$\\lim_{x\\to\\pm\\infty}e^{-x^2}=0$, jer eksponent teži $-\\infty$. Horizontalna asimptota $y=0$ na obje strane; drugih nema."],"ha":[0],"fp":"-2x*e^(-x^2)","cz":["0"],"fpp":"(4x^2-2)*e^(-x^2)","iz":["-1/sqrt(2)","1/sqrt(2)"],"vals":{"0":"1","(1/sqrt(2))":"1/sqrt(e)","((-1)/sqrt(2))":"1/sqrt(e)"},"v":[-3,3,-0.4,1.4]},{"f":"e^x/x","z":[],"zt":"Brojnik $e^x$ nikad nije nula.","lim":["Vertikalna: $\\lim_{x\\to0^-}\\frac{e^x}{x}=\\frac{1}{0^-}=-\\infty$, $\\lim_{x\\to0^+}\\frac{e^x}{x}=+\\infty$, pa je $x=0$ vertikalna asimptota.","$\\lim_{x\\to-\\infty}\\frac{e^x}{x}=\\frac{0}{-\\infty}=0$: horizontalna $y=0$ (lijevo).","$\\lim_{x\\to+\\infty}\\frac{e^x}{x}=+\\infty$ (L'Hôpital: $\\lim e^x$); $\\frac{f(x)}{x}=\\frac{e^x}{x^2}\\to+\\infty$, kose nema."],"va":[0],"ha":[0],"fp":"(x-1)*e^x/x^2","cz":["1"],"fpp":"(x^2-2x+2)*e^x/x^3","iz":[],"vals":{"1":"e"},"v":[-5,4,-5,9]}
+!S ekst ["x^2*e^x","x*(x+2)*e^x",["-2","0"],[],{"(-2)":"4/e^2","0":"0"}]
+!T analiza {"f":"x^2*e^(-x)","z":["0"],"zt":"$e^{-x}>0$, pa je $x^2=0$.","lim":["$\\lim_{x\\to+\\infty}\\frac{x^2}{e^x}$: dva puta L'Hôpital daje $\\lim\\frac{2}{e^x}=0$. Asimptota $y=0$ (desno).","$\\lim_{x\\to-\\infty}x^2e^{-x}=+\\infty$; $\\frac{f(x)}{x}=xe^{-x}\\to-\\infty$, kose nema."],"ha":[0],"fp":"x*(2-x)*e^(-x)","cz":["0","2"],"fpp":"(x^2-4x+2)*e^(-x)","iz":["2-sqrt(2)","2+sqrt(2)"],"vals":{"2":"4/e^2","0":"0"},"v":[-1.5,9,-0.4,2]},{"f":"x*e^(1/x)","z":[],"zt":"$0\\notin D_f$, a $e^{1/x}>0$.","lim":["$\\lim_{x\\to0^-}xe^{1/x}=0\\cdot e^{-\\infty}=0\\cdot0=0$ (konačno).","$\\lim_{x\\to0^+}xe^{1/x}$: smjena $t=\\frac1x\\to+\\infty$ daje $\\lim\\frac{e^t}{t}=+\\infty$. Zato je $x=0$ vertikalna asimptota (zdesna).","Kosa: $k=\\lim e^{1/x}=1$; $n=\\lim x(e^{1/x}-1)=\\lim_{t\\to0}\\frac{e^t-1}{t}=1$. Asimptota $y=x+1$ na obje strane."],"va":[0],"la":["x+1"],"fp":["e^(1/x)-e^(1/x)/x","(x-1)*e^(1/x)/x"],"cz":["1"],"fpp":"e^(1/x)/x^3","iz":[],"vals":{"1":"e"},"v":[-6,7,-6,9]}
+!T konv ["x*e^(-x)","(1-x)*e^(-x)","(x-2)*e^(-x)",["2"],[],{"2":"2/e^2"}]
+--- F
+X: $xe^{-x}$ ima asimptotu $y=0$ na obje strane
+Y: Samo za $x\to+\infty$
+Z: Lijevo eksponencijalna raste.
+X: $e^{-x}=0$ daje stacionarnu tačku
+Y: $e^{-x}$ nikad nije nula
+Z: Rješavaj samo drugi faktor.
+--- G
+! izv ["(x+2)*e^(-x)","-(x+1)*e^(-x)"],["x^2*e^x","x*(x+2)*e^x"],["e^x/(x-1)","(x-2)*e^x/(x-1)^2"]
+! mono ["(x+2)*e^(-x)","-(x+1)*e^(-x)",["-1"]],["e^x/(x-1)","(x-2)*e^x/(x-1)^2",["2"],["1"]]
+! ekst ["(x+1)*e^x","(x+2)*e^x",["-2"],[],{"(-2)":"-1/e^2"}],["x*e^(-2x)","(1-2x)*e^(-2x)",["1/2"],[],{"(1/2)":"1/(2e)"}]
+! konv ["(x+1)*e^x","(x+2)*e^x","(x+3)*e^x",["-3"],[],{"(-3)":"-2/e^3"}],["e^x-x","e^x-1","e^x",[]]
+! limlh ["x","e^(2x)","oo",1,"0","\\frac{\\infty}{\\infty}"]
+--- H
+! izv ["(x-3)*e^x","(x-2)*e^x"],["x*e^(-3x)","(1-3x)*e^(-3x)"]
+! mono ["x*e^(-x)","(1-x)*e^(-x)",["1"]]
+! konv ["(x-2)*e^x","(x-1)*e^x","x*e^x",["0"]]
+Q: $\lim_{x\to+\infty}x^3e^{-x}$ je:
++ @0@ | Eksponencijalna raste brže.
+- $+\infty$ | @e^x@ u nazivniku pobjeđuje.
+- @1@ | Ne.
+- ne postoji | Postoji.
+
+=== Analiza logaritamskih i kombinovanih funkcija | 35
+--- A
+Logaritam ograničava domen i često daje vertikalnu asimptotu na rubu. Završavamo kombinovanim zadacima.
+--- B
+Logaritam je najsporiji trkač: $\frac{\ln x}{x}\to0$. Ali kod nule odlazi u $-\infty$ – osim kad ga neki faktor „smiri“: $x\ln x\to0$.
+--- C
+$\lim_{x\to0^+}\ln x=-\infty$, $\lim_{x\to0^+}x^a\ln x=0$ ($a>0$), $\lim_{x\to+\infty}\frac{\ln x}{x^a}=0$.
+
+Znak: $\ln u>0\iff u>1$. Nule: $u=1$.
+--- D
+1. Argument @>0@.
+2. Nule: argument 1 ili drugi faktor (u domenu!).
+3. Limesi na otvorenim rubovima.
+4. Izvodi: $\frac{u'}{u}$, pa na jedan razlomak.
+--- V
+{"t":"mono","f":"ln(x)/x","v":[-0.5,10,-2,1],"va":[0],"marks":[[2.71828,0.36788,"max (e; 1/e)"]],"cap":"@ln(x)/x@: vertikalna @x=0@, horizontalna @y=0@."}
+--- E
+!L analiza {"f":"x*ln(x)","z":["1"],"zt":"U domenu je $x>0$, pa je $\\ln x=0$, tj. $x=1$.","lim":["$\\lim_{x\\to0^+}x\\ln x=\\lim\\frac{\\ln x}{1/x}$; L'Hôpital: $\\lim\\frac{1/x}{-1/x^2}=\\lim(-x)=0$. Vertikalne asimptote nema (graf se približava tački $(0,0)$ koja mu ne pripada).","$\\lim_{x\\to+\\infty}x\\ln x=+\\infty$; $\\frac{f(x)}{x}=\\ln x\\to+\\infty$, kose nema."],"fp":"ln(x)+1","cz":["1/e"],"fpp":"1/x","iz":[],"vals":{"(1/e)":"-1/e"},"v":[-0.5,3,-1,3]},{"f":"ln(x^2+1)","z":["0"],"zt":"$\\ln u=0$ za $u=1$: $x^2+1=1$, $x=0$.","lim":["Domen je $\\mathbb{R}$, vertikalnih nema. $\\lim_{x\\to\\pm\\infty}f=+\\infty$; $k=\\lim\\frac{\\ln(x^2+1)}{x}=0$ (L'Hôpital: $\\lim\\frac{2x}{x^2+1}=0$), a $n=\\lim f=+\\infty$, pa nema ni horizontalne ni kose."],"fp":"2x/(x^2+1)","fpp":"2*(1-x^2)/(x^2+1)^2","iz":["-1","1"],"v":[-6,6,-1,5]}
+!L domen "ln(x^2-4)"
+!S analiza {"f":"ln(x)/x","z":["1"],"zt":"$\\ln x=0$ za $x=1$.","lim":["$\\lim_{x\\to0^+}\\frac{\\ln x}{x}=\\frac{-\\infty}{0^+}=-\\infty$: vertikalna asimptota $x=0$.","$\\lim_{x\\to+\\infty}\\frac{\\ln x}{x}$, L'Hôpital: $\\lim\\frac{1/x}{1}=0$: horizontalna $y=0$."],"va":[0],"ha":[0],"fp":"(1-ln(x))/x^2","cz":["e"],"fpp":"(2ln(x)-3)/x^3","iz":["e^(3/2)"],"vals":{"e":"1/e","(e^(3/2))":"3/(2e^(3/2))"},"v":[-0.5,11,-2,1]},{"f":"ln(x^2-4)","z":["-sqrt(5)","sqrt(5)"],"zt":"$x^2-4=1$, $x=\\pm\\sqrt5$.","lim":["$\\lim_{x\\to2^+}\\ln(x^2-4)=-\\infty$ i $\\lim_{x\\to-2^-}\\ln(x^2-4)=-\\infty$: vertikalne $x=2$, $x=-2$.","$\\lim_{x\\to\\pm\\infty}f=+\\infty$, $k=\\lim\\frac{\\ln(x^2-4)}{x}=0$, $n=+\\infty$: nema horizontalnih ni kosih."],"va":[-2,2],"fp":"2x/(x^2-4)","cz":[],"fpp":"-2*(x^2+4)/(x^2-4)^2","iz":[],"v":[-8,8,-6,6]}
+!S ekst ["x-ln(x)",["1-1/x","(x-1)/x"],["1"],["0"]]
+!T analiza {"f":"x^2*ln(x)","z":["1"],"zt":"$x^2>0$ u domenu, pa je $\\ln x=0$.","lim":["$\\lim_{x\\to0^+}x^2\\ln x=\\lim\\frac{\\ln x}{x^{-2}}$; L'Hôpital: $\\lim\\frac{1/x}{-2x^{-3}}=\\lim\\left(-\\frac{x^2}{2}\\right)=0$. Vertikalne nema.","$\\lim_{x\\to+\\infty}x^2\\ln x=+\\infty$, kose nema."],"fp":"x*(2ln(x)+1)","cz":["e^(-1/2)"],"fpp":"2ln(x)+3","iz":["e^(-3/2)"],"vals":{"(e^((-1)/2))":"-1/(2e)","(e^((-3)/2))":"-3/(2e^3)"},"v":[-0.3,2,-0.5,1.5]},{"f":"ln((x-1)/(x+1))","par":"-ln((x-1)/(x+1))","z":[],"zt":"$\\frac{x-1}{x+1}=1$ daje $-1=1$, nemoguće.","lim":["$\\lim_{x\\to1^+}f=\\ln 0^+=-\\infty$; $\\lim_{x\\to-1^-}f$: argument $\\frac{-2}{0^-}=+\\infty$, pa $+\\infty$. Vertikalne $x=1$, $x=-1$.","$\\lim_{x\\to\\pm\\infty}\\frac{x-1}{x+1}=1$, pa $f\\to\\ln1=0$: horizontalna $y=0$."],"va":[-1,1],"ha":[0],"fp":"2/((x-1)*(x+1))","cz":[],"fpp":"-4x/((x-1)^2*(x+1)^2)","iz":[],"v":[-7,7,-4,4]}
+!T konv ["x^2-2ln(x)",["2x-2/x","2*(x-1)*(x+1)/x"],"2+2/x^2",[],["0"]]
+--- F
+X: $x=0$ je nula od $x\ln x$
+Y: 0 nije u domenu
+Z: Samo $x=1$.
+X: $\ln x\to0$ za $x\to0^+$
+Y: $-\infty$
+Z: $\ln1=0$, a $\ln0$ ne postoji.
+--- G
+! domen "ln(x)/(x-1)","x+ln(x+2)"
+! izv ["ln(x)^2/x","(2ln(x)-ln(x)^2)/x^2"],["x*ln(x)^2","ln(x)^2+2ln(x)"],["x-ln(x+1)","x/(x+1)"]
+! mono ["x-ln(x+1)",["1-1/(x+1)","x/(x+1)"],["0"],["-1"]],["ln(x)/x^2","(1-2ln(x))/x^3",["sqrt(e)"],["0"]]
+! ekst ["x-ln(x+1)",["1-1/(x+1)","x/(x+1)"],["0"],["-1"]],["x^2-8ln(x)",["2x-8/x","2*(x-2)*(x+2)/x"],["2"],["0"],{"2":"4-8ln(2)"}]
+! konv ["x-ln(x)","1-1/x","1/x^2",[],["0"]]
+--- H
+! domen "ln(x-1)/(x-3)"
+! izv ["x^2*ln(x)","x*(2ln(x)+1)"]
+! mono ["x-ln(x)",["1-1/x","(x-1)/x"],["1"],["0"]]
+! konv ["ln(x^2+1)","2x/(x^2+1)","2*(1-x^2)/(x^2+1)^2",["-1","1"]]
+Q: $\lim_{x\to0^+}x\ln x$ je:
++ @0@ | L'Hôpital na $\frac{\ln x}{1/x}$.
+- $-\infty$ | Faktor @x@ brže teži nuli.
+- @1@ | Ne.
+- $+\infty$ | Ne.
