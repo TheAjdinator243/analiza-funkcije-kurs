@@ -1,6 +1,7 @@
 # Analiza funkcije – interaktivni kurs (FIT, Matematika I)
 
 ## Pokretanje
+- Online: https://theajdinator243.github.io/analiza-funkcije-kurs/
 - Bez instalacije: otvori `dist/index.html` u pregledniku (sve je u jednoj datoteci).
 - Razvoj: `npm install`, zatim `npm run dev` (Windows: dvoklik na `Pokreni kurs.bat`).
 - Provjera matematike i sadržaja: `npm test`. Novi `dist/index.html`: `npm run build`.
