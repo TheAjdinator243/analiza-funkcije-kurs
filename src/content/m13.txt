@@ -1,0 +1,472 @@
+MODUL Ispitni tip: f(x) = ln(razlomak) | Sve o funkcijama oblika ln(P/Q) kakve dolaze na ispitu: postupak u 7 koraka, parne, neparne i ostale, desetine potpuno riješenih analiza.
+
+=== Primjer s ispita korak po korak | 40
+--- A
+Na ispitu najčešće dolazi funkcija oblika $f(x)=\ln\frac{P(x)}{Q(x)}$ – logaritam razlomka u kojem su brojnik i nazivnik polinomi. Ovdje rješavamo baš takav zadatak, $f(x)=\ln\frac{1-2x}{x+3}$, istim redoslijedom kao na predavanjima, i objašnjavamo **zašto** se svaki korak radi.
+
+Kad ovo savladaš, svaka sljedeća funkcija ovog tipa je isti recept s drugim brojevima.
+--- B
+Zamisli da je $g(x)=\frac{P}{Q}$ „motor“, a logaritam „mjenjač“ koji samo prevodi brzinu motora. Gotovo sve što se dešava s $f$ zapravo se dešava s razlomkom $g$:
+- logaritam postoji samo kad je razlomak **pozitivan** → domen;
+- logaritam je nula kad je razlomak **jednak 1** → nule;
+- logaritam ide u $+\infty$ kad razlomak ide u $+\infty$ (nazivnik → 0), a u $-\infty$ kad razlomak ide u 0 (brojnik → 0) → vertikalne asimptote;
+- logaritam je rastuća funkcija, pa $f$ raste tačno onda kad raste $g$.
+Zato je cijela analiza zapravo analiza razlomka, „prevedena“ kroz logaritam.
+--- C
+| Korak | Šta radimo | Pravilo za $\ln\frac PQ$
+| 1° Domen | $\frac PQ>0$ | tabela znaka brojnika i nazivnika
+| 2° Parnost | računamo $f(-x)$ | isti razlomak → parna; okrenut razlomak → neparna ($\ln\frac1u=-\ln u$)
+| 3° Nule i znak | $\frac PQ=1$, tj. $P-Q=0$ | $f>0\iff\frac PQ>1\iff\frac{P-Q}{Q}>0$
+| 4° Asimptote | limesi na rubu domena | nula od $Q$: $+\infty$; nula od $P$: $-\infty$; u $\pm\infty$: $y=\ln\frac ab$ (isti stepeni)
+| 5° Monotonost | $f'=\frac{g'}{g}=\frac{P'Q-PQ'}{PQ}$ | u domenu je $PQ>0$, pa znak daje brojnik
+| 6° Konveksnost | $f''$ pravilom količnika | nazivnik je kvadrat, znak daje brojnik
+| 7° Grafik | sve tačke i asimptote | kriva prati strelice i $\cup$/$\cap$
+Najvažnija formula modula, iz lančanog pravila i pravila količnika:
+$$\left(\ln\frac PQ\right)'=\frac{Q}{P}\cdot\frac{P'Q-PQ'}{Q^2}=\frac{P'Q-PQ'}{P\cdot Q}$$
+--- D
+1. **Domen:** nule brojnika i nazivnika → tabela → uzmi gdje je razlomak $+$, krajevi otvoreni.
+2. **Parnost:** ako domen nije simetričan – odmah „ni parna ni neparna“. Inače izračunaj $f(-x)$.
+3. **Nule:** $\frac PQ=1$ → $P-Q=0$ → provjeri da je rješenje u domenu. **Znak:** tabela za $\frac{P-Q}{Q}$ samo na domenu.
+4. **Asimptote:** za svaki kraj domena jednostrani limes; za $\pm\infty$ (ako domen ide tamo) limes razlomka pa logaritam.
+5. **$f'$:** lančano pravilo + pravilo količnika, skrati $Q$, nule brojnika, tabela, ekstremi.
+6. **$f''$:** pravilo količnika na $f'$, nule brojnika, tabela, prevojne tačke.
+7. **Grafik:** asimptote isprekidano, tačke, pa kriva.
+--- V
+{"t":"plain","f":"ln((1-2x)/(x+3))","v":[-4,1.5,-4,4],"va":[-3,0.5],"marks":[[-0.6667,0,"N"],[-1.25,0.6931,"I"],[0,-1.0986,"f(0)"]],"cap":"$f(x)=\\ln\\frac{1-2x}{x+3}$: domen $(-3,\\frac12)$, dvije vertikalne asimptote, nula $-\\frac23$, prevojna tačka $(-\\frac54,\\ln2)$."}
+{"t":"conv","f":"ln((1-2x)/(x+3))","v":[-3.5,1,-4,4],"x":-2,"va":[-3,0.5],"marks":[[-1.25,0.6931,"I(-5/4; ln 2)"]],"cap":"Pomjeraj tačku: lijevo od $-\\frac54$ graf je konveksan $\\cup$, desno konkavan $\\cap$, a tangenta se okreće."}
+--- E
+!L lnd ["1-2x","x+3"]
+!L lnp ["1-2x","x+3"]
+!L lnn ["1-2x","x+3"]
+!S lna ["1-2x","x+3"]
+!S lni ["1-2x","x+3"]
+!S lnm ["1-2x","x+3"]
+!T lnk ["1-2x","x+3"]
+!T lnr ["1-2x","x+3"]
+!T lnr ["3-x","x+1"]
+--- F
+X: Domen od $\ln\frac{1-2x}{x+3}$: $x\ne-3$
+Y: $\frac{1-2x}{x+3}>0$, tj. $x\in(-3,\frac12)$
+Z: Nije dovoljno isključiti nulu nazivnika – logaritmu treba **pozitivan** argument.
+X: Nula: $\frac{1-2x}{x+3}=0\Rightarrow x=\frac12$
+Y: $\frac{1-2x}{x+3}=1\Rightarrow x=-\frac23$
+Z: $\ln u=0$ znači $u=1$. U $x=\frac12$ je argument 0, a $\ln0$ ne postoji – tu je asimptota.
+X: $f'(x)=\frac{1}{\frac{1-2x}{x+3}}=\frac{x+3}{1-2x}$
+Y: $f'(x)=\frac{x+3}{1-2x}\cdot\left(\frac{1-2x}{x+3}\right)'=\frac{-7}{(1-2x)(x+3)}$
+Z: Lančano pravilo: izvod vanjske ($\frac1u$) **puta** izvod unutrašnje.
+--- G
+! lnd ["x-1","2x+4"]
+! lnp ["x-1","2x+4"]
+! lnn ["x-1","2x+4"]
+! lnz ["x-1","2x+4"]
+! lna ["x-1","2x+4"]
+! lni ["x-1","2x+4"]
+! lnm ["x-1","2x+4"]
+! lnk ["x-1","2x+4"]
+! lnr ["x-1","2x+4"]
+! lnr ["2x-1","x+2"]
+--- H
+! lnd ["3-x","x+1"]
+! lnn ["3-x","x+1"]
+! lna ["3-x","x+1"]
+! lni ["3-x","x+1"]
+! lnk ["3-x","x+1"]
+Q: Koji je redoslijed koraka analize na predavanjima?
++ domen, parnost, nule i znak, asimptote, monotonost, konveksnost, grafik | Svaki korak koristi prethodne.
+- izvod, domen, nule, grafik | Bez domena ne znamo gdje izvod uopšte ima smisla.
+- nule, asimptote, domen, izvod | Nule i asimptote se moraju provjeriti u domenu.
+- grafik, pa sve ostalo | Grafik je posljednji korak – sažetak svega.
+
+=== Domen funkcije ln(P/Q) | 30
+--- A
+Domen je temelj: od njega zavise parnost, asimptote i sve tabele. Kod $\ln\frac PQ$ domen se dobija rješavanjem nejednačine $\frac PQ>0$ pomoću tabele znaka.
+--- B
+Logaritam je kao vrata koja se otvaraju samo za pozitivne brojeve. Pitanje je: za koje $x$ je razlomak pozitivan? Razlomak je pozitivan kad su brojnik i nazivnik „istog raspoloženja“: oba pozitivna ili oba negativna. Mijenjati raspoloženje mogu samo u svojim nulama – zato su nule granice intervala.
+--- C
+$$D_f=\left\{x\in\mathbb R:\ \frac{P(x)}{Q(x)}>0\right\}$$
+**Zašto $>0$, a ne $\ge0$?** $\ln u=y\iff e^y=u$, a $e^y>0$ za svako $y$; nijedan eksponent ne daje 0 ni negativan broj.
+
+**Pravilo znakova:** $\frac{+}{+}=+$, $\frac{-}{-}=+$, $\frac{+}{-}=-$, $\frac{-}{+}=-$.
+
+**Krajevi:** nula nazivnika – razlomak ne postoji; nula brojnika – razlomak je 0, a $\ln0$ ne postoji. Zato su **svi** krajevi otvoreni.
+
+Ako brojnik ili nazivnik nema realnih nula (npr. $x^2+1$), on ne mijenja znak i u tabeli ima isti znak svuda.
+--- D
+1. Napiši uslov $\frac PQ>0$.
+2. Nađi nule brojnika i nule nazivnika (linearna: prebaci; kvadratna: diskriminanta).
+3. Poredaj nule na pravoj; one dijele pravu na intervale.
+4. U svakom intervalu uvrsti jednu probnu vrijednost u brojnik i nazivnik.
+5. Odredi znak razlomka i uzmi intervale s $+$.
+6. Zapiši domen intervalima s **otvorenim** krajevima.
+--- V
+{"t":"plain","fs":[{"f":"(1-2x)/(x+3)","l":"razlomak g(x)","dash":true,"c":2},{"f":"ln((1-2x)/(x+3))","l":"f(x) = ln g(x)"}],"v":[-6,3,-5,5],"va":[-3],"cap":"Isprekidano je razlomak $g$. Logaritam postoji samo gdje je $g$ iznad $x$-ose: između $-3$ i $\\frac12$."}
+--- E
+!L lnd ["x-2","x+1"],["1-2x","x+3"],["x+4","x"]
+!S lnd ["x^2","x-1"],["x^2-1","x^2+1"],["2x-1","x+2"]
+!T lnd ["x^2-4","x^2+1"],["x^2+x+1","x^2-x+1"],["x^2","x^2+4"]
+--- F
+X: $\frac{x-2}{x+1}>0\Rightarrow x>2$
+Y: $x<-1$ ili $x>2$
+Z: Razlomak je pozitivan i kada su brojnik i nazivnik **oba negativni**.
+X: $D_f=(-\infty,-1)\cup[2,+\infty)$
+Y: $D_f=(-\infty,-1)\cup(2,+\infty)$
+Z: U $x=2$ je argument 0, a $\ln0$ ne postoji.
+X: Množim nejednačinu nazivnikom: $x-2>0$
+Y: Koristim tabelu znaka
+Z: Nazivnik može biti negativan – tada bi se znak nejednakosti okrenuo, pa množenje ne smijemo raditi „naslijepo“.
+--- G
+! lnd ["x+5","x-3"],["4-x","x+2"],["x","x-6"],["3x-1","x+1"],["x+1","2-x"],["x^2","x+1"],["x^2-9","x^2+3"],["x","x^2+1"],["5-x","x"],["x^2","x+2"]
+--- H
+! lnd ["x+2","x-4"],["1-x","x+5"],["x^2-1","x^2+2"],["x^2","x-3"]
+Q: Zašto je u domenu od $\ln\frac PQ$ kraj u nuli brojnika otvoren?
++ Jer je tamo argument 0, a ln 0 ne postoji | $e^y$ nikad nije 0.
+- Jer se nulom ne dijeli | To važi za nulu nazivnika, ne brojnika.
+- Jer je tamo vertikalna asimptota pa se tako dogovorilo | Asimptota je posljedica, a ne razlog.
+- Kraj u nuli brojnika je zatvoren | Tada bi bio $\ln0$.
+
+=== Parnost: parne, neparne i ni jedno ni drugo | 30
+--- A
+Parnost se kod $\ln\frac PQ$ ispituje brzo i elegantno. Treba prepoznati tri ishoda: isti razlomak (parna), okrenut razlomak (neparna) i sve ostalo.
+--- B
+Parna funkcija je kao lice u ogledalu postavljenom po $y$-osi: lijevo isto kao desno. Neparna je kao lopatica propelera: okreneš je za pola kruga oko ishodišta i poklopi se sama sa sobom.
+
+Kod logaritma razlomka postoji trik: **okrenut razlomak daje suprotan logaritam**, $\ln\frac{Q}{P}=-\ln\frac PQ$. Zato su funkcije poput $\ln\frac{1+x}{1-x}$ neparne – zamjena $x\to-x$ samo zamijeni brojnik i nazivnik.
+--- C
+Uslov: domen simetričan ($x\in D\Rightarrow-x\in D$).
+- **parna:** $f(-x)=f(x)$ – nakon zamjene $x\to-x$ dobijemo **isti** razlomak. Tipično kada se pojavljuju samo parni stepeni: $\ln\frac{x^2-1}{x^2+1}$.
+- **neparna:** $f(-x)=-f(x)$ – dobijemo **okrenut** razlomak, pa
+$$f(-x)=\ln\frac QP=\ln\left(\frac PQ\right)^{-1}=-\ln\frac PQ=-f(x)$$
+Tipično $\ln\frac{a+x}{a-x}$ i $\ln\frac{x-a}{x+a}$.
+- **ni jedno:** sve ostalo; najčešće je već domen nesimetričan.
+
+Pravilo $\ln u^{-1}=-\ln u$ je posljedica $\ln u^r=r\ln u$.
+
+**Trik s $-1$:** ako nakon zamjene i brojnik i nazivnik imaju vodeći koeficijent negativan, izvučemo $-1$ iz oba i skratimo: $\frac{-x-2}{-x+2}=\frac{x+2}{x-2}$.
+--- D
+1. Iz domena: je li simetričan? Ako nije → ni parna ni neparna (navedi primjer tačke).
+2. Ako jeste, svako $x$ zamijeni sa $(-x)$ u zagradi.
+3. Sredi: $(-x)^2=x^2$, $(-x)^3=-x^3$, $-(-x)=x$.
+4. Po potrebi izvuci $-1$ iz brojnika i nazivnika.
+5. Uporedi s $\frac PQ$: isti → parna; okrenut → neparna; inače → ni jedno.
+--- V
+{"t":"plain","fs":[{"f":"ln((1+x)/(1-x))","l":"neparna: ln((1+x)/(1-x))"},{"f":"ln((x^2-1)/(x^2+1))","l":"parna: ln((x²−1)/(x²+1))","c":1}],"v":[-5,5,-4,4],"va":[-1,1],"cap":"Neparna je simetrična prema ishodištu, parna prema $y$-osi."}
+--- E
+!L lnp ["1+x","1-x"],["x^2-1","x^2+1"],["1-2x","x+3"]
+!S lnp ["x-2","x+2"],["x^2","x^2+4"],["x+1","x-2"]
+!T lnp ["x^2+x+1","x^2-x+1"],["x^2+3","x^2+1"],["2x-1","x+2"]
+--- F
+X: $\ln\frac{x-2}{x+2}$: $f(-x)=\ln\frac{-x-2}{-x+2}\ne f(x)$, dakle ni jedno
+Y: $\frac{-x-2}{-x+2}=\frac{x+2}{x-2}$, okrenut razlomak → **neparna**
+Z: Treba izvući $-1$ iz brojnika i nazivnika i tek onda porediti.
+X: Domen nije simetričan, ali $f(-x)=f(x)$, dakle parna
+Y: Ni parna ni neparna
+Z: Bez simetričnog domena $f(-x)$ ne postoji za svako $x$ iz domena.
+X: $\ln\frac QP=\frac{1}{\ln\frac PQ}$
+Y: $\ln\frac QP=-\ln\frac PQ$
+Z: Okretanje razlomka mijenja predznak logaritma, a ne pravi recipročnu vrijednost.
+--- G
+! lnp ["2+x","2-x"],["x^2-4","x^2+1"],["x-3","x+3"],["x^2+1","x^2+5"],["x+4","x"],["3-x","x+1"],["x^2","x-1"],["x-1","2x+4"],["5+x","5-x"],["x^2+2x+3","x^2-2x+3"]
+--- H
+! lnp ["3+x","3-x"],["x^2-9","x^2+9"],["x+2","x-5"],["x-4","x+4"]
+Q: Za $f(x)=\ln\frac{1+x}{1-x}$, $f(-x)$ je jednako:
++ $-f(x)$ | Brojnik i nazivnik zamijene mjesta: $\ln\frac{1-x}{1+x}=-\ln\frac{1+x}{1-x}$.
+- $f(x)$ | Razlomak se okrenuo, nije isti.
+- $\frac{1}{f(x)}$ | Okretanje razlomka mijenja predznak logaritma, ne daje recipročnu vrijednost.
+- ne postoji | Domen $(-1,1)$ je simetričan.
+
+=== Nule i znak funkcije ln(P/Q) | 30
+--- A
+Nule su presjeci s $x$-osom, a znak kaže gdje je graf iznad, a gdje ispod nje. Kod logaritma sve se svodi na poređenje razlomka s brojem 1.
+--- B
+Logaritam je „vaga“ s ravnotežom u broju 1: $\ln1=0$. Argument veći od 1 daje pozitivan logaritam, argument između 0 i 1 negativan. Zato pitanje „gdje je $f>0$?“ postaje „gdje je razlomak veći od 1?“.
+--- C
+$$\ln u=0\iff u=1,\qquad \ln u>0\iff u>1,\qquad \ln u<0\iff 0<u<1$$
+Za $u=\frac PQ$:
+$$\frac PQ=1\iff\frac PQ-1=0\iff\frac{P-Q}{Q}=0\iff P-Q=0\ (Q\ne0)$$
+$$f>0\iff\frac{P-Q}{Q}>0\quad(\text{i } x\in D_f)$$
+Presjek s $y$-osom: $f(0)=\ln\frac{P(0)}{Q(0)}$, ako je $0\in D_f$.
+! Nula logaritma **nije** tamo gdje je argument 0 – tamo logaritam ne postoji.
+--- D
+1. Postavi $\frac PQ=1$, prebaci 1 i svedi na zajednički nazivnik.
+2. Riješi $P-Q=0$.
+3. Provjeri da li je rješenje u domenu.
+4. Za znak napravi tabelu za $\frac{P-Q}{Q}$, ali gledaj samo intervale domena (ostalo šrafiraj).
+5. Izračunaj $f(0)$ ako postoji.
+--- V
+{"t":"trace","f":"ln((x-1)/(2x+4))","x":-5,"v":[-10,8,-4,3],"cap":"$\\ln\\frac{x-1}{2x+4}$: nula je u $x=-5$, jer je tamo razlomak $\\frac{-6}{-6}=1$."}
+--- E
+!L lnn ["1-2x","x+3"],["x-1","2x+4"],["3-x","x+1"]
+!S lnz ["1-2x","x+3"],["x+1","x-2"],["x^2+x+1","x^2-x+1"]
+!T lnn ["x^2","x-1"],["x^2-1","x^2+1"]
+!T lnz ["x-2","x+2"]
+--- F
+X: $\ln\frac{x-1}{2x+4}=0\Rightarrow x-1=0\Rightarrow x=1$
+Y: $\frac{x-1}{2x+4}=1\Rightarrow x=-5$
+Z: Logaritam je nula kad je argument 1, a ne 0.
+X: $f>0$ kada je razlomak pozitivan
+Y: $f>0$ kada je razlomak veći od 1
+Z: Razlomak je u cijelom domenu pozitivan, ali to ne znači da je logaritam pozitivan.
+--- G
+! lnn ["x+3","2x"],["4-x","x+2"],["x-1","x+1"],["x^2","x+1"],["2x+1","x-3"]
+! lnz ["x+3","2x"],["4-x","x+2"],["x-1","x+1"],["x^2","x^2+4"],["2x+1","x-3"]
+--- H
+! lnn ["x+5","x-1"],["2-x","x+4"],["x^2","x^2+9"]
+! lnz ["x+5","x-1"],["2-x","x+4"]
+Q: $\ln\frac{P}{Q}<0$ tačno onda kada je:
++ $0<\frac PQ<1$ | Logaritam brojeva između 0 i 1 je negativan.
+- $\frac PQ<0$ | Tada logaritam ne postoji.
+- $\frac PQ<1$ | Uključuje i negativne vrijednosti, gdje logaritam ne postoji.
+- $P<0$ | Bitan je cijeli razlomak, ne samo brojnik.
+
+=== Asimptote funkcije ln(P/Q) | 30
+--- A
+Asimptote daju „kostur“ grafa. Kod logaritma razlomka vertikalne asimptote su uvijek na rubovima domena, a horizontalna (ako postoji) je logaritam količnika vodećih koeficijenata.
+--- B
+Na rubu domena razlomak se ponaša na dva moguća načina:
+- nazivnik nestaje → razlomak „eksplodira“ u $+\infty$ → logaritam raste bez granice;
+- brojnik nestaje → razlomak se „topi“ ka 0 → logaritam pada u $-\infty$.
+Daleko lijevo i desno razlomak se smiri na nekom broju $L$, a logaritam na $\ln L$.
+--- C
+Za krajnju tačku domena $a$:
+| Šta je nula u $a$ | Razlomak | $f$ | Asimptota
+| nazivnik $Q$ | $\to+\infty$ | $\to+\infty$ | $x=a$
+| brojnik $P$ | $\to0^+$ | $\to-\infty$ | $x=a$
+Za $x\to\pm\infty$ (ako domen ide tamo):
+| Stepeni | Razlomak | $f$ | Asimptota
+| jednaki | $\to\frac{a_n}{b_n}$ | $\to\ln\frac{a_n}{b_n}$ | horizontalna $y=\ln\frac{a_n}{b_n}$
+| $\deg P<\deg Q$ | $\to0^+$ | $\to-\infty$ | nema
+| $\deg P>\deg Q$ | $\to+\infty$ | $\to+\infty$ | nema
+**Kosa nikad:** $\lim\frac{\ln g(x)}{x}=0$ (logaritam raste sporije od $x$), pa bi bilo $k=0$, a $n=\lim f$ nije konačan.
+
+Limes „ulazi“ u logaritam jer je $\ln$ neprekidna: $\lim\ln g=\ln\lim g$.
+--- D
+1. Iz domena izdvoji sve konačne krajeve i s koje strane im prilazimo (strana domena!).
+2. Za svaki kraj: šta teži nuli – brojnik ili nazivnik? Zaključi $\pm\infty$.
+3. Ako domen ide u $\pm\infty$: uporedi stepene.
+4. Zapiši asimptote.
+--- V
+{"t":"limit","f":"ln((1-2x)/(x+3))","a":-3,"v":[-4,1.5,-3,6],"cap":"Kad se $x$ zdesna približava $-3$, nazivnik teži $0^+$, razlomak raste bez granice, pa i logaritam."}
+{"t":"inf","f":"ln((x-1)/(2x+4))","y":[-3,1],"L":-0.6931,"cap":"Daleko lijevo i desno razlomak teži $\\frac12$, pa funkcija teži $\\ln\\frac12=-\\ln2$."}
+--- E
+!L lna ["1-2x","x+3"],["x+4","x"],["x-1","2x+4"]
+!S lna ["x+1","x-2"],["x^2","x-1"],["x^2","x^2+4"]
+!T lna ["x^2-1","x^2+1"],["3-x","x+1"],["x^2+3","x^2+1"]
+--- F
+X: Horizontalna asimptota od $\ln\frac{x-1}{2x+4}$ je $y=\frac12$
+Y: $y=\ln\frac12=-\ln2$
+Z: $\frac12$ je limes razlomka; limes funkcije je logaritam toga.
+X: U nuli brojnika nema asimptote, jer se nulom ne dijeli
+Y: Tu je $\ln(\to0^+)\to-\infty$ – vertikalna asimptota
+Z: Logaritam bliskog nuli argumenta pada u $-\infty$.
+--- G
+! lna ["x+3","2x"],["4-x","x+2"],["x-1","x+1"],["x^2","x+1"],["2x+1","x-3"],["x","x^2+1"],["x^2-9","x^2+3"],["5-x","x"],["x^2+1","x^2+5"],["2+x","2-x"]
+--- H
+! lna ["x+5","x-1"],["2-x","x+4"],["x^2","x^2+9"],["3x","x+1"]
+Q: Zašto $\ln\frac PQ$ nikada nema kosu asimptotu?
++ Jer je $\lim\frac{f(x)}{x}=0$, a $\lim f(x)$ nije konačan kad nema horizontalne | Logaritam raste sporije od svakog stepena.
+- Jer domen nikad ne ide u beskonačnost | Često ide, npr. $\ln\frac{x+1}{x-2}$.
+- Jer logaritam nema limes u beskonačnosti | Ima: $+\infty$, $-\infty$ ili $\ln L$.
+- Ima je kada je stepen brojnika za 1 veći | To važi za racionalne funkcije, ne za njihov logaritam.
+
+=== Prvi izvod, monotonost i ekstremi | 40
+--- A
+Najviše bodova se gubi na izvodu. Ovdje ga radimo potpuno: lančano pravilo, pravilo količnika, skraćivanje – i učimo jedan trik koji ubrzava tabelu znaka.
+--- B
+$f=\ln g$ raste tačno kad raste $g$, jer je logaritam rastuća funkcija: veći argument – veći logaritam. Ali za ekstreme i tabelu treba nam tačan izvod. Formula $\frac{g'}{g}$ kaže: brzina promjene logaritma je brzina promjene razlomka **podijeljena** njegovom veličinom.
+--- C
+**Lančano pravilo:** $(\ln g)'=\frac{1}{g}\cdot g'$.
+
+**Pravilo količnika:** $g'=\left(\frac PQ\right)'=\frac{P'Q-PQ'}{Q^2}$.
+
+**Spojeno:**
+$$f'(x)=\frac{Q}{P}\cdot\frac{P'Q-PQ'}{Q^2}=\frac{P'Q-PQ'}{PQ}$$
+**Trik za znak:** u domenu je $\frac PQ>0$, pa $P$ i $Q$ imaju isti znak i $PQ>0$. Zato je znak od $f'$ isti kao znak brojnika $P'Q-PQ'$.
+
+Ekstrem: stacionarna tačka **u domenu** u kojoj $f'$ mijenja znak; vrijednost $f(x_0)=\ln\frac{P(x_0)}{Q(x_0)}$.
+--- D
+1. Ispiši $u=P$, $u'$, $v=Q$, $v'$.
+2. $g'=\frac{u'v-uv'}{v^2}$; izmnoži brojnik (pazi na minus ispred drugog proizvoda!).
+3. Pomnoži sa $\frac QP$ i skrati jedno $Q$.
+4. Nule brojnika → provjeri domen.
+5. Tabela: brojnik, nazivnik, $f'$, strelice. Šrafiraj dijelove izvan domena.
+6. Ekstremi s vrijednostima.
+--- V
+{"t":"mono","f":"ln((x^2+x+1)/(x^2-x+1))","v":[-5,5,-1.5,1.5],"x":-2,"marks":[[-1,-1.0986,"min (−1; −ln 3)"],[1,1.0986,"max (1; ln 3)"]],"cap":"Neparna funkcija s ekstremima u $\\pm1$: zeleno raste, crveno opada."}
+--- E
+!L lni ["1-2x","x+3"],["x+4","x"],["x-1","2x+4"]
+!S lni ["x^2","x-1"],["x^2+x+1","x^2-x+1"]
+!S lnm ["x^2","x-1"]
+!T lnm ["x^2+x+1","x^2-x+1"],["x^2+3","x^2+1"],["x^2","x^2+4"]
+--- F
+X: $\left(\ln\frac{1-2x}{x+3}\right)'=\frac{-2}{1}$
+Y: $\frac{x+3}{1-2x}\cdot\frac{-2(x+3)-(1-2x)}{(x+3)^2}=\frac{-7}{(1-2x)(x+3)}$
+Z: Ne derivira se samo brojnik i nazivnik odvojeno; treba lančano pravilo i pravilo količnika.
+X: $-2(x+3)-(1-2x)=-2x-6-1-2x$
+Y: $-2x-6-1+2x=-7$
+Z: Minus ispred zagrade mijenja predznak **svakog** člana u njoj.
+X: Ekstrem u stacionarnoj tački izvan domena
+Y: Stacionarna tačka mora biti u domenu
+Z: Izvan domena funkcija ne postoji.
+--- G
+! lni ["x+3","2x"],["4-x","x+2"],["x-1","x+1"],["2x+1","x-3"],["x^2","x^2+9"]
+! lnm ["x+3","2x"],["4-x","x+2"],["x^2","x+1"],["x^2+1","x^2+5"],["x^2+2x+3","x^2-2x+3"]
+--- H
+! lni ["x+5","x-1"],["2-x","x+4"]
+! lnm ["x+5","x-1"],["x^2","x+2"],["x^2+5","x^2+1"]
+Q: Kod $f=\ln\frac PQ$ znak od $f'=\frac{P'Q-PQ'}{PQ}$ u domenu određuje:
++ samo brojnik $P'Q-PQ'$ | U domenu $P$ i $Q$ imaju isti znak, pa je $PQ>0$.
+- samo nazivnik $PQ$ | $PQ$ je u domenu pozitivan i ne mijenja znak.
+- znak od $P$ | Bitan je cijeli brojnik izvoda.
+- znak funkcije $f$ | Znak funkcije nije znak izvoda.
+
+=== Drugi izvod, konveksnost i prevojne tačke | 40
+--- A
+Drugi izvod je račun s najviše algebre. Ovdje ga radimo detaljno i pokazujemo kako zapisati rezultat kao na predavanjima: $f''=\frac{\dots}{P^2Q^2}$.
+--- B
+Konveksnost kaže kako se graf savija: $\cup$ „drži vodu“, $\cap$ „prosipa vodu“. Prevojna tačka je mjesto gdje se savijanje mijenja – kao S-krivina na putu.
+--- C
+Polazimo od sređenog $f'=\frac{N}{D}$ (gdje je $N$ brojnik, a $D=PQ$ izmnožen nazivnik):
+$$f''=\frac{N'D-ND'}{D^2}$$
+Nazivnik $D^2=P^2Q^2$ je kvadrat, dakle pozitivan, pa **znak od $f''$ daje samo brojnik** $N'D-ND'$.
+
+Konvencija: $f''>0$ – konveksna $\cup$; $f''<0$ – konkavna $\cap$. Prevojna tačka: tačka **domena** u kojoj $f''$ mijenja znak.
+
+Kada je $N$ konstanta (čest slučaj kod $\ln\frac{ax+b}{cx+d}$), $N'=0$ i ostaje samo $f''=\frac{-N\cdot D'}{D^2}$.
+--- D
+1. Izmnoži nazivnik prvog izvoda: $D=P\cdot Q$, izračunaj $D'$.
+2. $u=N$, $u'=N'$, $v=D$, $v'=D'$ u pravilo količnika.
+3. Izmnoži i sredi brojnik, rastavi na faktore.
+4. Nule brojnika u domenu; tabela; prevojne tačke s vrijednošću.
+--- V
+{"t":"conv","f":"ln((3-x)/(x+1))","v":[-1.5,3.5,-4,4],"x":0,"va":[-1,3],"marks":[[1,0,"I(1; 0)"]],"cap":"$\\ln\\frac{3-x}{x+1}$: prevojna tačka $(1,0)$ je istovremeno i nula funkcije."}
+--- E
+!L lnk ["1-2x","x+3"],["3-x","x+1"],["1+x","1-x"]
+!S lnk ["x-1","2x+4"],["x+4","x"],["x^2","x^2+4"]
+!T lnk ["x^2","x-1"],["x^2+x+1","x^2-x+1"],["x^2+3","x^2+1"]
+--- F
+X: $\left(\frac{-7}{-2x^2-5x+3}\right)'=\frac{0}{-4x-5}$
+Y: $\frac{0\cdot D-(-7)(-4x-5)}{D^2}=\frac{-7(4x+5)}{(1-2x)^2(x+3)^2}$
+Z: Izvod količnika nije količnik izvoda.
+X: Prevojna tačka u $x=-\frac12$ za $\ln\frac{x-1}{2x+4}$
+Y: $-\frac12\notin D_f$, prevojnih tačaka nema
+Z: Nula od $f''$ mora biti u domenu.
+--- G
+! lnk ["x+3","2x"],["4-x","x+2"],["x-1","x+1"],["2x+1","x-3"],["x^2","x^2+9"],["x+1","x-2"],["2+x","2-x"],["x^2-1","x^2+1"],["5-x","x+1"],["x^2-4","x^2+1"]
+--- H
+! lnk ["x+5","x-1"],["2-x","x+4"],["1-x","x+3"],["x^2","x^2+1"]
+Q: Nazivnik drugog izvoda $(PQ)^2$:
++ ne utiče na znak od $f''$ | Kvadrat je pozitivan u domenu.
+- mijenja znak u nulama od $P$ | Te tačke nisu u domenu, a kvadrat je ionako $\ge0$.
+- određuje konveksnost | Znak daje samo brojnik.
+- treba izmnožiti prije tabele | Za znak je zgodniji zapis s faktorima.
+
+=== Kompletne analize: parne, neparne i ostale | 60
+--- A
+Ovdje je zbirka potpuno riješenih zadataka „ispitaj tok i nacrtaj grafik“ za $f=\ln\frac PQ$. Svaki je raspisan u 7 koraka, s tabelama i grafikom. Rješavaj sam na papiru, pa uporedi korak po korak.
+--- B
+Ispitni zadaci se razlikuju po nekoliko „kockica“: domen je jedan interval ili unija dva, funkcija je parna, neparna ili ni jedno, ima ili nema horizontalnu asimptotu, ima ili nema ekstreme. Kad prepoznaš kockice, znaš kako će izgledati graf prije računanja.
+--- C
+**Brza dijagnoza prije računanja:**
+| Oblik | Domen | Asimptote | Parnost
+| $\ln\frac{ax+b}{cx+d}$ | jedan interval ili unija dva | dvije vertikalne ili vertikalne + $y=\ln\frac ac$ | najčešće ni jedno; $\ln\frac{a+x}{a-x}$ neparna
+| $\ln\frac{x^2+a}{x^2+b}$ | $\mathbb R$ (ako $a,b>0$) | $y=0$ | parna, ekstrem u 0
+| $\ln\frac{x^2-a^2}{x^2+b}$ | $|x|>a$ | $x=\pm a$, $y=0$ | parna
+| $\ln\frac{x^2+x+c}{x^2-x+c}$ | $\mathbb R$ | $y=0$ | neparna
+--- D
+1. Prvo napravi brzu dijagnozu (tabela iznad).
+2. Odradi 7 koraka.
+3. Prije crtanja provjeri da li se sve slaže: smjer strelica uz asimptote, simetrija, broj ekstrema.
+4. Ucrtaj sve i poveži.
+--- V
+{"t":"plain","fs":[{"f":"ln((x^2+3)/(x^2+1))","l":"parna: ln((x²+3)/(x²+1))"},{"f":"ln((x-2)/(x+2))","l":"neparna: ln((x−2)/(x+2))","c":1},{"f":"ln((x+1)/(x-2))","l":"ni jedno: ln((x+1)/(x−2))","c":2}],"v":[-8,8,-4,4],"cap":"Tri tipa: parna (simetrija prema $y$-osi), neparna (prema ishodištu) i ni parna ni neparna."}
+--- E
+!L lnr ["x+4","x"],["x+1","x-2"],["2x-1","x+2"]
+!S lnr ["1+x","1-x"],["x-2","x+2"],["x^2-1","x^2+1"]
+!T lnr ["x^2+x+1","x^2-x+1"],["x^2+3","x^2+1"],["x^2","x-1"]
+--- F
+X: Parna funkcija, ali ekstremi na različitim visinama u $\pm a$
+Y: Kod parne funkcije $f(a)=f(-a)$
+Z: Simetrija je dobra provjera računa.
+X: Graf spojen preko vertikalne asimptote
+Y: Grane su odvojene, između njih je dio izvan domena
+Z: Šrafirani dio na tabeli znači: tu nema grafa.
+--- G
+! lnr ["x^2","x^2+4"]
+! lnr ["x^2-4","x^2+1"]
+! lnr ["x+3","2x"]
+! lnr ["4-x","x+2"]
+! lnr ["2+x","2-x"]
+! lnr ["x^2+1","x^2+5"]
+! lnr ["x^2+2x+3","x^2-2x+3"]
+! lnr ["2x+1","x-3"]
+! lnr ["x^2","x+1"]
+! lnr ["x-1","x+1"]
+--- H
+! lnp ["x^2+4","x^2+1"],["4+x","4-x"]
+! lna ["x^2-4","x^2+1"]
+! lnm ["x^2+4","x^2+1"]
+Q: Kakav je graf funkcije $\ln\frac{x^2+3}{x^2+1}$?
++ parna, maksimum $(0,\ln3)$, asimptota $y=0$ | Za veliko $|x|$ razlomak teži 1.
+- neparna, nula u 0 | $f(0)=\ln3\ne0$.
+- parna, minimum u 0 | Brojnik je veći od nazivnika i razlika se smanjuje kad $|x|$ raste – vrijednost opada od 0.
+- vertikalne asimptote $x=\pm1$ | Nazivnik nema realnih nula.
+
+=== Izvodi složenih funkcija s ln, korijenom i arctg | 35
+--- A
+Drugi tip ispitnog zadatka: izračunati i srediti izvod funkcije poput $y=\operatorname{arctg}e^x-\ln\sqrt{\frac{e^{2x}}{e^{2x}+1}}$. Ključ je **prvo pojednostaviti logaritam**, a tek onda derivirati.
+--- B
+Deriviranje „debelog“ izraza je kao nošenje ormara kroz vrata: lakše je ako ga prvo rastaviš. Pravila logaritma rastave $\ln\sqrt{\frac{A}{B}}$ na $\frac12(\ln A-\ln B)$, a svaki dio se derivira lako.
+--- C
+Pravila (za pozitivne argumente):
+$$\ln\sqrt u=\frac12\ln u,\qquad\ln\frac AB=\ln A-\ln B,\qquad\ln e^{u}=u$$
+Tablični izvodi: $(\operatorname{arctg}u)'=\frac{u'}{1+u^2}$, $(\ln u)'=\frac{u'}{u}$, $(e^{u})'=e^{u}u'$.
+
+Za $\ln\sqrt{\frac{e^{2x}}{e^{2x}+1}}$: $=\frac12\left[\ln e^{2x}-\ln(e^{2x}+1)\right]=\frac12\left[2x-\ln(e^{2x}+1)\right]=x-\frac12\ln(e^{2x}+1)$.
+--- D
+1. Pojednostavi logaritme pravilima (korijen → $\frac12$, razlomak → razlika).
+2. Deriviraj član po član; za svaki odredi vanjsku i unutrašnju funkciju.
+3. Svedi na zajednički nazivnik.
+4. Skrati i zapiši u najjednostavnijem obliku.
+--- V
+{"t":"tangent","f":"arctg(e^x)-ln(sqrt(e^(2x)/(e^(2x)+1)))","v":[-4,4,-1,2],"x":-1,"d":true,"cap":"Graf funkcije s ispita i njen izvod $\\frac{e^x-1}{e^{2x}+1}$: izvod je nula u $x=0$, gdje je tangenta vodoravna."}
+--- E
+!L izv ["ln(sqrt(x))","1/(2x)"],["ln((x+1)/(x-1))","-2/((x-1)*(x+1))"],["arctg(e^x)","e^x/(1+e^(2x))"]
+!S izv ["ln(sqrt((1+x)/(1-x)))","1/(1-x^2)"],["ln(e^x/(e^x+1))","1/(e^x+1)"],["x*arctg(x)-ln(sqrt(x^2+1))","arctg(x)"]
+T: Primjer s ispita: izračunaj $y'$ || arctg(e^x)-ln(sqrt(e^(2x)/(e^(2x)+1)))
+~ Korijen je stepen $\frac12$, koji izlazi ispred logaritma: $\ln\sqrt u=\frac12\ln u$ | arctg(e^x)-(1/2)*ln(e^(2x)/(e^(2x)+1))
+- Sada deriviramo. Prvi član: $(\operatorname{arctg}u)'=\frac{u'}{1+u^2}$ uz $u=e^x$, $u'=e^x$, $u^2=e^{2x}$: $\left(\operatorname{arctg}e^x\right)'=\frac{e^x}{1+e^{2x}}$.
+- Drugi član: $(\ln g)'=\frac{g'}{g}$ uz $g=\frac{e^{2x}}{e^{2x}+1}$. Pravilo količnika: $g'=\frac{2e^{2x}(e^{2x}+1)-e^{2x}\cdot2e^{2x}}{(e^{2x}+1)^2}=\frac{2e^{2x}}{(e^{2x}+1)^2}$.
+- $\frac{g'}{g}=\frac{2e^{2x}}{(e^{2x}+1)^2}\cdot\frac{e^{2x}+1}{e^{2x}}=\frac{2}{e^{2x}+1}$ (skratili smo $e^{2x}$ i jedno $e^{2x}+1$).
+~d Sastavimo: $y'=\frac{e^x}{1+e^{2x}}-\frac12\cdot\frac{2}{e^{2x}+1}$, tj. | e^x/(1+e^(2x))-1/(e^(2x)+1)
+- Nazivnici $1+e^{2x}$ i $e^{2x}+1$ su isti (zbir je komutativan), pa samo oduzmemo brojnike:
+~ Konačno | (e^x-1)/(e^(2x)+1)
+T: Izračunaj $y'$ za $y=\ln\frac{x^2-1}{x^2+1}$ || ln((x^2-1)/(x^2+1))
+~ Logaritam razlomka rastavimo na razliku (uz $|x|>1$) | ln(x^2-1)-ln(x^2+1)
+- Deriviramo član po član: $(\ln u)'=\frac{u'}{u}$.
+~d Izvodi članova su $\frac{2x}{x^2-1}$ i $\frac{2x}{x^2+1}$: | 2x/(x^2-1)-2x/(x^2+1)
+~ Zajednički nazivnik $(x^2-1)(x^2+1)$ | (2x*(x^2+1)-2x*(x^2-1))/((x^2-1)*(x^2+1))
+~ Sredimo brojnik: $2x^3+2x-2x^3+2x=4x$ | 4x/((x^2-1)*(x^2+1))
+T: Izračunaj $y'$ za $y=\operatorname{arctg}x+\ln\sqrt{\frac{1+x}{1-x}}$ || arctg(x)+ln(sqrt((1+x)/(1-x)))
+~ $\ln\sqrt{\frac{1+x}{1-x}}=\frac12\ln(1+x)-\frac12\ln(1-x)$ | arctg(x)+(1/2)*ln(1+x)-(1/2)*ln(1-x)
+~d Deriviramo član po član; $(\ln(1-x))'=\frac{-1}{1-x}$, pa minus i minus daju plus: | 1/(1+x^2)+1/(2*(1+x))+1/(2*(1-x))
+~ Zadnja dva člana: zajednički nazivnik $2(1+x)(1-x)$ | 1/(1+x^2)+1/(1-x^2)
+~ Zajednički nazivnik $(1+x^2)(1-x^2)$ | 2/(1-x^4)
+--- F
+X: $(\ln\sqrt u)'=\frac{1}{\sqrt u}$
+Y: $(\ln\sqrt u)'=\left(\frac12\ln u\right)'=\frac{u'}{2u}$
+Z: Zaboravljen izvod unutrašnje funkcije – prvo pojednostavi.
+X: $(\operatorname{arctg}e^x)'=\frac{1}{1+e^{2x}}$
+Y: $\frac{e^x}{1+e^{2x}}$
+Z: Lančano pravilo: množi se izvodom unutrašnje $e^x$.
+X: $\ln\frac{A}{B}=\frac{\ln A}{\ln B}$
+Y: $\ln\frac AB=\ln A-\ln B$
+Z: Logaritam količnika je razlika logaritama.
+--- G
+! izv ["ln(x^2+4)","2x/(x^2+4)"],["ln(sqrt(x^2+1))","x/(x^2+1)"],["ln((2x-1)/(x+3))","7/((2x-1)*(x+3))"],["arctg(2x)","2/(1+4x^2)"],["ln((x-2)/(x+2))","4/((x-2)*(x+2))"],["arctg(x^2)","2x/(1+x^4)"],["ln(sqrt((x-1)/(x+1)))","1/((x-1)*(x+1))"],["ln(e^(2x)+1)","2e^(2x)/(e^(2x)+1)"],["arctg(e^(2x))","2e^(2x)/(1+e^(4x))"],["x-ln(e^x+1)","1/(e^x+1)"]
+--- H
+! izv ["ln((x+1)/(x+4))","3/((x+1)*(x+4))"],["ln(sqrt(x^2+9))","x/(x^2+9)"],["arctg(e^x)","e^x/(1+e^(2x))"],["ln((1+x)/(1-x))","2/(1-x^2)"]
+Q: Prvi korak kod $y=\ln\sqrt{\frac{e^{2x}}{e^{2x}+1}}$ je:
++ zapisati kao $\frac12\left[2x-\ln(e^{2x}+1)\right]$ | Pravila logaritma uklanjaju korijen i razlomak.
+- derivirati korijen | Moguće, ali dugo i podložno greškama.
+- uvrstiti $x=0$ | To nije izvod.
+- skratiti $e^{2x}$ u brojniku i nazivniku | $e^{2x}$ nije faktor nazivnika $e^{2x}+1$.

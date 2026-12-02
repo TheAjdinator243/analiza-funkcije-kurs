@@ -30,6 +30,7 @@ export function Home() {
         <Viz c={{ t: 'tangent', f: 'x^3/3-x', x: -1.4, v: [-3.2, 3.2, -2.6, 2.6] }} />
       </section>
       <section className="facts"><div><b>{done}/{LESSONS.length}</b><span>završenih lekcija</span></div><div><b>{t.ok}</b><span>tačnih odgovora</span></div><div><b>{t.bad}</b><span>pogrešnih odgovora</span></div><div><b>{s.exams.final ? s.exams.final.best + ' %' : '–'}</b><span>završni ispit</span></div></section>
+      <a className="card feature" href="#/m/13"><span className="over">Ispitni tip</span><h3><Rich t={'Analiza funkcije $f(x)=\\ln\\frac{P(x)}{Q(x)}$'} /></h3><p><Rich t={'Primjer s ispita $\\ln\\frac{1-2x}{x+3}$ riješen korak po korak, zatim parne, neparne i ostale funkcije ovog tipa – desetine potpuno riješenih analiza i izvodi tipa $\\operatorname{arctg}e^x-\\ln\\sqrt{\\dots}$.'} /></p><span className="btn">Otvori modul 13 →</span></a>
       <h2>Moduli</h2>
       <ol className="mods">{MODULES.map((m) => <li key={m.n}><a href={'#/m/' + m.n}><span className="num">{m.n}</span><div><h3>{m.title}</h3><p>{m.desc}</p><div className="meta"><Bar v={modProg(m.n)} /><span>{m.lessons.length} lekcija</span>{s.mods[m.n] && <span>test {s.mods[m.n].best} %</span>}</div></div></a></li>)}
         <li><a href="#/ispit"><span className="num">12</span><div><h3>Priprema za fakultetski ispit</h3><p>Zbirka zadataka u četiri nivoa, {SIMS.length} simulacija s bodovanjem i završni ispit iz cijelog kursa.</p></div></a></li></ol>

@@ -108,7 +108,13 @@ export function roots(p0: Poly): Pt[] | null {
     for (const t of quadRoots([a[0], a[2], a[4]])) {
       const q = t.e.t === 'num' ? t.e.v : NaN;
       if (t.v < 0) continue;
-      if (!Number.isInteger(q)) return null;
+      if (t.v === 0) { out.push(pt('0')); continue; }
+      if (!Number.isInteger(q)) {
+        // t nije cijeli broj: x = ±√t ostaje u obliku ugniježđenog korijena
+        const r = fn('sqrt', t.e);
+        out.push({ v: -Math.sqrt(t.v), tex: '-' + tex(r), e: neg(r) }, { v: Math.sqrt(t.v), tex: tex(r), e: r });
+        continue;
+      }
       const [k, m] = surd(q), u = k === 1 ? `sqrt(${m})` : `${k}sqrt(${m})`;
       out.push(pt('-' + u), pt(u));
     }

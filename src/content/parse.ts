@@ -1,5 +1,5 @@
 /** Čita tekstualni format lekcija (vidi README) i pretvara ga u strukturu podataka. */
-import { T, same, tex } from '../math/expr';
+import { T, diff, same, tex } from '../math/expr';
 import { G } from '../gen';
 import { Item, must } from '../gen/types';
 
@@ -50,6 +50,14 @@ export function parseItems(lines: string[]): (Item & { level?: Level })[] {
       continue;
     }
     must(cur, 'red izvan zadatka: ' + ln);
+    if ((m = /^~d\s+(.*?)\s*\|\s*([^|]+)$/.exec(ln))) {
+      // korak deriviranja: novi izraz mora biti izvod prethodnog
+      const e = m[2].trim();
+      must(prev && same(diff(prev), e), `izvod: (${prev})' ≠ ${e}`);
+      cur.steps.push(`${md(m[1])} $$y'=${tex(e)}$$`);
+      prev = e; cur.a = `$y'=${tex(e)}$`; cur.ans = e; cur.src = undefined;
+      continue;
+    }
     if ((m = /^~\s*(.*?)\s*\|\s*([^|]+)$/.exec(ln))) {
       const e = m[2].trim();
       if (prev) must(same(prev, e), `lanac: ${prev} ≠ ${e}`);

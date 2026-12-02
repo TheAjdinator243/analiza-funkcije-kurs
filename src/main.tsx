@@ -49,7 +49,7 @@ function App() {
         <aside className={open ? 'open' : ''}>
           <input className="search" type="search" placeholder="Traži lekciju" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Traži lekciju" />
           {hits ? <ul className="sub hits">{hits.length ? hits.map((l) => <li key={l.id}><a href={'#/l/' + l.id}>{l.id.slice(1).replace('-', '.')} {l.title}</a></li>) : <li className="mut">Nema lekcije s tim nazivom.</li>}</ul>
-            : <ul className="tree">{MODULES.map((m) => <li key={m.n}><button className={cur === m.n ? 'cur' : ''} aria-expanded={exp === m.n} onClick={() => setExp(exp === m.n ? -1 : m.n)}><span className="n">{m.n}</span><span>{m.title}<Bar v={modProg(m.n)} /></span></button>
+            : <ul className="tree">{[...MODULES].sort((a, b) => +(b.n === 13) - +(a.n === 13)).map((m) => <li key={m.n} className={m.n === 13 ? 'feat' : undefined}><button className={cur === m.n ? 'cur' : ''} aria-expanded={exp === m.n} onClick={() => setExp(exp === m.n ? -1 : m.n)}><span className="n">{m.n}</span><span>{m.title}<Bar v={modProg(m.n)} /></span></button>
               {exp === m.n && <ul className="sub">{m.lessons.map((l) => <li key={l.id}><a href={'#/l/' + l.id} aria-current={r[1] === l.id ? 'page' : undefined} className={s.lessons[l.id]?.done ? 'done' : ''}>{l.title}</a></li>)}<li><a href={'#/test/' + m.n} aria-current={r[0] === 'test' ? 'page' : undefined}>Završni test modula</a></li></ul>}</li>)}
               <li><a className="mod12" href="#/ispit"><span className="n">12</span><span>Priprema za ispit</span></a></li></ul>}
         </aside>
