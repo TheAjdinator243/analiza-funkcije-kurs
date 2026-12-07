@@ -4,8 +4,8 @@
  * 4° asimptote, 5° monotonost i ekstremi, 6° konveksnost, 7° grafik.
  * Sav račun je tačan (racionalni koeficijenti) i dodatno se provjerava numerički.
  */
-import { N, P as parseE, Q, asQ, at, diff, ev } from '../math/expr';
-import { Poly, Pt, deg, factorNode, lead, padd, pdiv, peval, pmul, pnode, ptex, roots, trim } from '../math/poly';
+import { N, P as parseE, Q, asQ, at, diff, ev, gcd } from '../math/expr';
+import { Poly, Pt, deg, factorNode, lcmD, lead, padd, pdiv, peval, pmul, pnode, ptex, rationalRoots, roots, trim } from '../math/poly';
 import { Piece, mkSet, mkTable, mids, setTex, sortPts, tabStr, unionTex } from '../math/sets';
 import { tex } from '../math/expr';
 import { kvSteps, tex2 } from './kv';
@@ -44,6 +44,27 @@ function zeroLines(gen: string, p: Poly, shown?: string): string[] {
   return [`Nule ${gen}: $${t}${ft !== t ? '=' + ft : ''}=0$ daje $x\\in\\left\\{${rs.map((r) => r.tex).join(';\\ ')}\\right\\}$.`];
 }
 
+/** Redovi tabele za svaki faktor polinoma posebno: konstanta, linearni faktori, ostatak (kao u bilježnici). */
+function factorRows(p: Poly): { l: string; f: (x: number) => number }[] {
+  let a = trim(p);
+  const lins: [Poly, number][] = [];
+  rationalRoots(p).sort((m, n) => m.r.v - n.r.v).forEach(({ r, m }) => {
+    const d: Poly = r.d === 1 ? [r.mul(new Q(-1)), new Q(1)] : [new Q(-r.n), new Q(r.d)];
+    for (let i = 0; i < m; i++) a = pdiv(a, d)[0];
+    lins.push([d, m]);
+  });
+  let c = a[0], rest: Poly | null = null;
+  if (deg(a) > 0) {
+    const l = lcmD(a), g = a.reduce((x, k) => gcd(x, k.n * (l / k.d)), 0);
+    c = new Q(lead(a).n < 0 ? -g : g, l);
+    rest = a.map((k) => k.div(c));
+  }
+  const rows: { l: string; f: (x: number) => number }[] = [];
+  if (!c.eq(new Q(1))) rows.push({ l: c.tex, f: () => c.v });
+  lins.forEach(([d, m]) => rows.push({ l: m === 1 ? ptex(d) : `(${ptex(d)})^{${m}}`, f: (x) => evp(d)(x) ** m }));
+  if (rest) rows.push({ l: ptex(rest), f: evp(rest) });
+  return rows;
+}
 /** Lijep broj unutar intervala (lo, hi) – za probnu vrijednost u tabeli. */
 function niceIn(lo: number | null, hi: number | null): Q {
   if (lo === null && hi === null) return new Q(0);
@@ -242,7 +263,8 @@ function build(Ps: string, Qs: string) {
   ];
   const fpIn = (x: number) => (inD(x) ? ev(fp, { x }) : NaN), mp = sortPts([...nr, ...bnd]);
   s5.push('Probne vrijednosti u intervalima domena (brojnik i nazivnik izvoda):', ...probes(mp, [{ name: '\\text{brojnik}', p: num_ }, { name: '\\text{nazivnik}', p: den }], (s) => (prod(s) > 0 ? "$f'>0$, funkcija **raste** $\\nearrow$" : "$f'<0$, funkcija **opada** $\\searrow$"), inD));
-  s5.push(tabStr(mkTable(mp, [...(deg(num_) < 1 ? [] : [{ l: ptex(num_), f: evp(num_) }]), { l: cancelled.length ? tex(factorNode(den)) : `${pp(Pt_)}${pp(Qt)}`, f: evp(den) }, { l: "f'(x)", f: fpIn }, { l: 'f(x)', f: fpIn, k: 'arrow' }])));
+  s5.push('U tabelu svaki faktor brojnika i nazivnika ide u **svoj red**; red $f\'$ je proizvod (količnik) znakova iznad njega, a posljednji red su strelice:');
+  s5.push(tabStr(mkTable(mp, [...factorRows(num_), ...(cancelled.length ? factorRows(den) : [{ l: Pt_, f: Pf }, { l: Qt, f: Qf }]), { l: "f'(x)", f: fpIn }, { l: 'f(x)', f: fpIn, k: 'arrow' }])));
   const up = mkSet(mp, (x) => inD(x) && fpIn(x) > 0 && !crit.some((c) => Math.abs(c.v - x) < 1e-9)), dn = mkSet(mp, (x) => inD(x) && fpIn(x) < 0 && !crit.some((c) => Math.abs(c.v - x) < 1e-9));
   s5.push(`${na('$f$ **raste** ($\\nearrow$)', up)}. $\\quad$ ${na('$f$ **opada** ($\\searrow$)', dn)}.`, 'Pazi: intervale ne spajamo preko tačke koja nije u domenu – monotonost važi na svakom intervalu posebno.');
   const ms = mids(mp), ext: { p: Pt; k: 'max' | 'min'; y: ReturnType<typeof fval> }[] = [];
@@ -275,7 +297,7 @@ function build(Ps: string, Qs: string) {
   ];
   const fppIn = (x: number) => (inD(x) ? ev(fpp, { x }) : NaN), kp = sortPts([...Mr, ...bnd]);
   s6.push('Probne vrijednosti u intervalima domena (brojnik drugog izvoda; nazivnik je kvadrat, uvijek $+$):', ...probes(kp, [{ name: '\\text{brojnik}', p: M }], (s) => (s[0] > 0 ? "$f''>0$, **konveksna** $\\cup$" : "$f''<0$, **konkavna** $\\cap$"), inD));
-  s6.push('Tabela znaka drugog izvoda. Konvencija: $f\'\'>0$ – **konveksna** $\\cup$, $f\'\'<0$ – **konkavna** $\\cap$.', tabStr(mkTable(kp, [...(deg(M) < 1 ? [] : [{ l: ptex(M), f: evp(M) }]), { l: "f''(x)", f: fppIn }, { l: 'f(x)', f: fppIn, k: 'conv' }])));
+  s6.push('Tabela znaka drugog izvoda. Konvencija: $f\'\'>0$ – **konveksna** $\\cup$, $f\'\'<0$ – **konkavna** $\\cap$.', tabStr(mkTable(kp, [...factorRows(M), { l: denSq, f: (x) => evp(den)(x) ** 2 }, { l: "f''(x)", f: fppIn }, { l: 'f(x)', f: fppIn, k: 'conv' }])));
   const cU = mkSet(kp, (x) => inD(x) && fppIn(x) > 0 && !Mr.some((c) => Math.abs(c.v - x) < 1e-9)), cA = mkSet(kp, (x) => inD(x) && fppIn(x) < 0 && !Mr.some((c) => Math.abs(c.v - x) < 1e-9));
   const km = mids(kp), infl: { p: Pt; y: ReturnType<typeof fval> }[] = [];
   kp.forEach((p, i) => { if (Mr.includes(p) && inD(p.v) && fppIn(km[i]) * fppIn(km[i + 1]) < 0) infl.push({ p, y: fval(p) }); });

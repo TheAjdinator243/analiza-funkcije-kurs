@@ -8,7 +8,7 @@ import '@fontsource/ibm-plex-sans/latin-ext-600.css';
 import '@fontsource/ibm-plex-serif/latin-600.css';
 import '@fontsource/ibm-plex-serif/latin-ext-600.css';
 import './styles.css';
-import { FUNKCIJE, KORACI, UVOD, fnTex } from './kurs';
+import { FUNKCIJE, KORACI, TABELE, UVOD, fnTex } from './kurs';
 import { lnData } from './gen/lnfrac';
 import { Blocks, Rich, Step, TeX } from './ui/Rich';
 
@@ -23,12 +23,29 @@ function Rjesenje({ lines }: { lines: string[] }) {
 }
 const Naslov = ({ i }: { i: number }) => <><TeX t={`f(x)=${fnTex(i)}`} /> <span className="mut">– {FUNKCIJE[i][2]}</span></>;
 
+/** Tekst stranice o tabelama s ubačenim pravim tabelama za primjer s ispita. */
+export function tabeleTekst(): string {
+  const d = lnData('1-2x', 'x+3'), tab = (s: string[]) => s.filter((l) => l.startsWith('%%')).pop()!;
+  return TABELE.replace('{{T1}}', tab(d.s1)).replace('{{T2}}', tab(d.s3)).replace('{{T3}}', tab(d.s5)).replace('{{T4}}', tab(d.s6));
+}
+function TabeleStr() {
+  const t = useMemo(tabeleTekst, []);
+  return (
+    <main className="page">
+      <p className="over">Prije koraka</p>
+      <h1>Kako crtati tabele znaka</h1>
+      <section className="card explain"><Blocks t={t} /></section>
+      <Dalje prev={['#/', 'Početna']} next={['#/korak/1', `1° ${KORACI[0].naslov}`]} />
+    </main>
+  );
+}
 function Pocetna() {
   return (
     <main className="page">
       <p className="over">Matematika I · ispitni zadatak</p>
       <h1>Analiza funkcije oblika <TeX t="\ln\frac{P(x)}{Q(x)}" /></h1>
       <Blocks t={UVOD} />
+      <a className="card cta" href="#/tabele"><div><h3>Prije koraka: kako crtati tabele znaka</h3><p>Okvir, redovi za svaki faktor, brojanje minusa i šrafiranje – na primjeru s ispita.</p></div><span className="btn">Otvori</span></a>
       <h2>Koraci</h2>
       <ol className="lessons">{KORACI.map((k) => <li key={k.n}><a href={'#/korak/' + k.n}><span className="tick on">{k.n}</span><span className="lt">{k.naslov}<small>{k.kratko}</small></span></a></li>)}</ol>
       <h2>Kompletni primjeri</h2>
@@ -82,9 +99,9 @@ function App() {
   const nx = { auto: 'light', light: 'dark', dark: 'auto' } as const, L = { auto: 'sistemska', light: 'svijetla', dark: 'tamna' };
   const cur = (h: string) => (`#/${r.join('/')}` === h ? 'page' : undefined);
   // Stari linkovi (npr. #/l/m13-1, #/m/13) i nepostojeći koraci vode na početnu stranicu.
-  const ok = !!((r[0] === 'korak' && KORACI[+r[1] - 1]) || (r[0] === 'primjer' && FUNKCIJE[+r[1] - 1]) || r[0] === '');
+  const ok = !!((r[0] === 'korak' && KORACI[+r[1] - 1]) || (r[0] === 'primjer' && FUNKCIJE[+r[1] - 1]) || r[0] === '' || r[0] === 'tabele');
   useEffect(() => { if (!ok) location.replace('#/'); }, [ok]);
-  const page = !ok ? <Pocetna /> : r[0] === 'korak' ? <KorakStr key={r[1]} n={+r[1]} /> : r[0] === 'primjer' ? <PrimjerStr key={r[1]} n={+r[1]} /> : <Pocetna />;
+  const page = !ok ? <Pocetna /> : r[0] === 'tabele' ? <TabeleStr /> : r[0] === 'korak' ? <KorakStr key={r[1]} n={+r[1]} /> : r[0] === 'primjer' ? <PrimjerStr key={r[1]} n={+r[1]} /> : <Pocetna />;
   return (
     <>
       <header className="top"><button className="menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Meni">☰</button><a className="brand" href="#/">Analiza funkcije ln(P/Q)</a><button className="theme" onClick={() => setTema(nx[tema])} title="Promijeni temu">Tema: {L[tema]}</button></header>
@@ -92,6 +109,7 @@ function App() {
         <aside className={open ? 'open' : ''}>
           <ul className="sub nav">
             <li><a href="#/" aria-current={cur('#/')}>Postupak u 7 koraka</a></li>
+            <li><a href="#/tabele" aria-current={cur('#/tabele')}>Kako crtati tabele znaka</a></li>
             <li className="grp">Koraci</li>
             {KORACI.map((k) => <li key={k.n}><a href={'#/korak/' + k.n} aria-current={cur('#/korak/' + k.n)}>{k.n}° {k.naslov}</a></li>)}
             <li className="grp">Kompletni primjeri</li>

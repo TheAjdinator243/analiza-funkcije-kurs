@@ -23,7 +23,10 @@ const CELL: Record<string, [string, string, string]> = { '+': ['+', 'pos', 'pozi
 export function SignTable({ t }: { t: Table }) {
   const heads: ReactNode[] = [];
   for (let i = 0; i <= t.pts.length; i++) { heads.push(<th key={'i' + i} className="iv">{i === 0 ? <TeX t="-\infty" /> : null}{i === t.pts.length ? <span className="r"><TeX t="+\infty" /></span> : null}</th>); if (i < t.pts.length) heads.push(<th key={'p' + i} className="pt"><TeX t={t.pts[i]} /></th>); }
-  return <div className="scroll"><table className="sign"><thead><tr><th><TeX t="x" /></th>{heads}</tr></thead><tbody>{t.rows.map((r, i) => <tr key={i}><th><TeX t={r.l} /></th>{r.c.map((c, j) => { const [s, k, ti] = CELL[c] ?? [c, '', '']; return <td key={j} className={k + (j % 2 ? ' pt' : '')} title={ti}>{s}<span className="sr">{ti}</span></td>; })}</tr>)}</tbody></table></div>;
+  // Kolone izvan domena šrafiramo u svim redovima (kao u bilježnici); tačka je izvan ako su joj oba susjedna intervala izvan.
+  const n = t.rows[0]?.c.length ?? 0, outI = (j: number) => t.rows.some((r) => r.c[j] === 'n');
+  const out = Array.from({ length: n }, (_, j) => (j % 2 ? (outI(j - 1) && outI(j + 1)) : outI(j)));
+  return <div className="scroll"><table className="sign"><thead><tr><th><TeX t="x" /></th>{heads}</tr></thead><tbody>{t.rows.map((r, i) => <tr key={i}><th><TeX t={r.l} /></th>{r.c.map((c, j) => { const [s, k, ti] = CELL[c] ?? [c, '', '']; return <td key={j} className={k + (j % 2 ? ' pt' : '') + (out[j] ? ' out' : '')} title={out[j] ? 'izvan domena' : ti}>{s}<span className="sr">{out[j] ? 'izvan domena' : ti}</span></td>; })}</tr>)}</tbody></table></div>;
 }
 export function Step({ s }: { s: string }) {
   if (s.startsWith('%%')) return <SignTable t={JSON.parse(s.slice(2))} />;

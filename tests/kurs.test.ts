@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FUNKCIJE, KORACI, UVOD } from '../src/kurs';
+import { FUNKCIJE, KORACI, TABELE, UVOD } from '../src/kurs';
 import { lnData } from '../src/gen/lnfrac';
 import { checkTex } from './checkTex';
 
@@ -25,7 +25,7 @@ describe('kurs ln(P/Q)', () => {
   });
   it('sav tekst ima ispravan LaTeX', () => {
     const errs: string[] = [];
-    [UVOD, ...KORACI.map((k) => k.objasnjenje)].forEach((t, i) => t.split('\n').forEach((l) => checkTex(l, 'tekst ' + i, errs)));
+    [UVOD, TABELE.replace(/\{\{T\d\}\}/g, ''), ...KORACI.map((k) => k.objasnjenje)].forEach((t, i) => t.split('\n').forEach((l) => checkTex(l, 'tekst ' + i, errs)));
     for (const [p, q] of FUNKCIJE) {
       const d = lnData(p, q);
       [...d.s1, ...d.s2, ...d.s3, ...d.s4, ...d.s5, ...d.s6, ...d.summary].forEach((l) => checkTex(l.replace(/^## |^↳ /, ''), `ln((${p})/(${q}))`, errs));

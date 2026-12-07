@@ -43,6 +43,69 @@ Zadatak se uvijek rješava istim redom, u 7 koraka:
 Lijevo u meniju je svaki korak posebno: prvo objašnjenje, zatim isti korak urađen na više funkcija. Na kraju su **kompletni primjeri**, gdje je jedna funkcija urađena od prvog do sedmog koraka.
 `;
 
+/** Stranica „Kako crtati tabele“. Oznake {{T1}}…{{T4}} zamjenjuju se pravim tabelama za f(x) = ln((1-2x)/(x+3)). */
+export const TABELE = `
+U analizi crtamo četiri tabele: za **domen** (korak 1), za **znak funkcije** (korak 3), za **prvi izvod** (korak 5) i za **drugi izvod** (korak 6). Sve se crtaju na isti način. Ovdje je postupak, a zatim sve četiri tabele za primjer s ispita $f(x)=\\ln\\frac{1-2x}{x+3}$.
+
+### 1. Nacrtaj okvir
+- Gornji red je brojevna prava: lijevo napiši $-\\infty$, desno $+\\infty$.
+- Između njih upiši **sve važne tačke**, poredane od najmanje do najveće. Važne tačke su nule svih faktora iz tabele (brojnika i nazivnika) i krajevi domena.
+- Ispod svake tačke povuci **uspravnu liniju** kroz cijelu tabelu. Prostori između linija su intervali – u svakom intervalu znak se ne mijenja.
+
+### 2. Upiši redove
+- Lijevo, svaki **faktor u svoj red**. Npr. za $\\frac{-7}{(1-2x)(x+3)}$ redovi su: $-7$, $1-2x$, $x+3$.
+- I konstanta (kao $-7$) dobija svoj red, jer i ona daje predznak.
+- Ispod faktora ide red s onim što tražimo ($g(x)$, $f(x)$, $f'(x)$ ili $f''(x)$), a na kraju red sa zaključkom (strelice ili $\\cup$, $\\cap$).
+
+### 3. Popuni red svakog faktora
+- **Linearni faktor $ax+b$** mijenja znak samo u svojoj nuli $x=-\\frac ba$. **Desno od nule ima znak broja $a$, lijevo suprotan.** Primjer: $1-2x$ ima $a=-2$ (negativno) i nulu $\\frac12$: lijevo od $\\frac12$ je $+$, desno je $-$. Primjer: $x+3$ ima $a=1$ i nulu $-3$: lijevo $-$, desno $+$.
+- **Konstanta** ima isti znak u cijelom redu ($-7$ je svuda $-$).
+- **Kvadrat** kao $(x+3)^2$ je svuda $+$ (osim nule u $-3$).
+- **Kvadratni izraz bez nula** (npr. $x^2+1$) ima svuda znak svog vodećeg koeficijenta.
+- Na liniji gdje je faktor nula upiši $0$.
+- Ako nisi siguran, uzmi probnu vrijednost iz intervala i uvrsti je.
+
+### 4. Red rezultata: prebroji minuse
+U svakoj koloni pogledaj sve faktore iznad:
+- **paran broj minusa** (0, 2, 4…) daje $+$;
+- **neparan broj minusa** (1, 3…) daje $-$.
+
+Isto pravilo važi za množenje i za dijeljenje, pa nije bitno je li faktor u brojniku ili nazivniku.
+
+Na linijama: ako je tu nula **nazivnika**, izraz ne postoji – upiši $\\|$ (dvije crte). Ako je nula **brojnika**, upiši $0$.
+
+### 5. Šrafiraj dio izvan domena
+Od koraka 3 nadalje, kolone koje nisu u domenu **šrafiraj** (iscrtaj kosim linijama). Tamo funkcija ne postoji, pa u njih ne pišemo zaključak.
+
+### 6. Posljednji red – zaključak
+- tabela znaka: $+$ znači graf iznad $x$-ose, $-$ ispod;
+- tabela prvog izvoda: $+$ $\\Rightarrow$ $\\nearrow$ (raste), $-$ $\\Rightarrow$ $\\searrow$ (opada);
+- tabela drugog izvoda: $+$ $\\Rightarrow$ $\\cup$, $-$ $\\Rightarrow$ $\\cap$.
+
+### Tabela 1 – za domen (korak 1)
+Tražimo gdje je $\\frac{1-2x}{x+3}>0$. Tačke: nula nazivnika $-3$ i nula brojnika $\\frac12$. Redovi: $1-2x$, $x+3$ i razlomak $g(x)$.
+- Red $1-2x$: lijevo od $\\frac12$ je $+$, desno $-$, a na liniji $\\frac12$ je $0$.
+- Red $x+3$: lijevo od $-3$ je $-$, desno $+$, a na liniji $-3$ je $0$.
+- Red $g$: prva kolona ima jedan minus pa je $-$, druga nijedan pa je $+$, treća jedan pa je $-$. Na $-3$ je $\\|$ (nazivnik je 0), na $\\frac12$ je $0$.
+{{T1}}
+Domen su kolone s $+$: $(-3,\\frac12)$.
+
+### Tabela 2 – znak funkcije (korak 3)
+Znak dobijamo iz $\\frac{P-Q}{Q}=\\frac{-3x-2}{x+3}$. Tačke: $-3$, nula $-\\frac23$ i kraj domena $\\frac12$. Kolone izvan domena $(-3,\\frac12)$ šrafiramo.
+{{T2}}
+U intervalu $(-3,-\\frac23)$ je $f>0$, a u $(-\\frac23,\\frac12)$ je $f<0$.
+
+### Tabela 3 – prvi izvod i monotonost (korak 5)
+$f'(x)=\\frac{-7}{(1-2x)(x+3)}$. Redovi: $-7$, $1-2x$, $x+3$, zatim $f'$ i strelice.
+{{T3}}
+U jedinoj koloni domena minusi su od $-7$ (jedan), pa je $f'<0$ i funkcija opada.
+
+### Tabela 4 – drugi izvod i konveksnost (korak 6)
+$f''(x)=\\frac{-7(4x+5)}{(1-2x)^2(x+3)^2}$. Redovi: $-7$, $4x+5$, nazivnik (kvadrat, uvijek $+$), zatim $f''$ i $\\cup$/$\\cap$.
+{{T4}}
+Lijevo od $-\\frac54$ su dva minusa ($-7$ i $4x+5$), pa je $f''>0$ i graf je $\\cup$. Desno je samo jedan minus, pa je $f''<0$ i graf je $\\cap$. U $x=-\\frac54$ se znak mijenja, pa je to prevojna tačka.
+`;
+
 export const KORACI: Korak[] = [
   {
     n: 1, naslov: 'Domen (definiciono područje)', kratko: 'Rješavamo P/Q > 0 tabelom znaka.', primjeri: [0, 1, 2, 9, 12],
