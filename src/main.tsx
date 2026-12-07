@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState } from 'react';
+import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'katex/dist/katex.min.css';
 import '@fontsource/ibm-plex-sans/latin-400.css';
@@ -8,52 +8,94 @@ import '@fontsource/ibm-plex-sans/latin-ext-600.css';
 import '@fontsource/ibm-plex-serif/latin-600.css';
 import '@fontsource/ibm-plex-serif/latin-ext-600.css';
 import './styles.css';
-import { MODULES } from './content';
-import { set, useStore } from './store';
-import { Bar, BankPage, ExamHome, FinalExam, Home, LabPage, LessonPage, ModulePage, ModuleTest, NotFound, ProgressPage, SimPage, modProg } from './ui/Pages';
+import { FUNKCIJE, KORACI, UVOD, fnTex } from './kurs';
+import { lnData } from './gen/lnfrac';
+import { Blocks, Rich, Step, TeX } from './ui/Rich';
+
+/** Koraci rješenja jedne funkcije za dati korak (1–7) ili sve korake (0). */
+function dijelovi(i: number, korak: number): string[] {
+  const d = lnData(FUNKCIJE[i][0], FUNKCIJE[i][1]);
+  const s = [d.s1, d.s2, d.s3, d.s4, d.s5, d.s6, d.summary];
+  return korak ? s[korak - 1].slice(1) : s.flat();
+}
+function Rjesenje({ lines }: { lines: string[] }) {
+  return <ol className="steps">{lines.map((s, k) => <li key={k} className={s.startsWith('## ') ? 'head' : s.startsWith('%') ? 'wide' : s.startsWith('↳') ? 'subli' : undefined}><Step s={s} /></li>)}</ol>;
+}
+const Naslov = ({ i }: { i: number }) => <><TeX t={`f(x)=${fnTex(i)}`} /> <span className="mut">– {FUNKCIJE[i][2]}</span></>;
+
+function Pocetna() {
+  return (
+    <main className="page">
+      <p className="over">Matematika I · ispitni zadatak</p>
+      <h1>Analiza funkcije oblika <TeX t="\ln\frac{P(x)}{Q(x)}" /></h1>
+      <Blocks t={UVOD} />
+      <h2>Koraci</h2>
+      <ol className="lessons">{KORACI.map((k) => <li key={k.n}><a href={'#/korak/' + k.n}><span className="tick on">{k.n}</span><span className="lt">{k.naslov}<small>{k.kratko}</small></span></a></li>)}</ol>
+      <h2>Kompletni primjeri</h2>
+      <ol className="lessons">{FUNKCIJE.map((_, i) => <li key={i}><a href={'#/primjer/' + (i + 1)}><span className="tick">{i + 1}</span><span className="lt"><Naslov i={i} /></span></a></li>)}</ol>
+    </main>
+  );
+}
+function KorakStr({ n }: { n: number }) {
+  const k = KORACI[n - 1];
+  if (!k) return <Nema />;
+  return (
+    <main className="page">
+      <p className="over">Korak {n} od 7</p>
+      <h1>{n}° {k.naslov}</h1>
+      <section className="card explain"><Blocks t={k.objasnjenje} /></section>
+      <h2>Primjeri – korak {n} na različitim funkcijama</h2>
+      {k.primjeri.map((i) => <Primjer key={i} i={i} korak={n} />)}
+      <Dalje prev={n > 1 ? [`#/korak/${n - 1}`, `${n - 1}° ${KORACI[n - 2].naslov}`] : ['#/', 'Početna']} next={n < 7 ? [`#/korak/${n + 1}`, `${n + 1}° ${KORACI[n].naslov}`] : ['#/primjer/1', 'Kompletni primjeri']} />
+    </main>
+  );
+}
+function Primjer({ i, korak }: { i: number; korak: number }) {
+  const lines = useMemo(() => dijelovi(i, korak), [i, korak]);
+  return <article className="card task"><h3><Naslov i={i} /></h3><Rjesenje lines={lines} />{korak > 0 && <p><a href={'#/primjer/' + (i + 1)}>Ova funkcija urađena kroz svih 7 koraka →</a></p>}</article>;
+}
+function PrimjerStr({ n }: { n: number }) {
+  const i = n - 1;
+  if (!FUNKCIJE[i]) return <Nema />;
+  return (
+    <main className="page">
+      <p className="over">Kompletni primjer {n} od {FUNKCIJE.length}</p>
+      <h1>Ispitaj tok i nacrtaj grafik</h1>
+      <p className="lead"><Naslov i={i} /></p>
+      <article className="card task"><Rjesenje lines={dijelovi(i, 0)} /></article>
+      <Dalje prev={n > 1 ? [`#/primjer/${n - 1}`, `Primjer ${n - 1}`] : ['#/korak/7', '7° Crtanje grafa']} next={n < FUNKCIJE.length ? [`#/primjer/${n + 1}`, `Primjer ${n + 1}`] : ['#/', 'Početna']} />
+    </main>
+  );
+}
+const Dalje = ({ prev, next }: { prev: [string, string]; next: [string, string] }) => <div className="row between foot"><a className="btn ghost" href={prev[0]}>← {prev[1]}</a><a className="btn" href={next[0]}>{next[1]} →</a></div>;
+const Nema = () => <main className="page"><h1>Stranica ne postoji</h1><a className="btn" href="#/">Na početnu</a></main>;
 
 function useHash() {
   const [h, setH] = useState(location.hash);
-  useEffect(() => { const f = () => { setH(location.hash); if (!location.hash.startsWith('#/l/')) window.scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  useEffect(() => { const f = () => { setH(location.hash); window.scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   return h.replace(/^#\/?/, '').split('/');
 }
-function Route({ r }: { r: string[] }) {
-  switch (r[0]) {
-    case '': return <Home />;
-    case 'm': return <ModulePage n={+r[1]} />;
-    case 'l': return <LessonPage key={r[1]} id={r[1]} sec={r[2] !== undefined && +r[2] >= 0 && +r[2] <= 8 ? +r[2] : undefined} />;
-    case 'test': return <ModuleTest key={r[1]} n={+r[1]} />;
-    case 'ispit': return <ExamHome />;
-    case 'zbirka': return <BankPage key={r[1]} i={+r[1]} />;
-    case 'sim': return <SimPage key={r[1]} id={r[1]} />;
-    case 'zavrsni': return <FinalExam />;
-    case 'napredak': return <ProgressPage />;
-    case 'lab': return <LabPage />;
-    default: return <NotFound />;
-  }
-}
 function App() {
-  const r = useHash(), s = useStore(), [open, setOpen] = useState(false), [q, setQ] = useState('');
-  const cur = r[0] === 'l' ? +r[1].slice(1).split('-')[0] : r[0] === 'm' || r[0] === 'test' ? +r[1] : -1;
-  const [exp, setExp] = useState<number>(cur);
-  useEffect(() => { if (cur >= 0) setExp(cur); setOpen(false); }, [r.join('/')]); // eslint-disable-line
-  useEffect(() => { if (s.theme === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = s.theme; }, [s.theme]);
-  const N = { auto: 'light', light: 'dark', dark: 'auto' } as const, L = { auto: 'sistemska', light: 'svijetla', dark: 'tamna' };
-  const fold = (t: string) => t.toLowerCase().replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'd');
-  const hits = q.trim().length > 1 ? MODULES.flatMap((m) => m.lessons).filter((l) => fold(l.title).includes(fold(q.trim()))) : null;
+  const r = useHash(), [open, setOpen] = useState(false), [tema, setTema] = useState<'auto' | 'light' | 'dark'>(() => { try { return (localStorage.getItem('tema') as 'light' | 'dark') ?? 'auto'; } catch { return 'auto'; } });
+  useEffect(() => setOpen(false), [r.join('/')]); // eslint-disable-line
+  useEffect(() => { if (tema === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = tema; try { localStorage.setItem('tema', tema); } catch { /* bez spremanja */ } }, [tema]);
+  const nx = { auto: 'light', light: 'dark', dark: 'auto' } as const, L = { auto: 'sistemska', light: 'svijetla', dark: 'tamna' };
+  const cur = (h: string) => (`#/${r.join('/')}` === h ? 'page' : undefined);
+  const page = r[0] === 'korak' ? <KorakStr key={r[1]} n={+r[1]} /> : r[0] === 'primjer' ? <PrimjerStr key={r[1]} n={+r[1]} /> : r[0] === '' ? <Pocetna /> : <Nema />;
   return (
     <>
-      <a className="skip" href="#sadrzaj" onClick={(e) => { e.preventDefault(); document.getElementById('sadrzaj')?.focus(); }}>Preskoči na sadržaj</a>
-      <header className="top"><button className="menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Meni">☰</button><a className="brand" href="#/">Analiza funkcije</a><nav><a href="#/lab" aria-current={r[0] === 'lab' ? 'page' : undefined}>Laboratorija</a><a href="#/ispit" aria-current={r[0] === 'ispit' ? 'page' : undefined}>Ispiti</a><a href="#/napredak" aria-current={r[0] === 'napredak' ? 'page' : undefined}>Napredak</a></nav><button className="theme" onClick={() => set((x) => ({ ...x, theme: N[x.theme] }))} title="Promijeni temu">Tema: {L[s.theme]}</button></header>
+      <header className="top"><button className="menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Meni">☰</button><a className="brand" href="#/">Analiza funkcije ln(P/Q)</a><button className="theme" onClick={() => setTema(nx[tema])} title="Promijeni temu">Tema: {L[tema]}</button></header>
       <div className="shell">
         <aside className={open ? 'open' : ''}>
-          <input className="search" type="search" placeholder="Traži lekciju" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Traži lekciju" />
-          {hits ? <ul className="sub hits">{hits.length ? hits.map((l) => <li key={l.id}><a href={'#/l/' + l.id}>{l.id.slice(1).replace('-', '.')} {l.title}</a></li>) : <li className="mut">Nema lekcije s tim nazivom.</li>}</ul>
-            : <ul className="tree">{[...MODULES].sort((a, b) => +(b.n === 13) - +(a.n === 13)).map((m) => <li key={m.n} className={m.n === 13 ? 'feat' : undefined}><button className={cur === m.n ? 'cur' : ''} aria-expanded={exp === m.n} onClick={() => setExp(exp === m.n ? -1 : m.n)}><span className="n">{m.n}</span><span>{m.title}<Bar v={modProg(m.n)} /></span></button>
-              {exp === m.n && <ul className="sub">{m.lessons.map((l) => <li key={l.id}><a href={'#/l/' + l.id} aria-current={r[1] === l.id ? 'page' : undefined} className={s.lessons[l.id]?.done ? 'done' : ''}>{l.title}</a></li>)}<li><a href={'#/test/' + m.n} aria-current={r[0] === 'test' ? 'page' : undefined}>Završni test modula</a></li></ul>}</li>)}
-              <li><a className="mod12" href="#/ispit"><span className="n">12</span><span>Priprema za ispit</span></a></li></ul>}
+          <ul className="sub nav">
+            <li><a href="#/" aria-current={cur('#/')}>Postupak u 7 koraka</a></li>
+            <li className="grp">Koraci</li>
+            {KORACI.map((k) => <li key={k.n}><a href={'#/korak/' + k.n} aria-current={cur('#/korak/' + k.n)}>{k.n}° {k.naslov}</a></li>)}
+            <li className="grp">Kompletni primjeri</li>
+            {FUNKCIJE.map((_, i) => <li key={i}><a href={'#/primjer/' + (i + 1)} aria-current={cur('#/primjer/' + (i + 1))}><Rich t={`$${fnTex(i)}$`} /></a></li>)}
+          </ul>
         </aside>
-        <div id="sadrzaj" tabIndex={-1}><Route r={r} /></div>
+        <div id="sadrzaj">{page}</div>
       </div>
     </>
   );

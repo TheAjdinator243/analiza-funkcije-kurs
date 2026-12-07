@@ -1,7 +1,7 @@
 /** Vizualizacije koje se u lekcijama pozivaju preko konfiguracije {"t":"trace","f":"x^2",…}. */
 import { useMemo, useState } from 'react';
 import { P, at, diff, ev, tex } from '../math/expr';
-import type { GraphCfg } from '../content/parse';
+export type GraphCfg = { t: string; cap?: string; [k: string]: any };
 import { Curve, Dot, Line, Plot, View, fmtN } from './Plot';
 import { Rich, TeX } from '../ui/Rich';
 

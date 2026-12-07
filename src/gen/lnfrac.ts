@@ -8,7 +8,7 @@ import { N, P as parseE, Q, asQ, at, diff, ev } from '../math/expr';
 import { Poly, Pt, deg, factorNode, lead, padd, pdiv, peval, pmul, pnode, ptex, roots, trim } from '../math/poly';
 import { Piece, mkSet, mkTable, mids, setTex, sortPts, tabStr, unionTex } from '../math/sets';
 import { tex } from '../math/expr';
-import { kvSteps, tex2 } from './algebra';
+import { kvSteps, tex2 } from './kv';
 import { D, Item, must, uniq } from './types';
 
 const pd = (p: Poly): Poly => (p.length < 2 ? [new Q(0)] : trim(p.slice(1).map((c, i) => c.mul(new Q(i + 1)))));
@@ -29,8 +29,8 @@ export function lnQ(q: Q): string {
   return `\\ln\\frac{${q.n}}{${q.d}}`;
 }
 /** Tekst o nulama polinoma (brojnik, nazivnik…). */
-function zeroLines(gen: string, p: Poly): string[] {
-  const t = ptex(p), nom = gen === 'brojnika' ? 'Brojnik' : 'Nazivnik';
+function zeroLines(gen: string, p: Poly, shown?: string): string[] {
+  const t = shown ?? ptex(p), nom = gen === 'brojnika' ? 'Brojnik' : 'Nazivnik';
   if (deg(p) < 1) return [`${nom} $${t}$ je konstanta – nema nula.`];
   if (deg(p) === 1) {
     const r = p[0].mul(new Q(-1)).div(p[1]);
@@ -43,6 +43,35 @@ function zeroLines(gen: string, p: Poly): string[] {
   const ft = tex(factorNode(p));
   return [`Nule ${gen}: $${t}${ft !== t ? '=' + ft : ''}=0$ daje $x\\in\\left\\{${rs.map((r) => r.tex).join(';\\ ')}\\right\\}$.`];
 }
+
+/** Lijep broj unutar intervala (lo, hi) – za probnu vrijednost u tabeli. */
+function niceIn(lo: number | null, hi: number | null): Q {
+  if (lo === null && hi === null) return new Q(0);
+  if (lo === null) return new Q(Math.floor(hi! - 1e-9) - (Number.isInteger(hi!) ? 0 : 0) - (hi! - Math.floor(hi! - 1e-9) < 0.5 ? 1 : 0));
+  if (hi === null) return new Q(Math.floor(lo + 1e-9) + 1);
+  if (lo < 0 && hi > 0) return new Q(0);
+  for (const den of [1, 2, 4, 10]) {
+    const a = Math.floor(lo * den + 1e-9) + 1, b = Math.ceil(hi * den - 1e-9) - 1, m = ((lo + hi) / 2) * den;
+    if (a <= b) return new Q(Math.min(b, Math.max(a, Math.round(m))), den);
+  }
+  return new Q(Math.round(((lo + hi) / 2) * 100), 100);
+}
+type ProbeRow = { name: string; p: Poly };
+/** Za svaki interval: probna vrijednost, vrijednosti izraza i zaključak – da se vidi odakle dolaze znakovi u tabeli. */
+function probes(points: Pt[], rows: ProbeRow[], verdict: (signs: number[]) => string, inD?: (x: number) => boolean): string[] {
+  const ps = sortPts(points), out: string[] = [];
+  for (let i = 0; i <= ps.length; i++) {
+    const t = niceIn(ps[i - 1]?.v ?? null, ps[i]?.v ?? null);
+    if (inD && !inD(t.v)) continue;
+    const vals = rows.map((r) => peval(r.p, t)), signs = vals.map((v) => Math.sign(v.v));
+    const iv = `${ps[i - 1] ? ps[i - 1].tex : '-\\infty'},\\ ${ps[i] ? ps[i].tex : '+\\infty'}`;
+    out.push(`↳ Interval $\\left(${iv}\\right)$, probna vrijednost $x=${t.tex}$: ${rows.map((r, k) => `$${r.name}=${vals[k].tex}$ $(${signs[k] > 0 ? '+' : '-'})$`).join(', ')} $\\Rightarrow$ ${verdict(signs)}`);
+  }
+  return out;
+}
+/** „raste na (a,b)“ ili „raste: nigdje“ */
+const na = (w: string, p: Piece[]) => (p.length ? `${w} na $${list(p)}$` : `${w}: nigdje`);
+const prod = (s: number[]) => s.reduce((a, b) => a * b, 1);
 
 export type LnData = ReturnType<typeof build>;
 const cache = new Map<string, LnData>();
@@ -76,9 +105,12 @@ function build(Ps: string, Qs: string) {
     'Logaritam je definisan samo za **strogo pozitivan** argument, jer je $\\ln u=y$ isto što i $e^y=u$, a $e^y$ je uvijek pozitivno (nikad nula ni negativno). Zato postavljamo uslov:',
     `$$${gT}>0$$`,
     'Razlomak je pozitivan tačno kada brojnik i nazivnik imaju **isti znak** (oba $+$ ili oba $-$). Znak se može promijeniti samo u nulama brojnika i nazivnika, pa njih prvo tražimo.',
-    ...zeroLines('brojnika', P),
-    ...zeroLines('nazivnika', Qp),
+    ...zeroLines('brojnika', P, Pt_),
+    ...zeroLines('nazivnika', Qp, Qt),
     'Nule unosimo u tabelu i u svakom intervalu uvrstimo po jednu probnu vrijednost. Treći red je znak razlomka: isti znakovi daju $+$, različiti $-$.',
+    'Kako dobijamo znakove: iz svakog intervala uzmemo jedan broj i uvrstimo ga u brojnik i nazivnik:',
+    ...probes(bnd, [{ name: 'P', p: P }, { name: 'Q', p: Qp }], (s) => (prod(s) > 0 ? 'isti znakovi, razlomak je $+$' : 'različiti znakovi, razlomak je $-$')),
+    `(Ovdje je $P=${Pt_}$ brojnik, a $Q=${Qt}$ nazivnik.) Isto zapisano u tabeli – u kolonama tačaka upisujemo $0$ (nula brojnika) ili $\\|$ (nula nazivnika, razlomak ne postoji):`,
     tabStr(mkTable(bnd, [{ l: Pt_, f: Pf }, { l: Qt, f: Qf }, { l: 'g(x)', f: (x) => Pf(x) / Qf(x) }])),
     'Uzimamo intervale u kojima je razlomak **pozitivan** ($+$). Svi krajevi su **otvoreni**: u nuli nazivnika razlomak ne postoji (dijeljenje nulom), a u nuli brojnika je $g=0$, a $\\ln0$ ne postoji.',
     `$$D_f=${DT}$$`,
@@ -130,6 +162,7 @@ function build(Ps: string, Qs: string) {
   ];
   const zAll = deg(D1) < 1 ? [] : roots(D1)!, zp = sortPts([...zAll, ...bnd]);
   const fIn = (x: number) => (inD(x) ? F(x) : NaN);
+  s3.push('Probne vrijednosti (samo intervali koji su u domenu):', ...probes(zp, [{ name: 'P-Q', p: D1 }, { name: 'Q', p: Qp }], (s) => (prod(s) > 0 ? 'razlomak $\\frac{P-Q}{Q}>0$, pa je $f(x)>0$' : 'razlomak $\\frac{P-Q}{Q}<0$, pa je $f(x)<0$'), inD));
   s3.push(tabStr(mkTable(zp, [...(deg(D1) < 1 ? [] : [{ l: ptex(D1), f: evp(D1) }]), { l: Qt, f: Qf }, { l: 'f(x)', f: fIn }])));
   const pos = mkSet(zp, (x) => inD(x) && F(x) > 1e-12), negS = mkSet(zp, (x) => inD(x) && F(x) < -1e-12);
   s3.push(`$f(x)>0$ za $x\\in ${unionTex(pos)}$; $\\ f(x)<0$ za $x\\in ${unionTex(negS)}$.`);
@@ -208,9 +241,10 @@ function build(Ps: string, Qs: string) {
     'Tabela znaka prvog izvoda (tačke podjele: stacionarne tačke i krajevi domena):',
   ];
   const fpIn = (x: number) => (inD(x) ? ev(fp, { x }) : NaN), mp = sortPts([...nr, ...bnd]);
+  s5.push('Probne vrijednosti u intervalima domena (brojnik i nazivnik izvoda):', ...probes(mp, [{ name: '\\text{brojnik}', p: num_ }, { name: '\\text{nazivnik}', p: den }], (s) => (prod(s) > 0 ? "$f'>0$, funkcija **raste** $\\nearrow$" : "$f'<0$, funkcija **opada** $\\searrow$"), inD));
   s5.push(tabStr(mkTable(mp, [...(deg(num_) < 1 ? [] : [{ l: ptex(num_), f: evp(num_) }]), { l: cancelled.length ? tex(factorNode(den)) : `${pp(Pt_)}${pp(Qt)}`, f: evp(den) }, { l: "f'(x)", f: fpIn }, { l: 'f(x)', f: fpIn, k: 'arrow' }])));
   const up = mkSet(mp, (x) => inD(x) && fpIn(x) > 0 && !crit.some((c) => Math.abs(c.v - x) < 1e-9)), dn = mkSet(mp, (x) => inD(x) && fpIn(x) < 0 && !crit.some((c) => Math.abs(c.v - x) < 1e-9));
-  s5.push(`$f$ **raste** ($\\nearrow$) na: $${list(up)}$. $\\quad f$ **opada** ($\\searrow$) na: $${list(dn)}$.`, 'Pazi: intervale ne spajamo preko tačke koja nije u domenu – monotonost važi na svakom intervalu posebno.');
+  s5.push(`${na('$f$ **raste** ($\\nearrow$)', up)}. $\\quad$ ${na('$f$ **opada** ($\\searrow$)', dn)}.`, 'Pazi: intervale ne spajamo preko tačke koja nije u domenu – monotonost važi na svakom intervalu posebno.');
   const ms = mids(mp), ext: { p: Pt; k: 'max' | 'min'; y: ReturnType<typeof fval> }[] = [];
   mp.forEach((p, i) => {
     if (!crit.some((c) => c === p)) return;
@@ -240,11 +274,12 @@ function build(Ps: string, Qs: string) {
     ...Mr.filter((p) => !inD(p.v)).map((p) => `$x=${p.tex}$ ne pripada domenu – odbacujemo je.`),
   ];
   const fppIn = (x: number) => (inD(x) ? ev(fpp, { x }) : NaN), kp = sortPts([...Mr, ...bnd]);
+  s6.push('Probne vrijednosti u intervalima domena (brojnik drugog izvoda; nazivnik je kvadrat, uvijek $+$):', ...probes(kp, [{ name: '\\text{brojnik}', p: M }], (s) => (s[0] > 0 ? "$f''>0$, **konveksna** $\\cup$" : "$f''<0$, **konkavna** $\\cap$"), inD));
   s6.push('Tabela znaka drugog izvoda. Konvencija: $f\'\'>0$ – **konveksna** $\\cup$, $f\'\'<0$ – **konkavna** $\\cap$.', tabStr(mkTable(kp, [...(deg(M) < 1 ? [] : [{ l: ptex(M), f: evp(M) }]), { l: "f''(x)", f: fppIn }, { l: 'f(x)', f: fppIn, k: 'conv' }])));
   const cU = mkSet(kp, (x) => inD(x) && fppIn(x) > 0 && !Mr.some((c) => Math.abs(c.v - x) < 1e-9)), cA = mkSet(kp, (x) => inD(x) && fppIn(x) < 0 && !Mr.some((c) => Math.abs(c.v - x) < 1e-9));
   const km = mids(kp), infl: { p: Pt; y: ReturnType<typeof fval> }[] = [];
   kp.forEach((p, i) => { if (Mr.includes(p) && inD(p.v) && fppIn(km[i]) * fppIn(km[i + 1]) < 0) infl.push({ p, y: fval(p) }); });
-  s6.push(`Konveksna $\\cup$ na: $${list(cU)}$. $\\quad$ Konkavna $\\cap$ na: $${list(cA)}$.`);
+  s6.push(`${na('Konveksna $\\cup$', cU)}. $\\quad$ ${na('Konkavna $\\cap$', cA)}.`);
   s6.push(infl.length ? infl.map((t) => `U $x=${t.p.tex}$ drugi izvod mijenja znak, a tačka je u domenu: **prevojna tačka (infleksija)** $\\left(${t.p.tex},\\ ${t.y.tex}\\right)$${t.y.rel === '\\approx' ? ` (vrijednost $f(${t.p.tex})\\approx ${t.y.tex}$ je približna)` : ''}.`).join(' ') : 'Drugi izvod ne mijenja znak ni u jednoj tački domena – **nema prevojnih tačaka**.');
   const inflT = infl.length ? `infleksija ${infl.map((t) => `$\\left(${t.p.tex},\\ ${t.y.rel === '=' ? t.y.tex : '\\approx' + t.y.tex}\\right)$`).join(', ')}` : 'nema infleksije';
 
@@ -261,8 +296,8 @@ function build(Ps: string, Qs: string) {
     graf,
     '**Sažetak analize:**',
     `Domen: $${DT}$ · Parnost: ${parT} · Nule: ${z.length ? `$x\\in\\left\\{${z.map((p) => p.tex).join(';\\ ')}\\right\\}$` : 'nema'} · Asimptote: ${asList.length ? `$${asList.join(',\\ ')}$` : 'nema'}`,
-    `Raste na $${list(up)}$, opada na $${list(dn)}$ · Ekstremi: ${extT}`,
-    `Konveksna na $${list(cU)}$, konkavna na $${list(cA)}$ · ${inflT[0].toUpperCase() + inflT.slice(1)}`,
+    `${na('Raste', up)}; ${na('opada', dn)} · Ekstremi: ${extT}`,
+    `${na('Konveksna', cU)}; ${na('konkavna', cA)} ·${inflT[0].toUpperCase() + inflT.slice(1)}`,
   ];
   return { fS, fT, gT, P, Qp, Pt_, Qt, DT, dom, bnd, rP, rQ, inD, parity, z, D1, asList, vaT, haT, Nn, num_, den, fpT, fpS, up, dn, ext, extT, cU, cA, infl, inflT, pos, negS, s1, s2, s3, s4, s5, s6, summary, s5a };
 }
