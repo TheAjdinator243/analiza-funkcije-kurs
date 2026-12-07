@@ -81,7 +81,10 @@ function App() {
   useEffect(() => { if (tema === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = tema; try { localStorage.setItem('tema', tema); } catch { /* bez spremanja */ } }, [tema]);
   const nx = { auto: 'light', light: 'dark', dark: 'auto' } as const, L = { auto: 'sistemska', light: 'svijetla', dark: 'tamna' };
   const cur = (h: string) => (`#/${r.join('/')}` === h ? 'page' : undefined);
-  const page = r[0] === 'korak' ? <KorakStr key={r[1]} n={+r[1]} /> : r[0] === 'primjer' ? <PrimjerStr key={r[1]} n={+r[1]} /> : r[0] === '' ? <Pocetna /> : <Nema />;
+  // Stari linkovi (npr. #/l/m13-1, #/m/13) i nepostojeći koraci vode na početnu stranicu.
+  const ok = !!((r[0] === 'korak' && KORACI[+r[1] - 1]) || (r[0] === 'primjer' && FUNKCIJE[+r[1] - 1]) || r[0] === '');
+  useEffect(() => { if (!ok) location.replace('#/'); }, [ok]);
+  const page = !ok ? <Pocetna /> : r[0] === 'korak' ? <KorakStr key={r[1]} n={+r[1]} /> : r[0] === 'primjer' ? <PrimjerStr key={r[1]} n={+r[1]} /> : <Pocetna />;
   return (
     <>
       <header className="top"><button className="menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Meni">☰</button><a className="brand" href="#/">Analiza funkcije ln(P/Q)</a><button className="theme" onClick={() => setTema(nx[tema])} title="Promijeni temu">Tema: {L[tema]}</button></header>
