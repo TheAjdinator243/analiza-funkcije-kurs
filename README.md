@@ -12,7 +12,9 @@ Ispitni zadatak „Ispitaj tok i nacrtaj grafik funkcije f(x) = ln(P(x)/Q(x))“
 
 Svaki korak ima objašnjenje i isti korak urađen na više funkcija; na kraju je 13 kompletnih primjera (parne, neparne i ostale funkcije).
 
-- Online: https://theajdinator243.github.io/analiza-funkcije-kurs/
+Drugi kurs na istoj stranici: **Djeljivost i matematička indukcija** (djeljivost – osnove, princip indukcije, zbirovi, djeljivost, nejednakosti), s potpuno raspisanim dokazima (`src/kurs2.ts`, `src/gen/induk.ts`).
+
+- Online: https://theajdinator243.github.io/analiza-funkcije-kurs/ (drugi kurs: `#/ind`)
 - Bez interneta: otvori `dist/index.html` u pregledniku.
 
 ## Za razvoj

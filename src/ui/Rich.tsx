@@ -31,7 +31,7 @@ export function SignTable({ t }: { t: Table }) {
 export function Step({ s }: { s: string }) {
   if (s.startsWith('%%')) return <SignTable t={JSON.parse(s.slice(2))} />;
   if (s.startsWith('%g')) return <Suspense fallback={null}><VizLazy c={JSON.parse(s.slice(2))} /></Suspense>;
-  if (s.startsWith('## ')) return <h4>{s.slice(3)}</h4>;
+  if (s.startsWith('## ')) return <h4><Rich t={s.slice(3)} /></h4>;
   return <div className={s.startsWith('↳') ? 'subst' : undefined}><Rich t={s.replace(/^↳ /, '')} /></div>;
 }
 /** Višeredni tekst: naslovi, liste, citati, tabele. */

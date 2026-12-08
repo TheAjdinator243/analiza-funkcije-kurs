@@ -10,6 +10,7 @@ import '@fontsource/ibm-plex-serif/latin-ext-600.css';
 import './styles.css';
 import { FUNKCIJE, KORACI, TABELE, UVOD, fnTex } from './kurs';
 import { lnData } from './gen/lnfrac';
+import { TEME, UVOD2 } from './kurs2';
 import { Blocks, Rich, Step, TeX } from './ui/Rich';
 
 /** Koraci rješenja jedne funkcije za dati korak (1–7) ili sve korake (0). */
@@ -87,6 +88,31 @@ function PrimjerStr({ n }: { n: number }) {
 const Dalje = ({ prev, next }: { prev: [string, string]; next: [string, string] }) => <div className="row between foot"><a className="btn ghost" href={prev[0]}>← {prev[1]}</a><a className="btn" href={next[0]}>{next[1]} →</a></div>;
 const Nema = () => <main className="page"><h1>Stranica ne postoji</h1><a className="btn" href="#/">Na početnu</a></main>;
 
+// ---------------- kurs 2: djeljivost i indukcija ----------------
+function Pocetna2() {
+  return (
+    <main className="page">
+      <p className="over">Matematika I · ispitni zadaci</p>
+      <h1>Djeljivost i matematička indukcija</h1>
+      <Blocks t={UVOD2} />
+      <h2>Teme</h2>
+      <ol className="lessons">{TEME.map((t) => <li key={t.n}><a href={'#/ind/' + t.n}><span className="tick on">{t.n}</span><span className="lt">{t.naslov}<small>{t.kratko}</small></span></a></li>)}</ol>
+    </main>
+  );
+}
+function TemaStr({ n }: { n: number }) {
+  const t = TEME[n - 1], dokazi = useMemo(() => t.primjeri(), [t]);
+  return (
+    <main className="page">
+      <p className="over">Tema {n} od {TEME.length}</p>
+      <h1>{n}. {t.naslov}</h1>
+      <section className="card explain"><Blocks t={t.objasnjenje} /></section>
+      <h2>Riješeni zadaci</h2>
+      {dokazi.map((d, i) => <article className="card task" key={i}><h3>Zadatak {i + 1}</h3><p className="q"><Rich t={d.tvrdnja} /></p><Rjesenje lines={d.linije} /></article>)}
+      <Dalje prev={n > 1 ? [`#/ind/${n - 1}`, `${n - 1}. ${TEME[n - 2].naslov}`] : ['#/ind', 'Uvod']} next={n < TEME.length ? [`#/ind/${n + 1}`, `${n + 1}. ${TEME[n].naslov}`] : ['#/ind', 'Uvod']} />
+    </main>
+  );
+}
 function useHash() {
   const [h, setH] = useState(location.hash);
   useEffect(() => { const f = () => { setH(location.hash); window.scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
@@ -99,22 +125,29 @@ function App() {
   const nx = { auto: 'light', light: 'dark', dark: 'auto' } as const, L = { auto: 'sistemska', light: 'svijetla', dark: 'tamna' };
   const cur = (h: string) => (`#/${r.join('/')}` === h ? 'page' : undefined);
   // Stari linkovi (npr. #/l/m13-1, #/m/13) i nepostojeći koraci vode na početnu stranicu.
-  const ok = !!((r[0] === 'korak' && KORACI[+r[1] - 1]) || (r[0] === 'primjer' && FUNKCIJE[+r[1] - 1]) || r[0] === '' || r[0] === 'tabele');
-  useEffect(() => { if (!ok) location.replace('#/'); }, [ok]);
-  const page = !ok ? <Pocetna /> : r[0] === 'tabele' ? <TabeleStr /> : r[0] === 'korak' ? <KorakStr key={r[1]} n={+r[1]} /> : r[0] === 'primjer' ? <PrimjerStr key={r[1]} n={+r[1]} /> : <Pocetna />;
+  const ind = r[0] === 'ind';
+  const ok = !!((r[0] === 'korak' && KORACI[+r[1] - 1]) || (r[0] === 'primjer' && FUNKCIJE[+r[1] - 1]) || r[0] === '' || r[0] === 'tabele' || (ind && (!r[1] || TEME[+r[1] - 1])));
+  useEffect(() => { if (!ok) location.replace(ind ? '#/ind' : '#/'); }, [ok, ind]);
+  const page = !ok ? <Pocetna /> : ind ? (r[1] ? <TemaStr key={r[1]} n={+r[1]} /> : <Pocetna2 />) : r[0] === 'tabele' ? <TabeleStr /> : r[0] === 'korak' ? <KorakStr key={r[1]} n={+r[1]} /> : r[0] === 'primjer' ? <PrimjerStr key={r[1]} n={+r[1]} /> : <Pocetna />;
   return (
     <>
-      <header className="top"><button className="menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Meni">☰</button><a className="brand" href="#/">Analiza funkcije ln(P/Q)</a><button className="theme" onClick={() => setTema(nx[tema])} title="Promijeni temu">Tema: {L[tema]}</button></header>
+      <header className="top"><button className="menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Meni">☰</button>
+        <nav className="kursevi" aria-label="Kursevi"><a href="#/" aria-current={!ind ? 'page' : undefined}>Analiza funkcije ln(P/Q)</a><a href="#/ind" aria-current={ind ? 'page' : undefined}>Djeljivost i indukcija</a></nav>
+        <button className="theme" onClick={() => setTema(nx[tema])} title="Promijeni temu">Tema: {L[tema]}</button></header>
       <div className="shell">
         <aside className={open ? 'open' : ''}>
-          <ul className="sub nav">
+          {ind ? <ul className="sub nav">
+            <li><a href="#/ind" aria-current={cur('#/ind')}>Uvod</a></li>
+            <li className="grp">Teme</li>
+            {TEME.map((t) => <li key={t.n}><a href={'#/ind/' + t.n} aria-current={cur('#/ind/' + t.n)}>{t.n}. {t.naslov}</a></li>)}
+          </ul> : <ul className="sub nav">
             <li><a href="#/" aria-current={cur('#/')}>Postupak u 7 koraka</a></li>
             <li><a href="#/tabele" aria-current={cur('#/tabele')}>Kako crtati tabele znaka</a></li>
             <li className="grp">Koraci</li>
             {KORACI.map((k) => <li key={k.n}><a href={'#/korak/' + k.n} aria-current={cur('#/korak/' + k.n)}>{k.n}° {k.naslov}</a></li>)}
             <li className="grp">Kompletni primjeri</li>
             {FUNKCIJE.map((_, i) => <li key={i}><a href={'#/primjer/' + (i + 1)} aria-current={cur('#/primjer/' + (i + 1))}><Rich t={`$${fnTex(i)}$`} /></a></li>)}
-          </ul>
+          </ul>}
         </aside>
         <div id="sadrzaj">{page}</div>
       </div>

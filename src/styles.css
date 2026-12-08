@@ -72,3 +72,5 @@ aside { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: aut
 .nav { margin: 0; border: 0; } .nav a { border-left: 3px solid transparent; } .nav .grp { margin: 18px 0 4px; padding-left: 10px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
 .explain { padding: 6px 26px 14px; } .explain h3 { color: var(--acc); }
 .task > h3 { margin: 0 0 8px; font-family: var(--sans); font-size: 1.05rem; }
+.kursevi { display: flex; gap: 4px; margin-right: auto; } .kursevi a { text-decoration: none; color: var(--mut); padding: 6px 12px; border-radius: 6px; font-weight: 600; white-space: nowrap; } .kursevi a:hover { color: var(--ink); } .kursevi a[aria-current] { color: var(--acc); background: var(--soft); }
+@media (max-width: 680px) { .kursevi a { padding: 6px 8px; font-size: .86rem; } }
